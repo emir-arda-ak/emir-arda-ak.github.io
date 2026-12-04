@@ -39,7 +39,7 @@ export default {
 		"ticker": "Introvert / Perfectionist / Pretty serious / This website is not /",
 		"about": {
 			"title": "I’m Emir.",
-			"photoAlt": "Emir, chin on fist, with a spirit level balanced on his head",
+			"photoAlt": "Emir, thumbs up, with a spirit level balanced on his head",
 			"fig": "FIG. 1 — EMIR, LEVEL.",
 			"tilt": "TILT ↔",
 			"tiltLabel": "Tilt the photo. The level on his head reads the angle.",
@@ -274,7 +274,7 @@ export default {
 		"ticker": "Introvertiert / Perfektionistisch / Meistens ernst / Diese Website eher nicht /",
 		"about": {
 			"title": "Ich bin Emir.",
-			"photoAlt": "Emir stützt das Kinn auf die Faust und balanciert eine Wasserwaage auf dem Kopf",
+			"photoAlt": "Emir hält den Daumen hoch und balanciert eine Wasserwaage auf dem Kopf",
 			"fig": "ABB. 1 — EMIR, IM LOT.",
 			"tilt": "KIPPEN ↔",
 			"tiltLabel": "Kippe das Foto. Die Wasserwaage auf Emirs Kopf zeigt die Neigung an.",

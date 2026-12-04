@@ -131,7 +131,7 @@
 	     (the halves are plain divs, so their caption is a div too: a figcaption needs its figure) -->
 	{#snippet face(live = false)}
 		<span class="tape" aria-hidden="true"></span>
-		<div class="photo" aria-hidden="true" style="background-image:url({base}/img/emir-level.jpg)">
+		<div class="photo" aria-hidden="true" style="background-image:url({base}/img/emir-thumbs.jpg)">
 			<div class="level" aria-hidden="true">
 				<svg viewBox="0 0 200 26" width="100%" style="overflow:visible">
 					<rect x="1" y="2" width="198" height="22" rx="3" style="fill:var(--accent)" stroke="#0A0A0A" stroke-width="2.5" />
@@ -389,7 +389,7 @@
 	}
 	.level {
 		position: absolute;
-		left: 58.4%;
+		left: 46.7%;
 		top: 19.8%;
 		width: 46%;
 		transform: translate(-50%, -100%) rotate(3deg);
