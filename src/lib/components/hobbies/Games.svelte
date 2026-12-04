@@ -128,7 +128,7 @@
 		}
 		const m = t.light
 			? `linear-gradient(180deg, ${a(0.75)} 0%, ${a(0)} 22%, ${a(0)} 62%, ${bse} 94%, ${bse} 100%), ${um} ${t.mpos} / ${t.msize || 'auto 100%'} no-repeat ${bse}`
-			: `linear-gradient(180deg, ${a(0.25)} 0%, ${a(0)} 40%, ${a(0.2)} 70%, ${bse} 94%, ${bse} 100%), ${t.mgrid ? t.mgrid + ', ' : ''}${um} ${t.mpos} / ${t.msize || 'auto 100%'} no-repeat ${bse}`;
+			: `linear-gradient(180deg, ${a(0.25)} 0%, ${a(0)} 22%, ${a(0)} 46%, ${a(0.6)} 60%, ${a(0.75)} 82%, ${bse} 96%, ${bse} 100%), ${t.mgrid ? t.mgrid + ', ' : ''}${um} ${t.mpos} / ${t.msize || 'auto 100%'} no-repeat ${bse}`;
 		return `--bd:${d};--bm:${m}`;
 	}
 
@@ -897,6 +897,16 @@
 		}
 		.credit-line {
 			margin-top: 18px;
+		}
+	}
+	/* small phones: the theme fonts are wide, one step down keeps titles like "Cyberpunk" whole */
+	@container (max-width: 340px) {
+		.themed .big {
+			font-size: 28px;
+		}
+		.themed .big.longm,
+		.themed .big.long.longm {
+			font-size: 22px;
 		}
 	}
 </style>

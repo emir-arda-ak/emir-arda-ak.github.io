@@ -72,44 +72,46 @@ export const games = [
 ];
 
 /**
- * Wallpaper + colours per theme. `accent` = page accent while the theme is on,
+ * Wallpaper + colours per theme. Phones (`mpos`, `msize`, `mimg`): the hero is upright, so each
+ * wallpaper is framed to put its subject to the right of the game case, above the text.
+ * `accent` = page accent while the theme is on,
  * `gAccent` = accent inside the games module. Images live in static/img/hobbies/.
  */
 export const themes = {
 	elden: {
-		accent: '#D8B460', gAccent: '#B9C8FF', img: 'bg-elden.jpg', pos: 'center center', mpos: '29% center',
+		accent: '#D8B460', gAccent: '#B9C8FF', img: 'bg-elden.jpg', pos: 'center center', mpos: '43% center',
 		credit: 'YouTube', creditUrl: 'https://i.ytimg.com/vi/AkBwDB-EAPw/maxresdefault.jpg'
 	},
 	cyber: {
-		accent: '#FCEE0A', gAccent: '#FCEE0A', img: 'bg-cyber.jpg', pos: '32% center', size: 'auto 100%', mpos: '68% center',
+		accent: '#FCEE0A', gAccent: '#FCEE0A', img: 'bg-cyber.jpg', pos: '32% center', size: 'auto 100%', mpos: '52% center',
 		credit: 'cyberpunk.net', creditUrl: 'https://www.cyberpunk.net/hu/en/cyberpunk-2077'
 	},
 	detroit: {
-		accent: '#1F9BDE', gAccent: '#5BB8FF', img: 'bg-detroit.jpg', pos: '44% center', size: 'auto 100%', mpos: '45% center',
+		accent: '#1F9BDE', gAccent: '#5BB8FF', img: 'bg-detroit.jpg', pos: '44% center', size: 'auto 100%', mpos: '0% center',
 		base: '#11110f', rgb: '17,17,15', credit: 'Alpha Coders',
 		creditUrl: 'https://wall.alphacoders.com/big.php?i=921118'
 	},
 	ds2: {
-		accent: '#FFB21A', gAccent: '#E3B65A', img: 'bg-ds2.jpg', pos: 'center 72%', mpos: '41% center', base: '#0c0f12', rgb: '12,15,18',
+		accent: '#FFB21A', gAccent: '#E3B65A', img: 'bg-ds2.jpg', pos: 'center 72%', mpos: '21% 100%', msize: 'auto 140%', base: '#0c0f12', rgb: '12,15,18',
 		// one more layer of dark behind the text
 		grid: 'linear-gradient(90deg, rgba(12,15,18,0) 0%, rgba(12,15,18,0) 42%, rgba(12,15,18,0.72) 58%, rgba(12,15,18,0.72) 100%)',
-		mgrid: 'linear-gradient(180deg, rgba(12,15,18,0) 0%, rgba(12,15,18,0.1) 34%, rgba(12,15,18,0.82) 52%, rgba(12,15,18,0.82) 100%)',
+		mgrid: 'linear-gradient(180deg, rgba(12,15,18,0) 0%, rgba(12,15,18,0.1) 44%, rgba(12,15,18,0.82) 58%, rgba(12,15,18,0.82) 100%)',
 		credit: 'Kojima Productions / SIE', creditUrl: 'https://www.playstation.com/en-us/games/death-stranding-2-on-the-beach/'
 	},
 	valheim: {
-		accent: '#DD6119', gAccent: '#E06A22', img: 'bg-valheim.jpg', pos: '0% 100%', size: 'auto 169%', mpos: '60% center', base: '#061314', rgb: '6,19,20',
+		accent: '#DD6119', gAccent: '#E06A22', img: 'bg-valheim.jpg', pos: '0% 100%', size: 'auto 169%', mpos: '36% 100%', msize: 'auto 125%', base: '#061314', rgb: '6,19,20',
 		credit: 'WallpapersDen', creditUrl: 'https://images.wallpapersden.com/image/download/valheim-game_bGtoaWiUmZqaraWkpJRnamVlrWZqamc.jpg'
 	},
 	minecraft: {
-		accent: '#5DB531', gAccent: '#8BD450', img: 'bg-minecraft.jpg', pos: 'center 45%', mpos: '72% center', base: '#0f1a10', rgb: '10,22,12',
+		accent: '#5DB531', gAccent: '#8BD450', img: 'bg-minecraft.jpg', pos: 'center 45%', mpos: '59% center', base: '#0f1a10', rgb: '10,22,12',
 		credit: 'Reddit r/wallpaper', creditUrl: 'https://www.reddit.com/r/wallpaper/comments/1rg6ct7/minecraft_scenery_2560x1440/'
 	},
 	mw2: {
-		accent: '#9FD356', gAccent: '#E8B92F', img: 'bg-mw2.jpg', mimg: 'bgm-mw2.jpg', pos: 'center 0%', mpos: '62% 20%', base: '#10100e', rgb: '16,16,14',
+		accent: '#9FD356', gAccent: '#E8B92F', img: 'bg-mw2.jpg', mimg: 'bgm-mw2.jpg', pos: 'center 0%', mpos: '54% center', base: '#10100e', rgb: '16,16,14',
 		credit: 'WallpaperSafari', creditUrl: 'https://wallpapersafari.com/w/YEexcT'
 	},
 	itt: {
-		accent: '#F29B38', gAccent: '#FFB65C', img: 'bg-itt.jpg', pos: 'center 18%', mpos: '50% center', base: '#120e26', rgb: '18,14,38',
+		accent: '#F29B38', gAccent: '#FFB65C', img: 'bg-itt.jpg', pos: 'center 18%', mpos: '37% center', base: '#120e26', rgb: '18,14,38',
 		credit: 'Interface In Game', creditUrl: 'https://interfaceingame.com/screenshots/it-takes-two-4/'
 	},
 	pokemon: {
