@@ -54,10 +54,70 @@
 		const left = l < shelf.scrollLeft ? l : r > shelf.scrollLeft ? r : null;
 		if (left !== null) shelf.scrollTo({ left, behavior: smooth && !reducedMotion() ? 'smooth' : 'auto' });
 	}
+	/**
+	 * Phones: no shelf. The covers lie in a swipe row (`reel`), the book in the middle is the selected one
+	 * and its neighbours sit a little smaller beside it. Swiping, tapping a neighbour, ← → and the arrow
+	 * keys all end with a book in the middle.
+	 */
+	/** @type {HTMLElement | undefined} */
+	let reel = $state();
+	const phone = () => typeof matchMedia !== 'undefined' && matchMedia('(max-width: 760px)').matches;
+	/** the book a programmatic scroll is heading for: the books it passes on the way are not picked */
+	let aim = -1;
+	let raf = 0;
+	function center(/** @type {number} */ i, smooth = true) {
+		const el = /** @type {HTMLElement | undefined} */ (reel?.children[i]);
+		if (!reel || !el) return;
+		const left = el.offsetLeft + el.offsetWidth / 2 - reel.clientWidth / 2;
+		if (Math.abs(left - reel.scrollLeft) < 2) return;
+		aim = i;
+		reel.scrollTo({ left, behavior: smooth && !reducedMotion() ? 'smooth' : 'auto' });
+	}
+	/** phones: put book i in the middle */
+	function go(/** @type {number} */ i) {
+		if (i !== sel) {
+			sel = bi = i;
+			slide(i);
+		}
+		center(i);
+	}
+	/** the book closest to the middle of the row becomes the selected one while the row scrolls */
+	function onreel() {
+		if (raf) return;
+		raf = requestAnimationFrame(() => {
+			raf = 0;
+			if (!reel) return;
+			const mid = reel.scrollLeft + reel.clientWidth / 2;
+			let n = 0;
+			let best = Infinity;
+			for (let k = 0; k < reel.children.length; k++) {
+				const el = /** @type {HTMLElement} */ (reel.children[k]);
+				const dist = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
+				if (dist < best) {
+					best = dist;
+					n = k;
+				}
+			}
+			if (aim >= 0) {
+				if (n !== aim) return;
+				aim = -1;
+			}
+			if (n !== sel) {
+				sel = bi = n;
+				slide(n);
+			}
+		});
+	}
+
 	/** ‹ › buttons and arrow keys: pull out the next book along (the first or last when none is out), scrolled into view */
 	function step(/** @type {number} */ d, focus = false) {
 		const from = sel >= 0 ? sel : d > 0 ? -1 : books.length;
 		const i = Math.max(0, Math.min(books.length - 1, from + d));
+		if (phone()) {
+			go(i);
+			if (focus) /** @type {HTMLElement | undefined} */ (reel?.children[i])?.focus({ preventScroll: true });
+			return;
+		}
 		if (i !== sel) open(i);
 		reveal(i);
 		if (focus) /** @type {HTMLElement | undefined} */ (shelf?.children[i])?.focus({ preventScroll: true });
@@ -69,7 +129,22 @@
 		e.preventDefault();
 		step(d, true);
 	}
-	onMount(() => reveal(bi, false));
+	onMount(() => {
+		reveal(bi, false);
+		// phones always show a book in the middle: the one with the ribbon (reading now) to start with
+		const mq = matchMedia('(max-width: 760px)');
+		const fit = () => {
+			if (!mq.matches) return;
+			if (sel < 0) sel = bi;
+			center(sel, false);
+		};
+		fit();
+		mq.addEventListener('change', fit);
+		return () => {
+			mq.removeEventListener('change', fit);
+			cancelAnimationFrame(raf);
+		};
+	});
 	const pad2 = (/** @type {number} */ n) => String(n).padStart(2, '0');
 
 	const segsOf = (/** @type {number|string} */ rating) =>
@@ -82,7 +157,7 @@
 <section id="books" class="hob-mod g-books books" style="--rot:-0.8deg;--rot-m:0deg">
 	<div class="hob-head">
 		<HobTitle head={c.head} />
-		<span class="hint">{sel < 0 ? c.hint : c.backHint}</span><span class="hint-touch">{sel < 0 ? c.hintTouch : c.backHintTouch}</span>
+		<span class="hint">{sel < 0 ? c.hint : c.backHint}</span><span class="hint-touch">{sel < 0 ? c.hintTouch : c.backHintTouch}</span><span class="hint-swipe">{c.swipeHint}</span>
 	</div>
 
 	<div class="shelf" bind:this={shelf} role="toolbar" aria-label={c.head} tabindex="-1" onkeydown={onkey}>
@@ -112,6 +187,46 @@
 				{#if b[6] === 'NOW'}<span class="mark akOnAcc" aria-hidden="true"></span>{/if}
 			</button>
 		{/each}
+	</div>
+	<!-- phones: the covers in a swipe row instead of the shelf -->
+	<div class="reelbox">
+		<div
+			class="reel"
+			bind:this={reel}
+			role="group"
+			aria-label={c.head}
+			onscroll={onreel}
+			onpointerdown={() => (aim = -1)}
+			ontouchstart={() => (aim = -1)}
+			onwheel={() => (aim = -1)}
+		>
+			{#each books as b, i (b[0])}
+				{@const cover = bookCovers[b[0]]}
+				<button
+					type="button"
+					class="ritem"
+					class:cur={i === sel}
+					tabindex={i === bi ? 0 : -1}
+					aria-current={i === sel}
+					aria-label="{b[0]} {c.by} {b[1]}{b[6] === 'NOW' ? ' ' + c.readingNow : ''}"
+					data-sfx="own"
+					onclick={() => go(i)}
+					onkeydown={onkey}
+				>
+					<span class="cover-art">
+						{#if coverErrors[b[0]]}
+							<span class="cover-unavailable"><strong>{b[0]}</strong><span>{c.coverUnavailable}</span></span>
+						{:else}
+							<img src="{base}/img/hobbies/books/{cover.file}.jpg" alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" onerror={() => { coverErrors[b[0]] = true; }} />
+						{/if}
+					</span>
+				</button>
+			{/each}
+		</div>
+		{#if sel >= 0}
+			{@const cover = bookCovers[books[sel][0]]}
+			<p class="rcredit"><a href={cover.source}>{c.cover} © {cover.publisher}</a></p>
+		{/if}
 	</div>
 	<div class="shelf-nav">
 		<button type="button" class="btn-ghost" aria-label={c.prev} disabled={sel === 0} onclick={() => step(-1)}>←</button>
@@ -149,7 +264,7 @@
 			{#each books as b, i (b[0])}
 				{@const sg = segsOf(b[6])}
 				<div class="cv" class:cur={i === sel} aria-hidden={i !== sel}>
-					<div class="hob-mono small">{c.pulled} · {b[2]}</div>
+					<div class="hob-mono small"><span class="pl">{c.pulled} · </span>{b[2]}</div>
 					<div class="title akHd akHdS">{b[0]}</div>
 					<div class="author">{b[1]}</div>
 					<div class="score">
@@ -561,8 +676,96 @@
 			display: none;
 		}
 	}
+	/* Phones: no shelf. The covers lie in a swipe row, the one in the middle is the selected book, its
+	   neighbours sit a little smaller beside it. The row runs through the card padding to the frame. */
+	.reelbox,
+	.hint-swipe {
+		display: none;
+	}
+	@media (max-width: 760px) {
+		.hint,
+		.hint-touch,
+		.shelf,
+		.selection .covers,
+		.pl {
+			display: none;
+		}
+		.hint-swipe {
+			display: inline;
+		}
+		.reelbox {
+			display: block;
+			margin-top: -14px;
+		}
+		.reel {
+			--rw: 150px;
+			position: relative;
+			display: flex;
+			align-items: center;
+			margin-inline: calc(-1 * var(--hob-pad));
+			/* half the row minus half a cover: the first and the last book can reach the middle too */
+			padding: 10px calc(50% + var(--hob-pad) - var(--rw) / 2) 18px;
+			overflow-x: auto;
+			overflow-y: hidden;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+		}
+		.reel::-webkit-scrollbar {
+			display: none;
+		}
+		.ritem {
+			flex: 0 0 var(--rw);
+			min-width: 0;
+			padding: 0;
+			border: 0;
+			background: none;
+			scroll-snap-align: center;
+			scroll-snap-stop: always;
+			cursor: var(--cur-pointer, pointer);
+			scale: 0.8;
+			transition: scale 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+		}
+		.ritem.cur {
+			scale: 1;
+		}
+		.ritem:focus-visible {
+			outline: 3px solid var(--ink);
+			outline-offset: 4px;
+		}
+		.ritem .cover-art {
+			display: block;
+		}
+		.ritem img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+		.rcredit {
+			margin: 0;
+			text-align: center;
+			font-family: var(--mono);
+			font-size: 10px;
+			line-height: 1.5;
+			color: var(--muted);
+		}
+		.rcredit a {
+			text-decoration-thickness: 1px;
+			text-underline-offset: 3px;
+		}
+		.shelf-nav {
+			margin-top: -8px;
+			justify-content: center;
+		}
+	}
+	@media (max-width: 360px) {
+		.reel {
+			--rw: 128px;
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
-		.book {
+		.book,
+		.ritem {
 			transition: none;
 		}
 	}
