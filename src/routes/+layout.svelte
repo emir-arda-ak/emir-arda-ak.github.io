@@ -15,6 +15,7 @@
 	import { installCursorPress } from '$lib/cursor.js';
 	import { installExternalLinks } from '$lib/externalLinks.js';
 	import { installAccordions } from '$lib/accordion.js';
+	import { installImageSkeletons } from '$lib/imageSkeleton.js';
 	import { page } from '$app/state';
 	import { game, initGame } from '$lib/game.svelte.js';
 	import { refit } from '$lib/actions/fit.js';
@@ -32,6 +33,7 @@
 		const offPress = installCursorPress(); // pressed state for the custom cursors
 		const offLinks = installExternalLinks(); // links to other sites open in a new tab
 		const offAccordions = installAccordions(); // <details> slide open and shut (shadcn-like)
+		const offSkeletons = installImageSkeletons(); // images still loading show a pulsing block
 		// Chrome does not repaint a styled page scrollbar when only its colour variables change.
 		// Light/dark or a game theme switch rebuilds it once (no paint in between, scroll position kept).
 		const root = document.documentElement;
@@ -48,6 +50,7 @@
 			offPress();
 			offLinks();
 			offAccordions();
+			offSkeletons();
 			mo.disconnect();
 		};
 	});

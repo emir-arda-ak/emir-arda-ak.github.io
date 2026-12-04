@@ -545,6 +545,24 @@ img[data-zoom='on'] {
 	box-shadow: 0 0 0 var(--hard);
 }
 
+/* Images still loading (data-loading, set by $lib/imageSkeleton.js): a flat tinted block in the
+   image's own box that pulses, so a phone on a slow connection sees where the picture goes.
+   Tokens only, so dark mode and the game themes follow. Reduced motion: the block stays still. */
+img[data-loading] {
+	background-color: color-mix(in srgb, var(--ink) 8%, transparent);
+	animation: img-skeleton 1.1s ease-in-out infinite alternate;
+}
+@keyframes img-skeleton {
+	to {
+		background-color: color-mix(in srgb, var(--ink) 16%, transparent);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	img[data-loading] {
+		animation: none;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
