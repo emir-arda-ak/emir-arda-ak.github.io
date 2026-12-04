@@ -197,7 +197,7 @@
 </script>
 
 <section id="strength" class="hob-mod akDarkSec g-strength strength" style="--rot:-1deg;--rot-m:0.8deg">
-	<div class="hob-head"><HobTitle head={c.head} /><span>{c.side}</span></div>
+	<div class="hob-head"><HobTitle head={c.head} /><span class="keys-only">{c.side}</span></div>
 
 	<div class="stage" class:shake>
 		<div class="sprite">
@@ -528,6 +528,12 @@
 		}
 		.pr {
 			font-size: min(18px, calc((100cqi / 3 - 18px) / 5.7));
+		}
+	}
+	/* "Space works too" is for keyboards: touch screens drop it */
+	@media (hover: none) {
+		.keys-only {
+			display: none;
 		}
 	}
 </style>

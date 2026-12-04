@@ -386,4 +386,14 @@
 			min-height: 34px;
 		}
 	}
+	/* small phones: two narrow columns, the names step down so "Netzteil" and "RAM 32 GB" fit one line */
+	@container (max-width: 340px) {
+		.part {
+			padding: 10px;
+		}
+		.pn {
+			font-size: 14px;
+			font-stretch: 100%;
+		}
+	}
 </style>

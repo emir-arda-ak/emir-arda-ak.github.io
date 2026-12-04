@@ -328,13 +328,30 @@
 		color: var(--muted);
 		font-weight: 500;
 	}
-	/* narrow module: the ink segment already says "done", the tick would cut "SWITCHES" */
+	/* narrow module: the bar alone shows the progress, the label under the board names the step;
+	   the step names stay for screen readers. The options stack as full-width rows, so long
+	   (German) names stay whole instead of breaking inside a word. */
 	@container (max-width: 420px) {
-		.tick {
-			display: none;
+		.steps .nm {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
-		.nm {
-			letter-spacing: 0.02em;
+		.ctrl .opts {
+			flex-direction: column;
+		}
+		.opts .opt {
+			flex: none;
+			padding: 8px 12px;
+		}
+		.opt .nm {
+			overflow: visible;
+			white-space: normal;
+			text-overflow: clip;
+			overflow-wrap: normal;
 		}
 	}
 

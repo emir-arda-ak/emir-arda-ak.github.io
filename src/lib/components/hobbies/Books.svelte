@@ -119,7 +119,8 @@
 		<button type="button" class="btn-ghost" aria-label={c.next} disabled={sel === books.length - 1} onclick={() => step(1)}>→</button>
 	</div>
 
-	<div class="selection">
+	<!-- phones: nothing below the shelf until a book is out (no empty slot, no "pick one" card) -->
+	<div class="selection" class:idle={sel < 0}>
 		<div class="covers">
 			<!-- nothing pulled out yet: an empty slot the size of a cover, so the layout does not jump -->
 			<div class="cover slot" class:cur={sel < 0} aria-hidden="true"><span class="hob-mono">{c.noBook}</span></div>
@@ -553,6 +554,11 @@
 		}
 		.card {
 			padding: 18px;
+		}
+	}
+	@media (max-width: 760px) {
+		.selection.idle {
+			display: none;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

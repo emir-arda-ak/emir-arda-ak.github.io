@@ -613,9 +613,11 @@
 		.rev {
 			font-size: 15px;
 		}
+		/* the filter keys go too: two channel buttons and the guide are enough on a phone */
 		.panel,
 		.feet,
-		.help {
+		.help,
+		.keys {
 			display: none;
 		}
 		.mbtns {
