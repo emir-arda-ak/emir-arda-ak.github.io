@@ -478,5 +478,72 @@
 		.sectors {
 			display: none;
 		}
+		/* a short train that fits the screen: a narrow nose and the two cars you can board side by
+		   side, no swiping. The quiet car (the joke) stays on wider screens. The rail only clips
+		   sideways, so the train can still pull in from off-screen without widening the page. */
+		.rail {
+			margin-inline: 0;
+			padding-inline: 0;
+			overflow-x: clip;
+			overflow-y: visible;
+			scroll-snap-type: none;
+		}
+		.sectors,
+		.train,
+		.track {
+			width: auto;
+		}
+		.train {
+			grid-template-columns: 60px repeat(2, minmax(0, 1fr));
+			gap: 6px;
+		}
+		.train > li.quiet {
+			display: none;
+		}
+		.car {
+			min-height: 128px;
+		}
+		.lead {
+			justify-content: flex-start;
+			padding: 14px 6px 12px 16px;
+			clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 30%);
+		}
+		.ak {
+			font-size: 22px;
+			font-stretch: 100%;
+			white-space: nowrap;
+		}
+		.route {
+			display: none;
+		}
+		.car a {
+			gap: 4px;
+			padding: 28px 10px 12px;
+			background-size: calc(100% - 20px) 10px;
+			background-position: 10px 10px;
+		}
+		.top {
+			font-size: 15px;
+			gap: 6px;
+		}
+		.cls {
+			width: 18px;
+			height: 18px;
+		}
+		.note {
+			font-size: 13px;
+		}
+	}
+	/* the smallest phones: the class badge goes, the platform name keeps its line */
+	@media (max-width: 380px) {
+		.train {
+			grid-template-columns: 50px repeat(2, minmax(0, 1fr));
+		}
+		.ak {
+			font-size: 18px;
+		}
+		.cls {
+			display: none;
+		}
 	}
 </style>
