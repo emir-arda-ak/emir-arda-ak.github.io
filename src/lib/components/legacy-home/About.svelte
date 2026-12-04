@@ -690,14 +690,14 @@
 		margin: 0;
 		padding: 0;
 	}
+	/* a sentence, not a second heading: regular weight and sentence case, so the section titles stay the
+	   loudest type; the lime plate alone carries the emphasis */
 	blockquote p {
 		margin: 0;
-		font-size: clamp(34px, 4.6vw, 72px);
-		font-weight: 900;
-		font-stretch: 75%;
-		line-height: 0.92;
-		letter-spacing: -0.02em;
-		text-transform: uppercase;
+		font-size: clamp(30px, 3.8vw, 60px);
+		font-weight: 500;
+		line-height: 1.08;
+		letter-spacing: -0.025em;
 	}
 	/* question and hinge are indented, so the lime answer can break out to the left of them */
 	.qa,
@@ -871,8 +871,9 @@
 		}
 	}
 	@media (max-width: 640px) {
-		/* the rows unfold from the button; the bracket label gives way to it */
-		.sheet-k {
+		/* the rows unfold from the button; the bracket labels give way (the quote speaks for itself) */
+		.sheet-k,
+		.drive-meta {
 			display: none;
 		}
 		.sheet-toggle {

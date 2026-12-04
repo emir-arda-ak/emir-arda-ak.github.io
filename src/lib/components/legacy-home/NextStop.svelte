@@ -470,4 +470,13 @@
 			clip-path: polygon(0 36px, 100% 0, 100% 100%, 0 100%);
 		}
 	}
+	/* phones: heading, line, ticket machine and the train. The platform sign, the strip (the quiet car
+	   says it already) and the sector letters stay on wider screens */
+	@media (max-width: 640px) {
+		.platform,
+		.strip,
+		.sectors {
+			display: none;
+		}
+	}
 </style>

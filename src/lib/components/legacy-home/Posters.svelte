@@ -301,12 +301,13 @@
 		.poster {
 			scroll-snap-align: start;
 		}
-		/* phones: a short poster, so the row stays one screen */
+		/* phones: a short poster (tag, title, art, tear-off line), so the row stays one screen;
+		   the description waits on the case page, like on the work page */
 		.art :global(svg) {
-			max-height: 120px;
+			max-height: 140px;
 		}
 		.text {
-			font-size: 15px;
+			display: none;
 		}
 		.more {
 			margin-top: 32px;

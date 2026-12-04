@@ -379,6 +379,12 @@
 			text-align: left;
 		}
 	}
+	/* phones: the two cards say career and hobbies themselves */
+	@media (max-width: 640px) {
+		.side {
+			display: none;
+		}
+	}
 	@media (max-width: 520px) {
 		.r {
 			--fw: 10px;

@@ -651,6 +651,12 @@
 			flex: 0 0 min(380px, 52%);
 		}
 	}
+	/* phones: the legend (frame = tool, dashed = method) goes, the switch and its punchline stay */
+	@media (max-width: 640px) {
+		.legend {
+			display: none;
+		}
+	}
 	@media (hover: hover) {
 		.sticker:hover {
 			cursor: var(--cur-pointer, pointer);

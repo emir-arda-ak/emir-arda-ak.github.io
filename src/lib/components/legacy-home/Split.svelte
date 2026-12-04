@@ -246,4 +246,18 @@
 			transition: none;
 		}
 	}
+	/* phones: the claims carry it alone; the bracket tab goes, the small labels stay for screen readers */
+	@media (max-width: 640px) {
+		.tab {
+			display: none;
+		}
+		dt {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
 </style>
