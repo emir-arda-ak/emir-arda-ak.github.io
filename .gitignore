@@ -1,0 +1,13 @@
+node_modules
+.svelte-kit
+build
+.DS_Store
+.env
+.env.*
+vite.config.js.timestamp-*
+_to_delete
+_redesign-backup-*
+# local tool settings and personal working notes: stay on this machine, not in the public repo
+.claude/
+LEARNING-PLAN.md
+DESIGN-REVIEW.md

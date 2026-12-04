@@ -1,0 +1,373 @@
+/* Shared look of the case study pages (imported by each case route). Scoped by .case. */
+.case {
+	/* white sheet like the designs; dark mode keeps the site's dark card */
+	background: var(--card);
+	color: var(--ink);
+	/* breathing room, one scale for every case: between sections, and inside a section
+	   (heading → content, block → block) */
+	--cs-space: clamp(96px, 10vw, 168px);
+	--gap-l: clamp(56px, 5.6vw, 88px);
+	--gap-m: clamp(36px, 3.6vw, 56px);
+}
+.case .cs-sec {
+	padding: var(--cs-space) var(--pad) 0;
+}
+/* body copy reads better in a measure, not across the full width */
+.case .cs-text {
+	max-width: 68ch;
+}
+.case .cs-label {
+	font-family: var(--mono);
+	font-size: clamp(12px, 1vw, 14px);
+	letter-spacing: 0.08em;
+}
+.case .cs-h2 {
+	margin: 14px 0 0;
+	font-size: var(--fs-card);
+	line-height: 0.9;
+	font-weight: 900;
+	font-stretch: 125%;
+	letter-spacing: -0.03em;
+}
+.case .cs-text {
+	font-size: clamp(17px, 1.4vw, 20px);
+	line-height: 1.5;
+}
+.case figure {
+	margin: 0;
+}
+.case .cs-ph {
+	/* image frame: hairline-free box with the photo cropped inside */
+	border: 3px solid var(--ink);
+	background: var(--paper);
+	overflow: hidden;
+}
+.case .cs-ph img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ── Editorial layout (the Chessica pattern), opt in with <article class="case editorial">.
+   Element and helper rules sit inside :where(), so they weigh nothing: a page's own scoped rules and
+   the components inside a case (notebook, device, affinity, carousels) always win over them.
+   The archived designs under /work/legacy/ don't carry .editorial and stay as they were. ── */
+.case.editorial {
+	/* the section rhythm of the start page */
+	--cs-space: var(--sec-gap);
+}
+/* head: title + intro left, the hero (photo, video, carousel) right and a little wider */
+.case.editorial .head.visual .top {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	gap: 40px;
+}
+.case.editorial .head .hero {
+	max-width: none;
+}
+.case.editorial .head .intro {
+	font-weight: 500;
+	font-size: clamp(20px, 1.8vw, 26px);
+	line-height: 1.45;
+}
+/* section titles use the global atom (.display.t-h2); here only their place in the layout */
+.case.editorial h2.display {
+	margin: 0;
+	/* looser than .display (-0.04em): long words stay readable; the size makes up for the extra width, so lines break as before */
+	letter-spacing: -0.01em;
+	font-size: calc(var(--fs-section) * 0.96);
+	text-wrap: balance;
+	/* long German words (AUFSCHREIBEN) on phones: break them properly instead of spilling out */
+	hyphens: auto;
+}
+:where(.case.editorial) h3 {
+	margin: 0;
+	font-size: clamp(22px, 2vw, 28px);
+	line-height: 1.15;
+	font-weight: 750;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+:where(.case.editorial) p {
+	margin: 16px 0 0;
+	font-size: clamp(16px, 1.25vw, 18px);
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+:where(.case.editorial) :where(ol, ul) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+:where(.case.editorial) figcaption {
+	margin-top: 12px;
+	color: var(--muted);
+	font-size: 14px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+:where(.case.editorial) .lead {
+	max-width: 62ch;
+	margin-top: 24px;
+	font-size: clamp(18px, 1.5vw, 21px);
+	line-height: 1.55;
+}
+/* .small-label and .cs-cap look like the global atoms (.t-meta, .t-caption); here only their spacing */
+:where(.case.editorial) .small-label {
+	display: block;
+	margin: 0 0 14px;
+}
+/* mono caption under the hero */
+:where(.case.editorial) .cs-cap {
+	margin-top: 16px;
+}
+/* the hero object: hard frame and offset shadow, the only shadow on the page */
+:where(.case.editorial) .photo {
+	border: 3px solid var(--ink);
+	background: var(--paper-c);
+	box-shadow: 6px 6px 0 var(--hard);
+	overflow: hidden;
+}
+:where(.case.editorial) .photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+/* evidence images: hairline frame on paper */
+:where(.case.editorial) .frame {
+	background: var(--paper-c);
+	border: 1px solid var(--ink);
+}
+:where(.case.editorial) .frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+/* an image that opens large in the viewer: the whole picture is the button, "+" marks it */
+:where(.case.editorial) .image-open {
+	display: block;
+	position: relative;
+	width: 100%;
+	padding: 0;
+	cursor: var(--cur-pointer, pointer);
+}
+:where(.case.editorial) .image-open::after {
+	content: '+';
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	background: var(--card);
+	color: var(--ink);
+	border: 1px solid var(--ink);
+	font: 500 26px / 1 var(--mono);
+}
+:where(.case.editorial) .image-open:hover::after,
+:where(.case.editorial) .image-open:focus-visible::after {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+:where(.case.editorial) .image-open:active::after {
+	transform: scale(0.95);
+}
+/* arrow between the steps of a sequence row (turns downward on phones, see the pages) */
+:where(.case.editorial) .sequence-arrow {
+	position: absolute;
+	right: -14px;
+	top: 27px;
+	width: 28px;
+	background: var(--card);
+	font-size: 24px;
+	line-height: 1;
+	text-align: center;
+	z-index: 1;
+}
+/* the closing navigation stays on the same substrate as the case study */
+.case.editorial .next {
+	background: var(--paper);
+	color: var(--ink);
+	box-shadow: none;
+	border-top: 3px solid var(--ink);
+}
+.case.editorial .next:hover,
+.case.editorial .next:focus-visible {
+	box-shadow: inset 0 -5px 0 var(--accent);
+	transform: none;
+}
+@media (max-width: 767px) {
+	.case.editorial .head.visual .top {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+	}
+}
+
+/* ── Slides: the case reads like a deck (first on Chessica). Markup per page:
+   p.slide-no > span.n "01" " / 05" span.name, then the sr-only .cs-label for CaseNav and the h2. ── */
+:where(.case.editorial) .slide-no {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	margin: 0 0 18px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+:where(.case.editorial) .slide-no .n {
+	padding: 3px 7px 2px;
+	background: var(--ink);
+	color: var(--paper);
+}
+:where(.case.editorial) .slide-no .name {
+	margin-left: 14px;
+	padding-left: 14px;
+	border-left: 1px solid var(--ink);
+	font-weight: 500;
+	color: var(--muted);
+}
+/* one big sentence as the slide (a motivation, a learning) */
+:where(.case.editorial) .cs-statement {
+	max-width: 26ch;
+	margin: 0;
+	font-size: clamp(32px, 4.2vw, 64px);
+	font-weight: 900;
+	font-stretch: 75%;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+/* a statement of several sentences: same weight, but sentence case and a size you can read in one go */
+:where(.case.editorial) .cs-statement.long {
+	max-width: 34ch;
+	font-size: clamp(26px, 2.8vw, 42px);
+	font-weight: 800;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	text-transform: none;
+}
+/* the closing learning as a band across the whole sheet, tilted on the logo diagonal, lime edges.
+   Markup: figure.cs-band (use:inView) > div.band > p.tag + blockquote > p, optional p.after (a reflection) on the band too.
+   figure.cs-band: as specific as `.case figure { margin: 0 }` above, so its margins win.
+   The figure bleeds over the section padding and clips sideways, so the tilted corners never cause a scrollbar. */
+:where(.case.editorial) figure.cs-band {
+	--tilt: -2.5deg;
+	margin: calc(var(--gap-l) + 2vw) calc(var(--pad) * -1) 3vw;
+	padding-block: 3vw;
+	overflow-x: clip;
+}
+/* the band is wider than the sheet, so the tilted corners still reach the screen edge */
+:where(.case.editorial) .cs-band .band {
+	margin-inline: -4vw;
+	padding: clamp(36px, 4.6vw, 72px) calc(var(--pad) + 4vw);
+	border-block: 6px solid var(--accent);
+	background: var(--ink);
+	color: var(--paper);
+	transform: rotate(var(--tilt));
+}
+/* scrolled into view: the band snaps from flat onto the diagonal, once (inView adds .armed, then .in) */
+:where(.case.editorial) .cs-band.armed .band {
+	transform: none;
+}
+:where(.case.editorial) .cs-band.armed.in .band {
+	transform: rotate(var(--tilt));
+	transition: transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+/* Firefox: show the final diagonal immediately. Rotating this oversized, text-heavy
+   surface on entry can stall scrolling, especially at high pixel densities. */
+@supports (-moz-appearance: none) {
+	:where(.case.editorial) .cs-band.armed .band,
+	:where(.case.editorial) .cs-band.armed.in .band {
+		transform: rotate(var(--tilt));
+		transition: none;
+	}
+}
+:where(.case.editorial) .cs-band .tag {
+	display: inline-block;
+	margin: 0 0 20px;
+	padding: 4px 10px;
+	background: var(--accent);
+	color: var(--on-accent);
+	font: 700 13px / 1.4 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+:where(.case.editorial) .cs-band blockquote {
+	margin: 0;
+}
+:where(.case.editorial) .cs-band blockquote p {
+	max-width: 32ch;
+	margin: 0;
+	font-size: clamp(28px, 3.6vw, 54px);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+	text-wrap: pretty;
+}
+:where(.case.editorial) .cs-band .after {
+	max-width: 60ch;
+	margin: clamp(20px, 2vw, 32px) 0 0;
+	font-size: clamp(16px, 1.25vw, 19px);
+	line-height: 1.55;
+	color: var(--paper);
+	opacity: 0.8;
+}
+/* result as a test report: one row per verdict, a square lamp lit (.ok), half lit (.part) or off (.open) */
+:where(.case.editorial) .status {
+	margin-top: var(--gap-m);
+	border: 3px solid var(--ink);
+}
+:where(.case.editorial) .status li {
+	display: grid;
+	grid-template-columns: auto minmax(160px, 0.35fr) minmax(0, 1fr);
+	align-items: baseline;
+	gap: clamp(16px, 2.4vw, 36px);
+	padding: clamp(20px, 2.4vw, 32px);
+}
+:where(.case.editorial) .status li + li {
+	border-top: 1px solid var(--ink);
+}
+:where(.case.editorial) .status .lamp {
+	position: relative;
+	align-self: center;
+	width: 22px;
+	height: 22px;
+	border: 3px solid var(--ink);
+}
+:where(.case.editorial) .status .ok .lamp {
+	background: var(--accent);
+}
+:where(.case.editorial) .status .part .lamp::after {
+	content: '';
+	position: absolute;
+	inset: 0 50% 0 0;
+	background: var(--ink);
+}
+/* centred on the row like the lamp, so lamp and verdict read as one label */
+:where(.case.editorial) .status h3 {
+	align-self: center;
+	font: 700 13px / 1.4 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+:where(.case.editorial) .status p {
+	margin: 0;
+	max-width: 62ch;
+}
+@media (max-width: 767px) {
+	:where(.case.editorial) .slide-no .name {
+		display: none;
+	}
+	:where(.case.editorial) .status li {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+	:where(.case.editorial) .status p {
+		grid-column: 1 / -1;
+	}
+	:where(.case.editorial) figure.cs-band {
+		--tilt: -2deg;
+	}
+}

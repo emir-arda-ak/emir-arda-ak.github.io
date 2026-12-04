@@ -1,0 +1,370 @@
+/* ───────── Game themes, site-wide ─────────
+   A game inserted on the hobbies page sets <html data-game="…"> (lib/game.svelte.js) for the rest of
+   the visit. Each theme is a set of --gt-* values; the pages that follow the theme map them onto the
+   normal site tokens (--paper, --ink, --accent …), the same way dark mode works. So every component
+   that uses tokens follows without rules of its own.
+
+   Every page follows: header, footer, ticket machine and the page itself. The manual and the hobbies
+   page style their own page (desk / hobbies.css). <html data-page> is the current route id, set by
+   the layout; it is only used for page-specific details below. */
+
+html[data-game='elden'] {
+	--gt-dark: #1c1a16; --gt-light: #eadfc6;
+	--gt-paper: #0e0d0b; --gt-ink: #eadfc6; --gt-card: #191714; --gt-block: #1c1a16; --gt-on-block: #eadfc6;
+	--gt-accent: #d8b460; --gt-on-accent: #0e0d0b; --gt-hard: #d8b460; --gt-soft: rgba(0, 0, 0, 0.5);
+	--gt-muted: #b3a88f; --gt-muted-2: #8f866f; --gt-grid: rgba(234, 223, 198, 0.07);
+	--gt-font: 'Cormorant Garamond', Georgia, serif; --gt-weight: 600; --gt-case: uppercase; --gt-track: 0.08em;
+	--gt-bg: radial-gradient(ellipse 70% 40% at 50% -6%, rgba(242, 212, 122, 0.3), rgba(242, 212, 122, 0) 70%), radial-gradient(ellipse 50% 30% at 85% 40%, rgba(216, 180, 96, 0.08), transparent 70%), #0e0d0b;
+}
+html[data-game='cyber'] {
+	--gt-dark: #16161f; --gt-light: #e6f7f8;
+	--gt-paper: #0b0b10; --gt-ink: #e6f7f8; --gt-card: #13131a; --gt-block: #16161f; --gt-on-block: #e6f7f8;
+	--gt-accent: #fcee0a; --gt-on-accent: #0b0b10; --gt-hard: #00f0ff; --gt-soft: rgba(0, 0, 0, 0.5);
+	--gt-muted: #9fb4b6; --gt-muted-2: #7a8f91; --gt-grid: rgba(0, 240, 255, 0.07);
+	--gt-font: 'Chakra Petch', 'Archivo', sans-serif; --gt-weight: 700; --gt-case: uppercase; --gt-track: 0.02em;
+	--gt-bg: linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px) 0 0/100% 4px, radial-gradient(ellipse 60% 35% at 82% 0%, rgba(252, 238, 10, 0.13), transparent 70%), radial-gradient(ellipse 45% 30% at 0% 55%, rgba(0, 240, 255, 0.09), transparent 70%), #0b0b10;
+}
+html[data-game='detroit'] {
+	--gt-dark: #0b1b28; --gt-light: #f4f7fa;
+	--gt-paper: #f4f7fa; --gt-ink: #0b1b28; --gt-card: #ffffff; --gt-block: #0b1b28; --gt-on-block: #f4f7fa;
+	--gt-accent: #1f9bde; --gt-on-accent: #0b1b28; --gt-hard: #0b1b28; --gt-soft: rgba(11, 27, 40, 0.18);
+	--gt-muted: #4a5a68; --gt-muted-2: #7d8b97; --gt-grid: rgba(31, 155, 222, 0.1);
+	--gt-font: 'Rajdhani', 'Archivo', sans-serif; --gt-weight: 600; --gt-case: uppercase; --gt-track: 0.04em;
+	--gt-bg: linear-gradient(rgba(31, 155, 222, 0.06) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(31, 155, 222, 0.06) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(180deg, #f4f7fa, #e8eef3);
+}
+html[data-game='ds2'] {
+	--gt-dark: #1f2428; --gt-light: #e3e8ec;
+	--gt-paper: #15181b; --gt-ink: #e3e8ec; --gt-card: #1d2125; --gt-block: #1f2428; --gt-on-block: #e3e8ec;
+	--gt-accent: #ffb21a; --gt-on-accent: #15181b; --gt-hard: #e3e8ec; --gt-soft: rgba(0, 0, 0, 0.5);
+	--gt-muted: #c9d1d8; --gt-muted-2: #9aa4ac; --gt-grid: rgba(227, 232, 236, 0.04);
+	--gt-font: 'Barlow Condensed', 'Archivo', sans-serif; --gt-weight: 600; --gt-case: uppercase; --gt-track: 0.03em;
+	--gt-bg: transparent; /* the page sits on the backdrop below */
+}
+/* DS2: a pale moon, floating rocks on tar threads and a wet plain behind every page (drawn in
+   backdrops/build-ds2.py). Same fixed layer as GTA VI. Greys stay dark enough for muted text (4.5:1). */
+html[data-game='ds2'] body {
+	background: transparent;
+}
+html[data-game='ds2'] body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	/* always as tall as the window; on narrow ones the rocks slide outwards so the moon stays free */
+	--off-l: min(0px, 36vw - 55.6vh);
+	--off-r: min(0px, 40vw - 62.2vh);
+	background:
+		url('./backdrops/ds2-rocks-left.svg') left var(--off-l) bottom 0 / auto 100% no-repeat,
+		url('./backdrops/ds2-rocks-right.svg') right var(--off-r) bottom 0 / auto 100% no-repeat,
+		url('./backdrops/ds2-plain.svg') center bottom / 100% 33% no-repeat,
+		url('./backdrops/ds2-moon.svg') center bottom 25vh / min(66vh, 88vw) auto no-repeat,
+		linear-gradient(180deg, #181e23, #3c4850 75%);
+}
+html[data-game='ds2'][data-page='/'] main .hero {
+	background-color: transparent;
+}
+html[data-game='ds2'][data-page='/career'] main .station {
+	--bg: #15181b; /* text on the active filter */
+	--dim: #c9d1d8;
+	--line: #c9d1d8;
+	background: transparent;
+}
+html[data-game='valheim'] {
+	--gt-dark: #0d2021; --gt-light: #e8ecea;
+	--gt-paper: #061314; --gt-ink: #e8ecea; --gt-card: #0c1c1d; --gt-block: #0d2021; --gt-on-block: #e8ecea;
+	--gt-accent: #dd6119; --gt-on-accent: #061314; --gt-hard: #e8ecea; --gt-soft: rgba(0, 0, 0, 0.5);
+	--gt-muted: #a5b3b0; --gt-muted-2: #82918e; --gt-grid: rgba(232, 236, 234, 0.05);
+	--gt-font: 'Pirata One', Georgia, serif; --gt-weight: 400; --gt-case: uppercase; --gt-track: 0.015em;
+	--gt-bg: radial-gradient(ellipse 80% 30% at 50% 0%, rgba(150, 190, 200, 0.1), transparent 70%), repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 9px), repeating-linear-gradient(28deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 23px), #040f10;
+}
+html[data-game='minecraft'] {
+	--gt-dark: #1e1e1e; --gt-light: #f0f0f0;
+	--gt-paper: #dbeaff; --gt-ink: #1e1e1e; --gt-card: #ffffff; --gt-block: #1e1e1e; --gt-on-block: #f0f0f0;
+	--gt-accent: #5db531; --gt-on-accent: #1e1e1e; --gt-hard: #1e1e1e; --gt-soft: rgba(30, 30, 30, 0.2);
+	--gt-muted: #3f4a57; --gt-muted-2: #66717e; --gt-grid: rgba(30, 30, 30, 0.07);
+	--gt-font: 'Silkscreen', 'Archivo', monospace; --gt-weight: 700; --gt-case: none; --gt-track: 0;
+	--gt-bg: linear-gradient(180deg, #7eb6ff 0, #a8ceff 900px, #c9e2ff 100%);
+	--gt-bar: #7eb6ff; --gt-foot: #c9e2ff;
+}
+html[data-game='mw2'] {
+	--gt-dark: #1d2019; --gt-light: #dde3d2;
+	--gt-paper: #121410; --gt-ink: #dde3d2; --gt-card: #1b1e17; --gt-block: #1d2019; --gt-on-block: #dde3d2;
+	--gt-accent: #9fd356; --gt-on-accent: #121410; --gt-hard: #9fd356; --gt-soft: rgba(0, 0, 0, 0.5);
+	--gt-muted: #a3ab95; --gt-muted-2: #808873; --gt-grid: rgba(159, 211, 86, 0.06);
+	--gt-font: 'Black Ops One', 'Archivo', sans-serif; --gt-weight: 400; --gt-case: uppercase; --gt-track: 0.02em;
+	--gt-bg: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(60, 70, 40, 0.25), transparent 70%), linear-gradient(rgba(159, 211, 86, 0.03) 1px, transparent 1px) 0 0/100% 3px, #121410;
+}
+html[data-game='itt'] {
+	--gt-dark: #2a2235; --gt-light: #fff6e8;
+	--gt-paper: #fff6e8; --gt-ink: #2a2235; --gt-card: #ffffff; --gt-block: #2a2235; --gt-on-block: #fff6e8;
+	--gt-accent: #f29b38; --gt-on-accent: #2a2235; --gt-hard: #4ba3e3; --gt-soft: rgba(42, 34, 53, 0.18);
+	--gt-muted: #5c5468; --gt-muted-2: #857d90; --gt-grid: rgba(42, 34, 53, 0.06);
+	--gt-font: 'Fredoka', 'Archivo', sans-serif; --gt-weight: 700; --gt-case: none; --gt-track: 0;
+	--gt-bg: radial-gradient(ellipse 50% 40% at 0% 0%, rgba(75, 163, 227, 0.28), transparent 70%), radial-gradient(ellipse 50% 40% at 100% 0%, rgba(242, 155, 56, 0.28), transparent 70%), #fff6e8;
+}
+html[data-game='pokemon'] {
+	--gt-dark: #2b2b33; --gt-light: #f0f8ec;
+	--gt-paper: #e3f4dd; --gt-ink: #2b2b33; --gt-card: #ffffff; --gt-block: #2b2b33; --gt-on-block: #f0f8ec;
+	--gt-accent: #2fbf71; --gt-on-accent: #2b2b33; --gt-hard: #2b2b33; --gt-soft: rgba(43, 43, 51, 0.18);
+	--gt-muted: #4d5a4f; --gt-muted-2: #77847a; --gt-grid: rgba(43, 43, 51, 0.06);
+	--gt-font: 'Press Start 2P', 'Archivo', monospace; --gt-weight: 400; --gt-case: none; --gt-track: 0;
+	--gt-bg: repeating-conic-gradient(#cdebc3 0 25%, #c4e6b9 0 50%) 0 0/16px 16px, #cdebc3;
+	--gt-bar: #cdebc3;
+	--gt-scale: 0.62; /* the pixel font runs very wide */
+}
+html[data-game='doglife'] {
+	--gt-dark: #3a2618; --gt-light: #ffe8a3;
+	--gt-paper: #ffefc2; --gt-ink: #3a2618; --gt-card: #fffaf0; --gt-block: #3a2618; --gt-on-block: #ffe8a3;
+	--gt-accent: #f6b93b; --gt-on-accent: #3a2618; --gt-hard: #3a2618; --gt-soft: rgba(58, 38, 24, 0.2);
+	--gt-muted: #6b5240; --gt-muted-2: #8e7562; --gt-grid: rgba(58, 38, 24, 0.07);
+	--gt-font: 'Bangers', 'Archivo', sans-serif; --gt-weight: 400; --gt-case: uppercase; --gt-track: 0.03em;
+	--gt-bg: radial-gradient(circle at 10px 10px, rgba(122, 82, 48, 0.12) 3px, transparent 4px) 0 0/48px 48px, linear-gradient(180deg, #ffe8a3, #f7d77a);
+	--gt-bar: #ffe8a3; --gt-foot: #f7d77a;
+}
+html[data-game='gta6'] {
+	--gt-dark: #2a0a3a; --gt-light: #fff0f8;
+	--gt-paper: #c22d97; --gt-ink: #ffffff; --gt-card: #3a0f4e; --gt-block: #2a0a3a; --gt-on-block: #fff0f8;
+	--gt-accent: #ffb52e; --gt-on-accent: #2a0a3a; --gt-hard: #4a0d63; --gt-soft: rgba(42, 10, 58, 0.45);
+	--gt-muted: #fff0f8; --gt-muted-2: #f3cde6; --gt-grid: rgba(255, 255, 255, 0.07);
+	--gt-font: 'Righteous', 'Archivo', sans-serif; --gt-weight: 400; --gt-case: uppercase; --gt-track: 0;
+	--gt-bg: transparent; /* the page sits on the palm backdrop below */
+	--gt-bar: #2a0a3a; --gt-foot: #2a0a3a;
+}
+/* GTA VI: one pink sky with palms behind every page. It stays put while the page scrolls (its own fixed
+   layer, not background-attachment, which repaints on every frame). Deep enough for white text (4.5:1). */
+html[data-game='gta6'] body {
+	background: transparent;
+}
+html[data-game='gta6'] body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	--palms: min(100%, 130vw);
+	background:
+		url('./backdrops/gta6-palms-left.svg') left bottom / auto var(--palms) no-repeat,
+		url('./backdrops/gta6-palms-right.svg') right bottom / auto var(--palms) no-repeat,
+		linear-gradient(180deg, #b02e9c, #c22d97 45%, #cf3388);
+}
+html[data-game='gta6'][data-page='/'] main .hero {
+	background-color: transparent;
+}
+html[data-game='gta6'][data-page='/career'] main .station {
+	--bg: #4a0d63; /* text on the active filter */
+	--dim: #fff0f8;
+	--acc-t: #ffffff;
+	--line: #ffffff;
+	background: transparent;
+}
+/* dark surfaces: hard shadows in pink, the dark plum one would vanish */
+html[data-game='gta6'] :is(.header, footer):not(main *) {
+	--hard: #ff5fa2;
+	--muted: #d9bfe6;
+}
+html[data-game='gta6'] footer:not(main *, .header) {
+	--paper: var(--gt-foot);
+}
+html[data-game='gta6'] main .case {
+	--paper: #2a0a3a;
+	--hard: #ff5fa2;
+	--muted: #d9bfe6;
+	--muted-2: #b394c4;
+}
+
+/* ── tokens: header, footer and the page itself (manual and hobbies style their pages on their own) ── */
+html[data-game] :is(.header, footer),
+html[data-game]:not([data-page='/manual'], [data-page='/hobbies']) main {
+	--paper: var(--gt-paper);
+	--ink: var(--gt-ink);
+	--card: var(--gt-card);
+	--block: var(--gt-block);
+	--on-block: var(--gt-on-block);
+	--accent: var(--gt-accent);
+	--on-accent: var(--gt-on-accent);
+	--hard: var(--gt-hard);
+	--soft: var(--gt-soft);
+	--muted: var(--gt-muted);
+	--muted-2: var(--gt-muted-2);
+	--grid: var(--gt-grid);
+	color: var(--ink);
+	transition: background-color 0.4s, color 0.4s;
+}
+
+/* ── header + footer ── */
+html[data-game] .header {
+	--paper: var(--gt-bar, var(--gt-paper));
+	--card: var(--paper);
+	background: var(--paper);
+}
+html[data-game] footer {
+	--paper: var(--gt-foot, var(--gt-paper));
+	background: var(--paper);
+	border-top: var(--rule) solid var(--ink);
+}
+html[data-game] .header .brand span {
+	font-family: var(--gt-font);
+	font-weight: var(--gt-weight);
+	font-stretch: 100%;
+	font-size: calc(20px * var(--gt-scale, 1));
+}
+
+/* ── page background ── */
+html[data-game]:not([data-page='/manual'], [data-page='/hobbies']) main {
+	background: var(--gt-bg);
+}
+html[data-game]:not([data-page='/manual'], [data-page='/hobbies']) {
+	background: var(--gt-paper);
+	color-scheme: normal;
+}
+/* headlines in the game's type; the fit action shrinks them again if a font runs wider */
+/* home + case studies: all headlines; career + poster wall: only the page title (the h2s inside the
+   departure board are small labels) */
+html[data-game]:is([data-page='/'], [data-page^='/work/']) main :is(h1, h2, .display),
+html[data-game]:is([data-page='/career'], [data-page='/work']) main :is(h1, .display) {
+	font-family: var(--gt-font) !important;
+	font-weight: var(--gt-weight) !important;
+	font-stretch: 100% !important;
+	text-transform: var(--gt-case);
+	letter-spacing: var(--gt-track) !important;
+}
+/* the Pokémon pixel font is about twice as wide: the hero name gets its own size */
+html[data-game='pokemon'][data-page='/'] main .hero h1 {
+	font-size: clamp(44px, 6.6vw, 96px) !important;
+	line-height: 1.15 !important;
+}
+html[data-game='pokemon']:is([data-page='/'], [data-page^='/work/']) main :is(h2, .display):not(.hero h1),
+html[data-game='pokemon']:is([data-page='/career'], [data-page='/work']) main :is(h1, .display) {
+	font-size: calc(var(--fs-section) * 0.6) !important;
+	line-height: 1.2 !important;
+}
+
+/* ── manual: the desk and its control bar take the theme, the booklet stays a printed booklet ── */
+html[data-game][data-page='/manual'] main .desk {
+	/* the booklet keeps its paper, type and layout; only its signal colour follows the theme */
+	--book-acc: var(--gt-accent);
+	--accent: var(--gt-accent);
+	--desk: var(--gt-bar, var(--gt-paper));
+	--desk-ink: var(--gt-ink);
+	--desk-acc: var(--gt-accent);
+	--desk-on: var(--gt-on-accent);
+	--desk-mute: var(--gt-muted);
+	background: var(--gt-bg);
+}
+
+/* ── work: the wall takes the theme's colours, the posters stay printed posters ── */
+html[data-game][data-page='/work'] .wall {
+	--wall: color-mix(in srgb, var(--gt-paper) 86%, var(--gt-ink));
+	--wall-scrap: color-mix(in srgb, var(--gt-paper) 74%, var(--gt-ink));
+	background-image: radial-gradient(color-mix(in srgb, var(--gt-ink) 9%, transparent) 1px, transparent 1px);
+}
+
+/* ── ticket machine (receipt printer overlay): body, edge, screen and buttons in the theme; the
+   receipt stays paper. It lives outside <main>, so it gets the tokens itself. ── */
+html[data-game] .overlay {
+	--accent: var(--gt-accent);
+	--black: var(--gt-dark);
+	--paper-c: var(--gt-light);
+}
+
+/* ── page transition (PageShutter): a dark panel with the accent edge. It sits outside <main> and the
+   header, so it gets the theme's dark/light pair and accent itself, plus the theme font for the name. ── */
+html[data-game] .shutter {
+	--accent: var(--gt-accent);
+	--block: var(--gt-dark);
+	--on-block: var(--gt-light);
+}
+html[data-game] .shutter .name {
+	font-family: var(--gt-font);
+	font-weight: var(--gt-weight);
+	font-stretch: 100%;
+	letter-spacing: var(--gt-track);
+}
+
+/* ── mobile nav (fullscreen menu): dark by design, so it takes the theme's dark/light pair like the
+   ticket machine. It lives outside <main> and the header, so it gets the tokens itself. ── */
+html[data-game] #ak-nav {
+	--accent: var(--gt-accent);
+	--black: var(--gt-dark);
+	--paper-c: var(--gt-light);
+	--muted-2: color-mix(in srgb, var(--gt-light) 62%, var(--gt-dark));
+	--nav-rule: color-mix(in srgb, var(--gt-light) 16%, var(--gt-dark));
+	--nav-press: color-mix(in srgb, var(--gt-light) 8%, var(--gt-dark));
+}
+html[data-game] #ak-nav :is(.brand span, .big, .ticket) {
+	font-family: var(--gt-font);
+	font-weight: var(--gt-weight);
+	font-stretch: 100%;
+	letter-spacing: var(--gt-track);
+}
+html[data-game='pokemon'] #ak-nav .big {
+	font-size: clamp(22px, 7vw, 30px);
+	line-height: 1.2;
+}
+
+/* case study headline: let it shrink in its row so the fit action can size the wider theme font down */
+html[data-game] main .head h1 {
+	min-width: 0;
+	/* the 0.8 line height is tuned to condensed Archivo; theme fonts have taller glyphs */
+	line-height: 0.95 !important;
+}
+html:is([data-game='minecraft'], [data-game='pokemon']) main .head h1 {
+	line-height: 1.1 !important;
+}
+@media (max-width: 720px) {
+	/* Material Array: on phones the poster art normally tucks in beside the short second line. A theme
+	   font is wider, so the headline takes the full width and the art moves onto its own row below */
+	html[data-game][data-page='/work/material-array'] main .head .top {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	html[data-game][data-page='/work/material-array'] main .head .art {
+		position: static;
+		align-self: flex-end;
+		margin-top: 6px;
+	}
+}
+
+/* ── light switch → eject: a game theme brings its own colours, so the light switch has nothing to
+   switch. The eject button (Header.svelte) takes its place and removes the theme. */
+html[data-game] .header .bulb {
+	display: none;
+}
+html[data-game] .header .eject {
+	display: flex;
+}
+
+/* ── case study illustrations on dark pages ──
+   The poster illustrations are drawn in black for paper. On a dark theme (and in the normal dark
+   mode) they sit on a light plate like a printed sticker, so the black lines stay readable.
+   EmirPi-Boy and Kampf um Granada are dark pages by design, their art is drawn for that. */
+:is(
+		html:is([data-game='elden'], [data-game='cyber'], [data-game='ds2'], [data-game='valheim'], [data-game='mw2'], [data-game='gta6']),
+		html[data-theme='dark']:not([data-game])
+	):not([data-page='/work/emirpi-boy'], [data-page='/work/kampf-um-granada'])
+	main
+	.head
+	.art {
+	box-sizing: border-box;
+	padding: clamp(6px, 0.9vw, 12px);
+	background: #f5f4ef;
+	box-shadow: 6px 6px 0 var(--accent);
+	rotate: 2deg;
+}
+
+/* ── poster titles and the "Off the wall" cards in the game's type ──
+   They are sized for condensed Archivo; the fit action (Posters, PosterWall, OffTheWall) shrinks the
+   wider theme fonts back into their poster or card. */
+html[data-game][data-page='/'] main :is(.poster .title, .more .ttl, .more .move),
+html[data-game][data-page='/work'] main .poster .title {
+	font-family: var(--gt-font) !important;
+	font-weight: var(--gt-weight) !important;
+	font-stretch: 100% !important;
+	letter-spacing: var(--gt-track) !important;
+	text-transform: var(--gt-case);
+	line-height: 0.95;
+}
+html:is([data-game='minecraft'], [data-game='pokemon']):is([data-page='/'], [data-page='/work']) main :is(.poster .title, .more .ttl, .more .move) {
+	line-height: 1.1;
+}

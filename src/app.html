@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#f5f4ef" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<script>
+			// Apply stored theme + language before first paint (no flash).
+			try {
+				var t = localStorage.getItem('ak-theme');
+				if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+				var l = localStorage.getItem('ak-lang');
+				if (l === 'de' || l === 'ch') document.documentElement.lang = 'de'; // 'ch': saved by an older version
+				var g = sessionStorage.getItem('ak-game');
+				if (g) document.documentElement.dataset.game = g;
+				// the fun / TL;DR menu on / was already answered in this session: keep it hidden
+				if (sessionStorage.getItem('ak-mode')) document.documentElement.dataset.modeSeen = '1';
+			} catch (e) {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

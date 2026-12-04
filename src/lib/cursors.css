@@ -1,0 +1,127 @@
+/* ───────── Cursors ─────────
+   Black body, white outline: reads on paper, black and neon alike, so both themes share one set
+   (light/ and dark/ hold the same images, kept separate in case they ever diverge).
+   Clickable things get a blocky pointing hand; the notes pad in the manual a pencil; draggable chess pieces an open hand, a fist while dragged. Pressing nudges the cursor down-right
+   (html.cur-down, lib/cursor.js).
+   Native CSS cursors, no JS follower: zero lag, OS acceleration intact.
+   Sources: lib/cursors/svg, rendered to 32px PNGs at 1x and 2x.
+   Only for a real mouse/trackpad; touch and Windows high-contrast keep the system cursors. */
+
+/* Base: a plain url() cursor, which every desktop browser understands. */
+@media (hover: hover) and (pointer: fine) {
+	:root {
+		--cur-default: url('./cursors/light/arrow.png') 3 2, default;
+		--cur-pointer: url('./cursors/light/pointer.png') 12 3, pointer;
+		--cur-rotate: url('./cursors/light/rotate.png') 16 16, pointer;
+		--cur-text: url('./cursors/light/text.png') 16 16, text;
+		--cur-pencil: url('./cursors/light/pencil.png') 3 3, crosshair;
+		--cur-grab: url('./cursors/light/grab.png') 16 16, grab;
+		--cur-grabbing: url('./cursors/light/grabbing.png') 16 16, grabbing;
+		--cur-no: url('./cursors/light/no.png') 15 15, not-allowed;
+		--cur-hand: url('./cursors/light/hand.png') 16 14, grab;
+		--cur-fist: url('./cursors/light/fist.png') 16 16, grabbing;
+	}
+	:root[data-theme='dark'] {
+		--cur-default: url('./cursors/dark/arrow.png') 3 2, default;
+		--cur-pointer: url('./cursors/dark/pointer.png') 12 3, pointer;
+		--cur-rotate: url('./cursors/dark/rotate.png') 16 16, pointer;
+		--cur-text: url('./cursors/dark/text.png') 16 16, text;
+		--cur-pencil: url('./cursors/dark/pencil.png') 3 3, crosshair;
+		--cur-grab: url('./cursors/dark/grab.png') 16 16, grab;
+		--cur-grabbing: url('./cursors/dark/grabbing.png') 16 16, grabbing;
+		--cur-no: url('./cursors/dark/no.png') 15 15, not-allowed;
+		--cur-hand: url('./cursors/dark/hand.png') 16 14, grab;
+		--cur-fist: url('./cursors/dark/fist.png') 16 16, grabbing;
+	}
+	:root.cur-down {
+		--cur-default: url('./cursors/light/arrow-down.png') 3 2, default;
+		--cur-pointer: url('./cursors/light/pointer-down.png') 12 3, pointer;
+	}
+	:root.cur-down[data-theme='dark'] {
+		--cur-default: url('./cursors/dark/arrow-down.png') 3 2, default;
+		--cur-pointer: url('./cursors/dark/pointer-down.png') 12 3, pointer;
+	}
+
+	/* Sharper on Retina where the browser accepts image-set() in cursor (tested, not assumed:
+	   a browser that can't parse it skips this block and keeps the base above). */
+	@supports (cursor: image-set(url('data:,x') 1x) 0 0, auto) {
+		:root {
+			--cur-default: image-set(url('./cursors/light/arrow.png') 1x, url('./cursors/light/arrow@2x.png') 2x) 3 2, default;
+			--cur-pointer: image-set(url('./cursors/light/pointer.png') 1x, url('./cursors/light/pointer@2x.png') 2x) 12 3, pointer;
+			--cur-rotate: image-set(url('./cursors/light/rotate.png') 1x, url('./cursors/light/rotate@2x.png') 2x) 16 16, pointer;
+			--cur-text: image-set(url('./cursors/light/text.png') 1x, url('./cursors/light/text@2x.png') 2x) 16 16, text;
+			--cur-pencil: image-set(url('./cursors/light/pencil.png') 1x, url('./cursors/light/pencil@2x.png') 2x) 3 3, crosshair;
+			--cur-grab: image-set(url('./cursors/light/grab.png') 1x, url('./cursors/light/grab@2x.png') 2x) 16 16, grab;
+			--cur-grabbing: image-set(url('./cursors/light/grabbing.png') 1x, url('./cursors/light/grabbing@2x.png') 2x) 16 16, grabbing;
+			--cur-no: image-set(url('./cursors/light/no.png') 1x, url('./cursors/light/no@2x.png') 2x) 15 15, not-allowed;
+			--cur-hand: image-set(url('./cursors/light/hand.png') 1x, url('./cursors/light/hand@2x.png') 2x) 16 14, grab;
+			--cur-fist: image-set(url('./cursors/light/fist.png') 1x, url('./cursors/light/fist@2x.png') 2x) 16 16, grabbing;
+		}
+		:root[data-theme='dark'] {
+			--cur-default: image-set(url('./cursors/dark/arrow.png') 1x, url('./cursors/dark/arrow@2x.png') 2x) 3 2, default;
+			--cur-pointer: image-set(url('./cursors/dark/pointer.png') 1x, url('./cursors/dark/pointer@2x.png') 2x) 12 3, pointer;
+			--cur-rotate: image-set(url('./cursors/dark/rotate.png') 1x, url('./cursors/dark/rotate@2x.png') 2x) 16 16, pointer;
+			--cur-text: image-set(url('./cursors/dark/text.png') 1x, url('./cursors/dark/text@2x.png') 2x) 16 16, text;
+			--cur-pencil: image-set(url('./cursors/dark/pencil.png') 1x, url('./cursors/dark/pencil@2x.png') 2x) 3 3, crosshair;
+			--cur-grab: image-set(url('./cursors/dark/grab.png') 1x, url('./cursors/dark/grab@2x.png') 2x) 16 16, grab;
+			--cur-grabbing: image-set(url('./cursors/dark/grabbing.png') 1x, url('./cursors/dark/grabbing@2x.png') 2x) 16 16, grabbing;
+			--cur-no: image-set(url('./cursors/dark/no.png') 1x, url('./cursors/dark/no@2x.png') 2x) 15 15, not-allowed;
+			--cur-hand: image-set(url('./cursors/dark/hand.png') 1x, url('./cursors/dark/hand@2x.png') 2x) 16 14, grab;
+			--cur-fist: image-set(url('./cursors/dark/fist.png') 1x, url('./cursors/dark/fist@2x.png') 2x) 16 16, grabbing;
+		}
+		:root.cur-down {
+			--cur-default: image-set(url('./cursors/light/arrow-down.png') 1x, url('./cursors/light/arrow-down@2x.png') 2x) 3 2, default;
+			--cur-pointer: image-set(url('./cursors/light/pointer-down.png') 1x, url('./cursors/light/pointer-down@2x.png') 2x) 12 3, pointer;
+		}
+		:root.cur-down[data-theme='dark'] {
+			--cur-default: image-set(url('./cursors/dark/arrow-down.png') 1x, url('./cursors/dark/arrow-down@2x.png') 2x) 3 2, default;
+			--cur-pointer: image-set(url('./cursors/dark/pointer-down.png') 1x, url('./cursors/dark/pointer-down@2x.png') 2x) 12 3, pointer;
+		}
+	}
+}
+
+/* Windows high-contrast: back to the system cursors */
+@media (forced-colors: active) {
+	:root,
+	:root[data-theme='dark'],
+	:root.cur-down,
+	:root.cur-down[data-theme='dark'] {
+		--cur-default: default;
+		--cur-pointer: pointer;
+		--cur-rotate: pointer;
+		--cur-text: text;
+		--cur-pencil: crosshair;
+		--cur-grab: grab;
+		--cur-grabbing: grabbing;
+		--cur-no: not-allowed;
+		--cur-hand: grab;
+		--cur-fist: grabbing;
+	}
+}
+
+html {
+	cursor: var(--cur-default, auto);
+}
+a[href],
+button,
+[role='button'],
+summary,
+label[for],
+select {
+	cursor: var(--cur-pointer, pointer);
+}
+input:not([type='button'], [type='submit'], [type='reset'], [type='checkbox'], [type='radio'], [type='range'], [type='color']),
+textarea,
+[contenteditable='true'] {
+	cursor: var(--cur-text, text);
+}
+:disabled,
+[aria-disabled='true'] {
+	cursor: var(--cur-no, not-allowed);
+}
+
+/* a chess piece in the hand: the fist wins everywhere until it is put down (html.cur-fist, Chess.svelte) */
+:root.cur-fist,
+:root.cur-fist * {
+	cursor: var(--cur-fist, grabbing) !important;
+}
