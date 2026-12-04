@@ -19,16 +19,12 @@
 		['CSS', 'code', 'LinkedIndigestion', 'css', 1],
 		['JavaScript', 'code', 'LinkedIndigestion', 'javascript', 1],
 		['Claude API', 'code', 'LinkedIndigestion', 'claude-api', 1],
-		['Stakeholder map', 'method', 'Material Array', '', 0],
-		['Service blueprint', 'method', 'Material Array', '', 0],
-		['User research', 'method', 'DigiKick · BewerbMich', '', 0],
-		['Prototyping', 'method', 'DigiKick · EmirPi-Boy · BewerbMich', '', 0],
 		['WordPress', 'platform', 'Freelance client sites', 'wordpress', 1],
 		['Odoo', 'platform', 'Tells Armory', 'odoo', 0.6]
 	];
 	/** Desktop sticker positions on an 800 × 500 lid: [x, y, rotation] */
-	const P = [[30, 28, -6], [272, 116, 4], [226, 22, 3], [326, 30, -4], [436, 26, 6], [640, 24, -5], [560, 130, 3], [30, 236, -4], [120, 242, 5], [206, 232, -3], [706, 322, 6], [30, 140, 3], [490, 234, -2], [30, 346, 5], [510, 350, -3], [250, 400, -4], [400, 418, 6]];
-	const ROT_MOB = [-4, 3, -2, 5, -3, 2, -5, 3, -2, 4, -3, 2, -4, 3, -2, 4, -3];
+	const P = [[30, 28, -6], [272, 116, 4], [226, 22, 3], [326, 30, -4], [436, 26, 6], [640, 24, -5], [560, 130, 3], [30, 236, -4], [120, 242, 5], [206, 232, -3], [530, 250, -3], [40, 360, 5], [400, 418, 6]];
+	const ROT_MOB = [-4, 3, -2, 5, -3, 2, -5, 3, -2, 4, -3, 4, -3];
 
 	let hover = $state(/** @type {number|null} */ (null));
 	let touch = $state(false);
@@ -103,10 +99,6 @@
 			<span class="sw-label">{t().tools.switchLabel}</span>
 			<span class="track" aria-hidden="true"><span>{t().tools.crooked}</span><span>{t().tools.straight}</span><i class="knob"></i></span>
 		</button>
-		<div class="legend mono">
-			<span><i class="sw tool"></i>{t().tools.legendTools}</span>
-			<span><i class="sw method"></i>{t().tools.legendMethods}</span>
-		</div>
 		<div class="note mono">{@html tidy ? t().tools.noteTidy : t().tools.note}</div>
 	</div>
 
@@ -281,31 +273,6 @@
 	}
 	.idle {
 		opacity: 0.7;
-	}
-	.legend {
-		margin-top: 16px;
-		display: flex;
-		gap: 20px;
-		font-size: 13px;
-	}
-	.legend span {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-	}
-	.sw {
-		width: 18px;
-		height: 14px;
-		border: 2px solid var(--black);
-	}
-	.sw.tool {
-		background: #fff;
-		border-radius: 3px;
-		box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
-	}
-	.sw.method {
-		background: var(--paper-c);
-		border-style: dashed;
 	}
 	.note {
 		margin-top: 22px;
@@ -649,12 +616,6 @@
 		}
 		.laptop {
 			flex: 0 0 min(380px, 52%);
-		}
-	}
-	/* phones: the legend (frame = tool, dashed = method) goes, the switch and its punchline stay */
-	@media (max-width: 640px) {
-		.legend {
-			display: none;
 		}
 	}
 	@media (hover: hover) {

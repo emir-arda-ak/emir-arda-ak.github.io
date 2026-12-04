@@ -282,6 +282,10 @@
 	/* phones: one row you swipe along, the next poster peeking in at the edge. The row runs to the
 	   screen edges; the room above and below is for the tape and the tilt, which the scroller would clip */
 	@media (max-width: 640px) {
+		.top {
+			border-bottom: 0;
+			padding-bottom: 0;
+		}
 		.row {
 			grid-template-columns: none;
 			grid-auto-flow: column;

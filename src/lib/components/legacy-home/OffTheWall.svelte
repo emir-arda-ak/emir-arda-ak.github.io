@@ -384,6 +384,10 @@
 		.side {
 			display: none;
 		}
+		.top {
+			border-bottom: 0;
+			padding-bottom: 0;
+		}
 	}
 	@media (max-width: 520px) {
 		.r {

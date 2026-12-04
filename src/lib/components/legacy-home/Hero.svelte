@@ -836,15 +836,9 @@
 			font-size: 19px;
 			line-height: 1.25;
 		}
-		/* full width on phones, arrow at the far end */
+		/* phones: no poster-wall button (the scroll cue is already gone), the menu still leads to the work */
 		.way {
-			margin-top: 14px;
-			gap: 4px;
-		}
-		.cta {
-			flex: 1 1 100%;
-			display: flex;
-			justify-content: space-between;
+			display: none;
 		}
 	}
 </style>

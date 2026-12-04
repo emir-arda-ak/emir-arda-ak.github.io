@@ -223,12 +223,13 @@
 				</button>
 			{/each}
 		</div>
+	</div>
+	<div class="shelf-nav">
+		<!-- phones: the credit of the cover in the middle shares the row with ← → -->
 		{#if sel >= 0}
 			{@const cover = bookCovers[books[sel][0]]}
 			<p class="rcredit"><a href={cover.source}>{c.cover} © {cover.publisher}</a></p>
 		{/if}
-	</div>
-	<div class="shelf-nav">
 		<button type="button" class="btn-ghost" aria-label={c.prev} disabled={sel === 0} onclick={() => step(-1)}>←</button>
 		<span class="hob-mono count" aria-hidden="true">{sel < 0 ? '--' : pad2(sel + 1)} / {pad2(books.length)}</span>
 		<button type="button" class="btn-ghost" aria-label={c.next} disabled={sel === books.length - 1} onclick={() => step(1)}>→</button>
@@ -679,6 +680,7 @@
 	/* Phones: no shelf. The covers lie in a swipe row, the one in the middle is the selected book, its
 	   neighbours sit a little smaller beside it. The row runs through the card padding to the frame. */
 	.reelbox,
+	.rcredit,
 	.hint-swipe {
 		display: none;
 	}
@@ -693,18 +695,22 @@
 		.hint-swipe {
 			display: inline;
 		}
+		/* tighter on phones, so the module fits a screen better */
+		.books {
+			gap: 14px;
+		}
 		.reelbox {
 			display: block;
-			margin-top: -14px;
+			margin-top: -10px;
 		}
 		.reel {
-			--rw: 150px;
+			--rw: 116px;
 			position: relative;
 			display: flex;
 			align-items: center;
 			margin-inline: calc(-1 * var(--hob-pad));
 			/* half the row minus half a cover: the first and the last book can reach the middle too */
-			padding: 10px calc(50% + var(--hob-pad) - var(--rw) / 2) 18px;
+			padding: 8px calc(50% + var(--hob-pad) - var(--rw) / 2) 14px;
 			overflow-x: auto;
 			overflow-y: hidden;
 			overscroll-behavior-x: contain;
@@ -742,8 +748,10 @@
 			height: auto;
 		}
 		.rcredit {
+			display: block;
+			flex: 1 1 auto;
+			min-width: 0;
 			margin: 0;
-			text-align: center;
 			font-family: var(--mono);
 			font-size: 10px;
 			line-height: 1.5;
@@ -754,13 +762,20 @@
 			text-underline-offset: 3px;
 		}
 		.shelf-nav {
-			margin-top: -8px;
-			justify-content: center;
+			margin-top: -6px;
+			gap: 8px;
 		}
-	}
-	@media (max-width: 360px) {
-		.reel {
-			--rw: 128px;
+		.count {
+			white-space: nowrap;
+		}
+		.card {
+			padding: 14px 16px;
+		}
+		.score {
+			padding-top: 12px;
+		}
+		.review {
+			margin-top: 10px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
