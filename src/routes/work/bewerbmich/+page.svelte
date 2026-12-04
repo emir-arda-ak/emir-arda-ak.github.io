@@ -381,5 +381,11 @@
 		.numbers > div, .numbers > div:first-child, .numbers > div:last-child { padding: 20px 0; }
 		.numbers > div + div { border-left: 0; border-top: 1px solid var(--ink); }
 		.aff { margin-top: 64px; }
+		/* phone: the arrows sit up top next to the count (as on DigiKick), so a long text can't push them around */
+		.stext { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+		.stext > * { grid-column: 1 / -1; }
+		.stext > .small-label { grid-row: 1; grid-column: 1; }
+		.stext > .snav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
+		.stext > .tag { justify-self: start; margin-top: 16px; }
 	}
 </style>
