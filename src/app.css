@@ -193,6 +193,12 @@ button {
 	cursor: var(--cur-pointer, pointer);
 }
 
+/* Fast taps on a control (e.g. spamming carousel arrows) must not double-tap-zoom the page on phones.
+   Pinch zoom stays. :where() keeps it at zero specificity, so a component's own touch-action wins. */
+:where(button, a[href], [role='button'], [role='tab'], [role='switch'], label, summary, input, select) {
+	touch-action: manipulation;
+}
+
 mark {
 	background: var(--accent);
 	color: var(--on-accent);
