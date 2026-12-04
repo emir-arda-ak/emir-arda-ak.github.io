@@ -59,6 +59,7 @@
 		const foot = [...document.querySelectorAll('footer')].pop();
 		const footH = wide ? (foot?.offsetHeight ?? 0) : 0;
 		avail = Math.max(320, window.innerHeight - header - (bar?.offsetHeight ?? 70) - footH);
+		checkMore();
 		if (!book || !wide) return (fitZoom = 1);
 		const natural = book.getBoundingClientRect().height / fitZoom;
 		const naturalW = book.getBoundingClientRect().width / fitZoom;
@@ -67,6 +68,14 @@
 		if (force === true || z < fitZoom || z - fitZoom > GROW_MIN) fitZoom = z;
 	}
 	const refit = () => fit(true);
+
+	/* phones: a long page goes on below the controls bar; a tab on the bar says so until its end is in view */
+	let more = $state(false);
+	function checkMore() {
+		if (wide || !book || !bar) return (more = false);
+		more = book.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 24;
+	}
+	const scrollMore = () => window.scrollBy({ top: window.innerHeight * 0.6, behavior: reducedMotion() ? 'auto' : 'smooth' });
 
 	const N = $derived(wide ? SPREADS : PAGES.length); // number of leaves
 	const pos = $derived(wide ? Math.ceil(p / 2) : p);
@@ -179,12 +188,14 @@
 		const foot = [...document.querySelectorAll('footer')].pop();
 		if (foot) ro.observe(foot);
 		window.addEventListener('resize', refit);
+		window.addEventListener('scroll', checkMore, { passive: true });
 		document.fonts?.ready.then(refit);
 		requestAnimationFrame(() => requestAnimationFrame(() => (ready = true)));
 		return () => {
 			mq.removeEventListener('change', set);
 			ro.disconnect();
 			window.removeEventListener('resize', refit);
+			window.removeEventListener('scroll', checkMore);
 			clearTimeout(timer);
 		};
 	});
@@ -216,7 +227,9 @@
 				<div class="blk blk-l" aria-hidden="true" style="opacity: {pos > 1 ? 1 : 0}"></div>
 				<div class="blk blk-r" aria-hidden="true" style="opacity: {pos < N - 1 ? 1 : 0}"></div>
 			{:else}
-				<div class="blk" aria-hidden="true"></div>
+				<!-- single page: the turned pages stack up on the left, the ones still to read on the right -->
+				<div class="blk blk-done" aria-hidden="true" style="opacity: {pos > 0 ? 1 : 0}"></div>
+				<div class="blk" aria-hidden="true" style="opacity: {pos < N - 1 ? 1 : 0}"></div>
 			{/if}
 
 			{#each leaves as l (l.i + (wide ? 'w' : 's'))}
@@ -244,6 +257,9 @@
 
 	<!-- always pinned to the bottom of the window, so the buttons stay in reach on any screen -->
 	<div class="controls sticky" bind:this={bar}>
+		{#if more}
+			<button type="button" class="more" onclick={scrollMore}>{c.moreBelow} <span aria-hidden="true">↓</span></button>
+		{/if}
 		<button type="button" class="ctl" aria-label={c.prev} aria-disabled={pos === 0} onclick={prev}>
 			<span aria-hidden="true" class="ico">◀</span><span class="txt" aria-hidden="true">{c.prevShort}</span>
 		</button>
@@ -345,7 +361,8 @@
 			8px 8px 0 #b8b5aa,
 			24px 34px 50px rgba(0, 0, 0, 0.55);
 	}
-	.blk-l {
+	.blk-l,
+	.blk-done {
 		box-shadow:
 			-2px 2px 0 #e6e3d8,
 			-4px 4px 0 #cfccc1,
@@ -497,7 +514,46 @@
 		color: var(--desk-mute);
 	}
 
+	/* "more below": a small tab riding on the controls bar, it scrolls on when tapped */
+	.more {
+		position: absolute;
+		left: 50%;
+		bottom: calc(100% + 12px);
+		translate: -50% 0;
+		padding: 7px 12px;
+		border: 2px solid var(--black);
+		background: var(--desk-acc);
+		color: var(--on-accent);
+		box-shadow: 3px 3px 0 var(--black);
+		font: 700 11px / 1 var(--mono);
+		letter-spacing: 0.08em;
+		white-space: nowrap;
+		cursor: var(--cur-pointer, pointer);
+		animation: more-bob 1.6s ease-in-out infinite;
+	}
+	.more:active {
+		box-shadow: 0 0 0 var(--black);
+		translate: calc(-50% + 3px) 3px;
+		animation: none;
+	}
+	.more:focus-visible {
+		outline: 3px solid var(--desk-ink);
+		outline-offset: 3px;
+	}
+	@keyframes more-bob {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-4px);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
+		.more {
+			animation: none;
+		}
 		.book,
 		.leaf,
 		.book:not(.wide) .leaf.flipped {

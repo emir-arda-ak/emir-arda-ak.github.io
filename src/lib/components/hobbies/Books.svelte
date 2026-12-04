@@ -77,7 +77,9 @@
 	const scoreOf = (/** @type {number|string} */ rating) => (rating === 'NOW' ? c.now : rating === 'TBR' ? c.tbr : `${rating} / 10`);
 </script>
 
-<section id="books" class="hob-mod g-books books" style="--rot:-0.8deg">
+<!-- straight on phones (--rot-m: 0): iOS draws the sideways-scrolling shelf as its own GPU layer and
+     rotates it with the card afterwards, without antialiasing, so the spine edges came out stair-stepped -->
+<section id="books" class="hob-mod g-books books" style="--rot:-0.8deg;--rot-m:0deg">
 	<div class="hob-head">
 		<HobTitle head={c.head} />
 		<span class="hint">{sel < 0 ? c.hint : c.backHint}</span><span class="hint-touch">{sel < 0 ? c.hintTouch : c.backHintTouch}</span>

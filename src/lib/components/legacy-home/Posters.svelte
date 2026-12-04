@@ -56,7 +56,7 @@
 				<span class="body">
 					<i class="tape" style={p.tape} aria-hidden="true"></i>
 					<span class="meta mono"><span>{c.tag}</span><span>{p.year}</span></span>
-					<span class="title" use:fit={{ min: game.key ? 0.4 : 1 }}>{@html c.title}</span>
+					<span class="title" use:fit={{ min: game.key ? 0.4 : 0.75 }}>{@html c.title}</span>
 					<span class="art"><p.art /></span>
 					<span class="text">{c.text}</span>
 					<span class="cta">{t().posters.tear}</span>
@@ -239,7 +239,7 @@
 	@media (max-width: 1000px) {
 		.row {
 			grid-template-columns: minmax(0, 1fr);
-			max-width: 440px;
+			max-width: 380px;
 			margin-inline: auto;
 			gap: 40px;
 		}
@@ -263,6 +263,13 @@
 		}
 	}
 	@media (max-width: 640px) {
+		/* phones: a bit smaller than the screen, so they read as posters on a wall, not as cards */
+		.row {
+			max-width: min(300px, 100% - 48px);
+		}
+		.art :global(svg) {
+			max-height: 140px;
+		}
 		.wallcta {
 			width: 100%;
 			justify-content: center;
