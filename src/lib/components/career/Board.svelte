@@ -1050,9 +1050,10 @@
 		.gap {
 			height: 24px;
 		}
-	}
-	@media (max-width: 359px) {
-		.plw {
+		/* phones: one thing less per train. The platform keeps its tile but drops the word (it pushed
+		   the tile past the board's edge), and the category tag repeats the group head above, so it goes. */
+		.plw,
+		.meta .cat {
 			display: none;
 		}
 	}
