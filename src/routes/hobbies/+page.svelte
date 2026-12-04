@@ -53,7 +53,6 @@
 
 <div class="hob-root {theme ? 'akT-' + theme : ''}">
 	<div class="hob-top">
-		<div class="label">{c.label}</div>
 		<h1 class="display t-h1" use:fit={{ min: 0.6 }}>{c.title}</h1>
 	</div>
 

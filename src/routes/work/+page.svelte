@@ -21,7 +21,6 @@
 <div class="page">
 	<div class="head">
 		<div>
-			<div class="label">{c.label}</div>
 			<h1 class="display t-h1" use:fit={{ min: 0.6 }}>{c.headline}</h1>
 		</div>
 		<button type="button" class="btn-primary toggle" aria-controls="work-view" onclick={() => ((tidy = !tidy), paperSound(tidy ? 'tidy' : 'mess'))}>

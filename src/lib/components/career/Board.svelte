@@ -199,7 +199,6 @@
 <section class="station" bind:this={el} style="--ne:{ne};--nd:{nd}">
 	<div class="head">
 		<div>
-			<div class="label acc">{c.label}</div>
 			<h1 class="display t-h1" use:fit={{ min: 0.6 }} style="--hl:{c.h1.length}">{c.h1}</h1>
 		</div>
 	</div>
@@ -481,9 +480,6 @@
 		justify-content: space-between;
 		gap: 16px 32px;
 		flex-wrap: wrap;
-	}
-	.acc {
-		color: var(--acc-t);
 	}
 	h1 {
 		margin-top: 10px;
@@ -1011,9 +1007,6 @@
 		.head {
 			flex-direction: column;
 			align-items: flex-start;
-		}
-		.label {
-			font-size: 12px;
 		}
 		.chips {
 			display: grid;
