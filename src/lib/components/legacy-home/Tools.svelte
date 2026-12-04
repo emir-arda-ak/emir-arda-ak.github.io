@@ -625,6 +625,32 @@
 			background: #2a2a28;
 		}
 	}
+	/* tablets: the laptop (or the tower, upright) stands next to the intro instead of below it, like on desktop */
+	@media (min-width: 761px) and (max-width: 1120px) {
+		.tools {
+			flex-direction: row;
+			align-items: center;
+		}
+		.intro {
+			flex: 0 1 340px;
+			min-width: 0;
+		}
+		.laptop {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+	}
+	@media (min-width: 761px) and (max-width: 1120px) and (orientation: portrait) {
+		.tools {
+			align-items: flex-start;
+		}
+		.intro {
+			flex: 1 1 0;
+		}
+		.laptop {
+			flex: 0 0 min(380px, 52%);
+		}
+	}
 	@media (hover: hover) {
 		.sticker:hover {
 			cursor: var(--cur-pointer, pointer);

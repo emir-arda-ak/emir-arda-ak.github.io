@@ -743,6 +743,13 @@
 		to { transform: translateX(-50%); }
 	}
 
+	/* tablets upright: the hero fills the screen (the 840px cap is for wide screens), the knob a size bigger */
+	@media (min-width: 761px) and (max-width: 1120px) and (orientation: portrait) {
+		.hero {
+			--logo: min(420px, 42vw);
+			min-height: calc(100svh - var(--header-h));
+		}
+	}
 	@media (max-width: 760px) {
 		.hero {
 			--logo: clamp(148px, 46vw, 240px);

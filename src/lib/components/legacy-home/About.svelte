@@ -29,6 +29,8 @@
 	const bubble = $derived(Math.max(-15, Math.min(15, -level * 2.2)));
 	const readout = $derived(Math.abs(level) < 0.05 ? '±0.0°' : (level > 0 ? '+' : '−') + Math.abs(level).toFixed(1) + '°');
 	const clampTilt = (v) => Math.max(REST - MAX, Math.min(REST + MAX, v));
+	// phones: the data sheet rows are folded away behind one button (they are four long paragraphs)
+	let sheetOpen = $state(false);
 
 	function release() {
 		if (torn) return;
@@ -204,6 +206,10 @@
 	<div class="sheet">
 		<div class="sheet-meta">
 			<span class="t-kicker sheet-k">[ {a.deckLabel} ]</span>
+			<!-- phones only: the same label as the button that unfolds the rows -->
+			<button type="button" class="btn-secondary sheet-toggle" aria-expanded={sheetOpen} aria-controls="about-facts" onclick={() => (sheetOpen = !sheetOpen)}>
+				{a.deckLabel} <span aria-hidden="true">{sheetOpen ? '−' : '+'}</span>
+			</button>
 			<a class="manual" href="{base}/manual/" data-sfx="own" onpointerenter={(e) => e.pointerType === 'mouse' && coverSound()}>
 				<span class="book" aria-hidden="true">
 					<span class="pg pg2"></span>
@@ -220,7 +226,7 @@
 				<span class="mcta">{a.manualCta}</span>
 			</a>
 		</div>
-		<dl class="facts">
+		<dl class="facts" id="about-facts" class:shut={!sheetOpen}>
 			{#each facts as b (b.k)}
 				<div class="fact">
 					<dt class="t-kicker"><strong>{b.k}</strong>{#if b.note}<span>{b.note}</span>{/if}</dt>
@@ -796,13 +802,108 @@
 			--hatch-o: 6px;
 		}
 	}
+	/* tablets: the photo and the intro stay side by side like on desktop, the title above both */
+	@media (min-width: 761px) and (max-width: 1000px) {
+		.about {
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+			column-gap: 40px;
+		}
+		.head {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+		.visuals {
+			grid-column: 1;
+			grid-row: 2;
+			height: 440px;
+			margin-top: 32px;
+		}
+		.copy {
+			grid-column: 2;
+			grid-row: 2;
+			padding-top: 40px;
+		}
+		.sheet {
+			grid-column: 1 / -1;
+			grid-row: 3;
+		}
+		.drive {
+			grid-column: 1 / -1;
+			grid-row: 4;
+		}
+		.two {
+			grid-column: 1 / -1;
+			grid-row: 5;
+		}
+	}
 	@media (max-width: 760px) {
 		.fact {
 			grid-template-columns: minmax(0, 1fr);
 			row-gap: 10px;
 		}
 	}
+	.sheet-toggle {
+		display: none;
+	}
+	/* tablets and phones: the smaller polaroid, the tag over its corner */
+	@media (max-width: 1000px) {
+		.polaroid,
+		.half,
+		.ghost {
+			height: 330px;
+			width: 260px;
+		}
+		.perf {
+			left: auto;
+			right: 0;
+			top: 262px;
+			width: 160px;
+			height: 160px;
+			padding: 14px;
+		}
+		.num {
+			font-size: 44px;
+		}
+	}
+	@media (max-width: 1000px) and (min-width: 641px) {
+		.visuals {
+			max-width: 340px;
+		}
+	}
 	@media (max-width: 640px) {
+		/* the rows unfold from the button; the bracket label gives way to it */
+		.sheet-k {
+			display: none;
+		}
+		.sheet-toggle {
+			display: inline-flex;
+			justify-self: stretch;
+			justify-content: space-between;
+		}
+		.facts.shut {
+			display: none;
+		}
+		/* the manual: a small booklet with its label beside it, not a whole screen of cover */
+		.manual {
+			justify-self: stretch;
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: 20px;
+		}
+		.book {
+			grid-row: 1 / span 2;
+			zoom: 0.6;
+		}
+		.mcap {
+			grid-column: 2;
+			align-self: end;
+		}
+		.mcta {
+			grid-column: 2;
+			align-self: start;
+		}
+		.sheet .manual {
+			margin-bottom: 0;
+		}
 		.polaroid,
 		.half,
 		.ghost {

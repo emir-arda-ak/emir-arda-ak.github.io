@@ -236,13 +236,8 @@
 		font-weight: 700;
 		transform: rotate(8deg);
 	}
+	/* tablets and phones: no fixed poster height, the poster is as tall as what is on it */
 	@media (max-width: 1000px) {
-		.row {
-			grid-template-columns: minmax(0, 1fr);
-			max-width: 380px;
-			margin-inline: auto;
-			gap: 40px;
-		}
 		.poster {
 			--off: 0px !important;
 			min-height: 0;
@@ -258,17 +253,63 @@
 			position: absolute;
 			inset: 0;
 		}
-		.art :global(svg) {
-			max-height: 170px;
+		.body {
+			gap: 14px;
 		}
-	}
-	@media (max-width: 640px) {
-		/* phones: a bit smaller than the screen, so they read as posters on a wall, not as cards */
-		.row {
-			max-width: min(300px, 100% - 48px);
+		.meta {
+			gap: 8px;
+			font-size: 11px;
+		}
+		.title {
+			font-size: clamp(40px, 5.6vw, 56px);
 		}
 		.art :global(svg) {
 			max-height: 140px;
+		}
+		.text {
+			font-size: 16px;
+		}
+		.cta {
+			font-size: 14px;
+		}
+	}
+	/* tablets: all three side by side, like the wall on desktop */
+	@media (min-width: 641px) and (max-width: 1000px) {
+		.row {
+			gap: 24px;
+		}
+	}
+	/* phones: one row you swipe along, the next poster peeking in at the edge. The row runs to the
+	   screen edges; the room above and below is for the tape and the tilt, which the scroller would clip */
+	@media (max-width: 640px) {
+		.row {
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: min(270px, 76%);
+			gap: 22px;
+			margin-inline: calc(-1 * var(--pad));
+			padding: 30px var(--pad) 26px;
+			scroll-padding-inline: var(--pad);
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+		}
+		.row::-webkit-scrollbar {
+			display: none;
+		}
+		.poster {
+			scroll-snap-align: start;
+		}
+		/* phones: a short poster, so the row stays one screen */
+		.art :global(svg) {
+			max-height: 120px;
+		}
+		.text {
+			font-size: 15px;
+		}
+		.more {
+			margin-top: 32px;
 		}
 		.wallcta {
 			width: 100%;
@@ -282,9 +323,6 @@
 		.badge {
 			right: -6px;
 			font-size: 12px;
-		}
-		.text {
-			font-size: 17px;
 		}
 	}
 </style>

@@ -17,9 +17,10 @@
 	 * Reduced motion: no glide, no pop, no flash, just the state.
 	 *
 	 * Other pages (the home page) pass `sections` instead: [selector, name][] in page order, numbered from 00.
+	 * `phone: false` drops the chip on phones (the home page: there it only sat on the running text).
 	 */
-	/** @type {{ sections?: [string, string][] }} */
-	let { sections } = $props();
+	/** @type {{ sections?: [string, string][], phone?: boolean }} */
+	let { sections, phone = true } = $props();
 
 	/** @type {{ num: string, name: string, label: string, el: HTMLElement }[]} */
 	let secs = $state([]);
@@ -174,7 +175,7 @@
 	</nav>
 
 	<!-- narrow screens: a chip that opens the list -->
-	<div class="cnav-m" class:show data-sfx="off">
+	<div class="cnav-m" class:show class:no-phone={!phone} data-sfx="off">
 		{#if open}
 			<ol class="sheet" id="cnav-sheet">
 				{#each secs as s, i (s.el)}
@@ -352,6 +353,11 @@
 		}
 		.cnav-m.show {
 			translate: 0 0;
+		}
+	}
+	@media (max-width: 640px) {
+		.cnav-m.no-phone {
+			display: none;
 		}
 	}
 	.cnav-chip {

@@ -28,6 +28,7 @@
 <Tools />
 <OffTheWall />
 <NextStop />
-<CaseNav {sections} />
+<!-- phones: no chip, it only covered the running text there -->
+<CaseNav {sections} phone={false} />
 <!-- first screen of a session: fun mode or TL;DR -->
 <ModeMenu />
