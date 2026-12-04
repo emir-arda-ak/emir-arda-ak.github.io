@@ -153,6 +153,8 @@
 		.evidence { gap: 40px; margin-top: 40px; }
 		.result { gap: 32px; padding-top: 28px; }
 		.grade { max-width: 280px; }
+		/* phones: the grade is simply there, no stamp-in */
+		.grade:global(.armed), .grade:global(.armed.in) { opacity: 1; animation: none; }
 		.sources { margin-top: 40px; }
 	}
 </style>

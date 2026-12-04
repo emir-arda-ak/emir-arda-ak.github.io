@@ -381,6 +381,8 @@
 		.numbers > div, .numbers > div:first-child, .numbers > div:last-child { padding: 20px 0; }
 		.numbers > div + div { border-left: 0; border-top: 1px solid var(--ink); }
 		.aff { margin-top: 64px; }
+		/* phones: the grade is simply there, no stamp-in */
+		.grade:global(.armed), .grade:global(.armed.in) { opacity: 1; animation: none; }
 		/* phone: the arrows sit up top next to the count (as on DigiKick), so a long text can't push them around */
 		.stext { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
 		.stext > * { grid-column: 1 / -1; }
