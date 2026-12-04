@@ -227,13 +227,13 @@
 				<div class="blk blk-l" aria-hidden="true" style="opacity: {pos > 1 ? 1 : 0}"></div>
 				<div class="blk blk-r" aria-hidden="true" style="opacity: {pos < N - 1 ? 1 : 0}"></div>
 			{:else}
-				<!-- single page: the turned pages stack up on the left, the ones still to read on the right -->
-				<div class="blk blk-done" aria-hidden="true" style="opacity: {pos > 0 ? 1 : 0}"></div>
+				<!-- single page: the pages still to read stack up on the right; the last turned page stays
+				     on the left, its edge showing in the page margin (.leaf.last) -->
 				<div class="blk" aria-hidden="true" style="opacity: {pos < N - 1 ? 1 : 0}"></div>
 			{/if}
 
 			{#each leaves as l (l.i + (wide ? 'w' : 's'))}
-				<div class="leaf" class:flipped={l.flipped} class:moving={l.moving} style="z-index: {l.z}; --d: {l.d}ms">
+				<div class="leaf" class:flipped={l.flipped} class:last={l.i === pos - 1} class:moving={l.moving} style="z-index: {l.z}; --d: {l.d}ms">
 					<div class="face front" inert={!l.frontOn}>
 						<Page
 							id={l.front.id}
@@ -361,8 +361,7 @@
 			8px 8px 0 #b8b5aa,
 			24px 34px 50px rgba(0, 0, 0, 0.55);
 	}
-	.blk-l,
-	.blk-done {
+	.blk-l {
 		box-shadow:
 			-2px 2px 0 #e6e3d8,
 			-4px 4px 0 #cfccc1,
@@ -399,7 +398,8 @@
 	.book:not(.wide) .face {
 		min-height: 0;
 	}
-	.book:not(.wide) .leaf.flipped {
+	/* only the last turned page stays: it lies left of the book, so its edge shows in the page margin */
+	.book:not(.wide) .leaf.flipped:not(.last) {
 		visibility: hidden;
 		transition:
 			transform 800ms cubic-bezier(0.45, 0.05, 0.25, 1) var(--d),
@@ -429,6 +429,10 @@
 	.face.back {
 		transform: rotateY(180deg);
 		background: #e9e6dc;
+	}
+	/* single page: the back of the turned page, darker towards the spine (its right edge) */
+	.book:not(.wide) .face.back {
+		background: linear-gradient(to left, #cfccc1, #e9e6dc 14px);
 	}
 
 	/* ───── Controls ───── */
@@ -556,7 +560,7 @@
 		}
 		.book,
 		.leaf,
-		.book:not(.wide) .leaf.flipped {
+		.book:not(.wide) .leaf.flipped:not(.last) {
 			transition: none;
 		}
 	}
