@@ -751,12 +751,17 @@
 		}
 	}
 	@media (max-width: 760px) {
+		/* phones: a quiet first screen. Knob, name, one line, one button: the eyebrow, the angle readout,
+		   the scroll link and the drafting grid stay on wider screens */
 		.hero {
-			--logo: clamp(148px, 46vw, 240px);
+			--logo: clamp(160px, 52vw, 260px);
 			min-height: 0;
+			background-image: none;
 		}
-		.hero {
-			background-size: 24px 24px;
+		.eyebrow,
+		.angle,
+		.scroll-cue {
+			display: none;
 		}
 		.hero-stage {
 			grid-template-columns: minmax(0, 1fr);
@@ -769,18 +774,16 @@
 			grid-row: 1;
 			margin-right: 8px;
 		}
-		.angle {
-			font-size: 11px;
-		}
-		/* The mobile instruction uses the free space to the left of the dial. */
+		/* the instruction: one line under the dial, flush with its right edge */
 		.hint {
 			left: auto;
-			right: calc(100% + 20px);
-			top: 12%;
-			bottom: auto;
-			width: 120px;
+			right: 0;
+			bottom: -34px;
 			transform: none;
-			text-align: left;
+			width: max-content;
+			/* the German line is longer: it wraps to two, still flush right */
+			max-width: calc(100vw - 2 * var(--gutter));
+			text-align: right;
 			font-size: 11px;
 		}
 		/* the offer takes the hint's place left of the dial */
@@ -812,7 +815,7 @@
 		}
 		.text {
 			grid-row: 2;
-			margin-top: 16px;
+			margin-top: 56px;
 		}
 		.eyebrow {
 			margin-bottom: 16px;
