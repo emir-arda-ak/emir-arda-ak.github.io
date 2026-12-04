@@ -17,6 +17,8 @@
 	 * heroWidth: how wide the hero object stands (right-aligned) when it is not a wide photo: a portrait,
 	 * a screen or a video would otherwise fill the whole first screen. The title still breaks into its top edge.
 	 * Cropping a photo is the page's business (its own .photo aspect-ratio), the viewer always shows all of it.
+	 * wrapMobile: a title too long for one line on a phone (Master Research Thesis) wraps there instead of
+	 * shrinking to an unreadable size and still spilling past the screen edge.
 	 * @type {{
 	 *   title: string,
 	 *   lines?: string[],
@@ -31,10 +33,11 @@
 	 *   partnerLabel?: string,
 	 *   imgDir: string,
 	 *   heroWidth?: string,
+	 *   wrapMobile?: boolean,
 	 *   hero: import('svelte').Snippet
 	 * }}
 	 */
-	let { title, lines, intro, label, contribution, facts, specs = [facts[2]], team, teamInline = false, partners, partnerLabel = facts[3][0], imgDir, heroWidth = '100%', hero } = $props();
+	let { title, lines, intro, label, contribution, facts, specs = [facts[2]], team, teamInline = false, partners, partnerLabel = facts[3][0], imgDir, heroWidth = '100%', wrapMobile = false, hero } = $props();
 	const c = $derived(pick(copy));
 	/** where the intro goes: beside a two-line title (it has the height), left of a narrow hero, else below the hero */
 	const mode = $derived(lines ? 'beside' : parseFloat(heroWidth) < 60 ? 'aside' : 'below');
@@ -46,7 +49,7 @@
 	<a class="back mono" href="{base}{workBack()}">{siteMode.v === 'tldr' ? pick(tldrCopy).backTldr : c.back}</a>
 
 	<div class="top {mode}">
-		<h1 aria-label={title} use:fit={{ min: game.key ? 0.35 : 0.5 }}>
+		<h1 aria-label={title} class:wrap={wrapMobile} use:fit={{ min: game.key ? 0.35 : 0.5 }}>
 			{#if lines}{#each lines as l (l)}<span aria-hidden="true">{l}</span>{/each}{:else}{title}{/if}
 		</h1>
 		{#if intro}<p class="intro">{intro}</p>{/if}
@@ -389,6 +392,10 @@
 		}
 		.hero {
 			width: 100%;
+		}
+		h1.wrap {
+			white-space: normal;
+			text-wrap: balance;
 		}
 		.plate {
 			grid-template-columns: repeat(2, minmax(0, 1fr));

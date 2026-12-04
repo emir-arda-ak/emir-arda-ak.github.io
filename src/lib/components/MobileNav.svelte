@@ -78,7 +78,9 @@
 		z-index: 400;
 		display: flex;
 		flex-direction: column;
-		overflow: auto;
+		/* vertical scroll only: the watermark and the skewed rows stick out on the right on purpose */
+		overflow: hidden auto;
+		overscroll-behavior: contain;
 		background: var(--black);
 		color: var(--paper-c);
 		animation: wipe 420ms cubic-bezier(0.7, 0, 0.2, 1) both;

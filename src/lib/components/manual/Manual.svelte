@@ -42,9 +42,9 @@
 	let book = $state();
 	/** @type {HTMLElement | undefined} */
 	let bar = $state();
-	/** The booklet fills the window between header, controls bar and site footer: `avail` is that
-	    height. Spread mode zooms the open booklet to fit it; single pages take it as their height
-	    and scroll inside (Page.svelte). */
+	/** Spread mode: the booklet fills the window between header, controls bar and site footer
+	    (`avail`) and zooms the open booklet to fit it. Single pages (phones): `avail` leaves the
+	    footer out, it sits below; the booklet is as tall as its longest page and the window scrolls. */
 	let avail = $state(0);
 	let fitZoom = $state(1);
 	const MIN_ZOOM = 0.5;
@@ -57,7 +57,8 @@
 	function fit(force = false) {
 		const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
 		const foot = [...document.querySelectorAll('footer')].pop();
-		avail = Math.max(320, window.innerHeight - header - (bar?.offsetHeight ?? 70) - (foot?.offsetHeight ?? 0));
+		const footH = wide ? (foot?.offsetHeight ?? 0) : 0;
+		avail = Math.max(320, window.innerHeight - header - (bar?.offsetHeight ?? 70) - footH);
 		if (!book || !wide) return (fitZoom = 1);
 		const natural = book.getBoundingClientRect().height / fitZoom;
 		const naturalW = book.getBoundingClientRect().width / fitZoom;
@@ -369,10 +370,11 @@
 		transform: rotateY(-180deg);
 	}
 	/* single page: turned leaves leave the desk */
-	/* single page: as tall as the window allows; long pages scroll inside */
+	/* single page: at least the window's height, and as tall as the longest page (all leaves share
+	   one grid cell), so no page scrolls inside; the window scrolls and the controls bar sticks */
 	.book:not(.wide) {
 		--page-h: max(300px, calc(var(--avail, 900px) - 36px));
-		grid-template-rows: var(--page-h);
+		grid-template-rows: minmax(var(--page-h), auto);
 	}
 	.book:not(.wide) .leaf {
 		min-height: 0;

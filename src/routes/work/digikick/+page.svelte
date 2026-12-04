@@ -342,6 +342,12 @@
 		.st { display: none; }
 		.panel { grid-template-columns: minmax(0, 1fr); }
 		.media { border-right: 0; border-bottom: 3px solid var(--ink); }
+		/* phone: the arrows sit up top next to the step count, so a long text can't push them around */
+		.text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+		.text > * { grid-column: 1 / -1; }
+		.text > .count { grid-row: 1; grid-column: 1; margin: 0; }
+		.text > .nav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
+		.text > .count + * { margin-top: 16px; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.seg { transition: none; }

@@ -58,7 +58,7 @@
 </svelte:head>
 
 <article class="case editorial bm">
-	<CasePlateHead title="Master Research Thesis" intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-bewerbmich" specs={c.facts.slice(2)} partnerLabel={c.brief.programme} heroWidth="56%">
+	<CasePlateHead title="Master Research Thesis" intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-bewerbmich" specs={c.facts.slice(2)} partnerLabel={c.brief.programme} heroWidth="56%" wrapMobile>
 		{#snippet hero()}
 			<figure>
 				<button class="photo image-open" type="button" aria-label="{c.design.zoom}: {c.design.outputCaption}" onclick={(e) => zoom('output.jpg', c.output.alt, c.design.outputCaption, e.currentTarget)}><img src={img('output.jpg')} alt={c.output.alt} width="1570" height="1344" fetchpriority="high" /></button>

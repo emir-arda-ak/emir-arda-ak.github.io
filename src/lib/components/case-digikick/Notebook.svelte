@@ -3,10 +3,9 @@
 	import { flipSound } from '$lib/components/manual/flipSound.js';
 
 	/**
-	 * The final print file as a flip book. Wide screens: open spreads, leaves turn around the
-	 * spine (7 states, cover → back cover). Narrow screens: one page at a time, the page turns
-	 * away to the left (12 pages). Same page order in both, so switching keeps your place.
-	 * Corner, buttons, swipe and ← → keys all turn pages.
+	 * The final print file as a flip book: open spreads on every screen, phones included (two
+	 * pages side by side read like the real notebook); leaves turn around the spine
+	 * (7 states, cover → back cover). Corner, buttons, swipe and ← → keys all turn pages.
 	 * @type {{ c: any }}
 	 */
 	let { c } = $props();
@@ -16,32 +15,16 @@
 	const PAGES = /** @type {const} */ (['cover', 'inside', 'guide', 'left', 'right', 'left', 'right', 'left', 'right', 'glossary', 'inside', 'back']);
 	const FILE = { cover: 'nb-cover', inside: 'nb-inside-cover', guide: 'nb-guide', left: 'nb-blank-left', right: 'nb-blank-right', glossary: 'nb-glossary', back: 'nb-back-cover' };
 
-	/** @type {HTMLElement | undefined} */
-	let stage = $state();
-	let spread = $state(true); // false = one page at a time
-	let n = $state(0); // spread: 0..6 · single: 0..11
+	let n = $state(0); // spread 0..6
 	let from = $state(0);
 	let anim = $state(false);
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	let ft;
 
-	const N = $derived(spread ? 6 : 12);
-	const last = $derived(spread ? 6 : 11);
+	const N = 6; // leaves
+	const last = 6;
 
-	$effect(() => {
-		if (!stage) return;
-		const ro = new ResizeObserver(([e]) => {
-			const wide = e.contentRect.width >= 600;
-			if (wide === spread) return;
-			// keep your place: page index ↔ spread index
-			n = wide ? Math.floor((n + 1) / 2) : n === 0 ? 0 : n === 6 ? 11 : 2 * n - 1;
-			from = n;
-			anim = false;
-			spread = wide;
-		});
-		ro.observe(stage);
-		return () => (ro.disconnect(), clearTimeout(ft));
-	});
+	$effect(() => () => clearTimeout(ft));
 
 	/** @param {number} k */
 	function go(k) {
@@ -52,7 +35,7 @@
 		from = n;
 		n = to;
 		anim = true;
-		ft = setTimeout(() => (anim = false), (spread ? 950 : 850) + Math.abs(to - from) * 90);
+		ft = setTimeout(() => (anim = false), 950 + Math.abs(to - from) * 90);
 	}
 	const next = () => go(n + 1);
 	const prev = () => go(n - 1);
@@ -70,9 +53,8 @@
 		if (px === null) return;
 		const dx = e.clientX - px;
 		px = null;
-		const min = spread ? 60 : 50;
-		if (dx < -min) next();
-		else if (dx > min) prev();
+		if (dx < -50) next();
+		else if (dx > 50) prev();
 	}
 
 	/** Leaf state, ported from the design's DCLogic. @param {number} i */
@@ -82,32 +64,28 @@
 		const fwd = from < n;
 		const flipped = i < n;
 		const moving = anim && i >= lo && i < hi;
-		const z = moving ? 100 + (fwd ? i : N - i) : flipped ? (spread ? i + 1 : 0) : N - i;
+		const z = moving ? 100 + (fwd ? i : N - i) : flipped ? i + 1 : N - i;
 		const d = moving ? (fwd ? i - lo : hi - 1 - i) * 90 : 0;
 		return `transform:rotateY(${flipped ? -180 : 0}deg);z-index:${z};transition-delay:${d}ms;box-shadow:${moving ? '0 0 40px rgba(0,0,0,0.35)' : 'none'}`;
 	}
 
-	const where = $derived(spread ? c.spreads[n] : c.pages[n]);
-	const num = $derived(`${String(n + 1).padStart(2, '0')} / ${N}`);
-	const currentPart = $derived(n === 0 ? 0 : n === last ? 4 : spread ? (n === 1 ? 1 : n < 5 ? 2 : 3) : n < 3 ? 1 : n < 9 ? 2 : n === 9 ? 3 : -1);
+	const where = $derived(c.spreads[n]);
+	const currentPart = $derived(n === 0 ? 0 : n === last ? 4 : n === 1 ? 1 : n < 5 ? 2 : 3);
 </script>
 
-<div class="stage" bind:this={stage}>
+<div class="stage">
 	<div class="jumps" role="group" aria-label={c.jumpLabel}>
 		{#each c.shortcuts as label, i (label)}
-			<button type="button" class="jump" aria-pressed={currentPart === i} onclick={() => go((spread ? [0, 1, 2, 5, 6] : [0, 2, 3, 9, 11])[i])}>{label}</button>
+			<button type="button" class="jump" aria-pressed={currentPart === i} onclick={() => go([0, 1, 2, 5, 6][i])}>{label}</button>
 		{/each}
 	</div>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 	<div
 		class="book"
-		class:spread
-		class:single={!spread}
-		class:closed-front={spread && n === 0}
-		class:closed-back={spread && n === 6}
+		class:closed-front={n === 0}
+		class:closed-back={n === 6}
 		role="group"
-		aria-label={spread ? c.aria : c.ariaSingle}
-		aria-roledescription={spread ? undefined : 'notebook'}
+		aria-label={c.aria}
 		tabindex="0"
 		data-sfx="off"
 		onkeydown={keys}
@@ -115,39 +93,27 @@
 		onpointerup={up}
 		onpointercancel={() => (px = null)}
 	>
-		{#if spread}
-			<div class="blank l" aria-hidden="true" style="opacity:{n > 1 ? 1 : 0}"></div>
-			<div class="blank r" aria-hidden="true" style="opacity:{n < 5 ? 1 : 0}"></div>
-			{#each [0, 1, 2, 3, 4, 5] as i (i)}
-				{@const f = PAGES[2 * i]}
-				{@const b = PAGES[2 * i + 1]}
-				<div class="leaf" style={leaf(i)}>
-					<div class="face front" aria-hidden={i !== n} style="pointer-events:{i === n ? 'auto' : 'none'}">
-						<img src={img(FILE[f])} alt={c.alts[f]} draggable="false" />
-						<button type="button" class="curl r" aria-label={c.nextPage} tabindex={i === n ? 0 : -1} onclick={next}></button>
-					</div>
-					<div class="face back" aria-hidden={i !== n - 1} style="pointer-events:{i === n - 1 ? 'auto' : 'none'}">
-						<img src={img(FILE[b])} alt={c.alts[b]} draggable="false" />
-						<button type="button" class="curl l" aria-label={c.prevPage} tabindex={i === n - 1 ? 0 : -1} onclick={prev}></button>
-					</div>
+		<div class="blank l" aria-hidden="true" style="opacity:{n > 1 ? 1 : 0}"></div>
+		<div class="blank r" aria-hidden="true" style="opacity:{n < 5 ? 1 : 0}"></div>
+		{#each [0, 1, 2, 3, 4, 5] as i (i)}
+			{@const f = PAGES[2 * i]}
+			{@const b = PAGES[2 * i + 1]}
+			<div class="leaf" style={leaf(i)}>
+				<div class="face front" aria-hidden={i !== n} style="pointer-events:{i === n ? 'auto' : 'none'}">
+					<img src={img(FILE[f])} alt={c.alts[f]} draggable="false" />
+					<button type="button" class="curl r" aria-label={c.nextPage} tabindex={i === n ? 0 : -1} onclick={next}></button>
 				</div>
-			{/each}
-		{:else}
-			<div class="blank one" aria-hidden="true" style="opacity:{n < 11 ? 1 : 0}"></div>
-			{#each PAGES as p, i (i)}
-				<div class="leaf page {i % 2 ? 'back' : 'front'}" aria-hidden={i !== n} style="{leaf(i)};pointer-events:{i === n ? 'auto' : 'none'}">
-					<img src={img(FILE[p])} alt={c.alts[p]} draggable="false" />
-					{#if i > 0}<button type="button" class="curl l" aria-label={c.prevPage} tabindex={i === n ? 0 : -1} onclick={prev}></button>{/if}
-					{#if i < 11}<button type="button" class="curl r" aria-label={c.nextPage} tabindex={i === n ? 0 : -1} onclick={next}></button>{/if}
+				<div class="face back" aria-hidden={i !== n - 1} style="pointer-events:{i === n - 1 ? 'auto' : 'none'}">
+					<img src={img(FILE[b])} alt={c.alts[b]} draggable="false" />
+					<button type="button" class="curl l" aria-label={c.prevPage} tabindex={i === n - 1 ? 0 : -1} onclick={prev}></button>
 				</div>
-			{/each}
-		{/if}
+			</div>
+		{/each}
 	</div>
 
 	<div class="ctl">
 		<button type="button" class="btn-secondary hctl" aria-disabled={n === 0} onclick={prev}>{c.prev}</button>
 		<div class="nb-status mono">
-			{#if !spread}<div class="num">{num}</div>{/if}
 			<div class="where" aria-live="polite">{where}</div>
 			<div class="help"><span class="h-mouse">{c.help}</span><span class="h-touch">{c.helpTouch}</span></div>
 		</div>
@@ -209,9 +175,9 @@
 	.book:focus-visible {
 		box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--ink);
 	}
-	.book.spread {
-		/* one page = 14 × 28 cm; two pages side by side must fit with room for the shift */
-		--pw: min(260px, calc((100cqi - 64px) / 2));
+	.book {
+		/* one page = 14 × 28 cm; two pages side by side fit, also on a phone */
+		--pw: min(260px, calc((100cqi - 32px) / 2));
 		width: calc(var(--pw) * 2);
 		height: calc(var(--pw) * 2);
 		perspective: 2200px;
@@ -223,12 +189,6 @@
 	}
 	.book.closed-back {
 		transform: translateX(calc(var(--pw) / 2));
-	}
-	.book.single {
-		--pw: min(260px, calc(100cqi - 48px));
-		width: var(--pw);
-		height: calc(var(--pw) * 2);
-		perspective: 1500px;
 	}
 
 	.blank {
@@ -247,10 +207,6 @@
 		left: var(--pw);
 		box-shadow: 2px 2px 0 #e6e3d8, 4px 4px 0 #cfccc1, 6px 6px 0 #b8b5aa, 20px 30px 40px rgba(0, 0, 0, 0.55);
 	}
-	.blank.one {
-		left: 0;
-		box-shadow: 2px 2px 0 #e6e3d8, 4px 4px 0 #cfccc1, 6px 6px 0 #b8b5aa, 10px 20px 30px rgba(0, 0, 0, 0.55);
-	}
 
 	.leaf {
 		position: absolute;
@@ -261,14 +217,6 @@
 		transform-origin: 0 50%;
 		transform-style: preserve-3d;
 		transition: transform 850ms cubic-bezier(0.45, 0.05, 0.25, 1);
-	}
-	.single .leaf {
-		left: 0;
-		overflow: hidden;
-		background: #fff;
-		backface-visibility: hidden;
-		-webkit-backface-visibility: hidden;
-		transition-duration: 750ms;
 	}
 	.face {
 		position: absolute;
@@ -328,12 +276,6 @@
 		width: 72px;
 		height: 72px;
 	}
-	.single .curl:hover,
-	.single .curl:focus-visible,
-	.single .curl:active {
-		width: 64px;
-		height: 64px;
-	}
 	.curl:focus-visible {
 		outline: 3px solid var(--accent);
 		outline-offset: -3px;
@@ -361,16 +303,10 @@
 		text-align: center;
 		color: var(--ink);
 	}
-	.num,
 	.where {
 		font-size: 14px;
 		font-weight: 700;
 		letter-spacing: 0.08em;
-	}
-	.num + .where {
-		margin-top: 4px;
-		font-size: 11px;
-		color: var(--muted);
 	}
 	.help {
 		margin-top: 5px;
@@ -388,7 +324,7 @@
 			display: inline;
 		}
 	}
-	/* phones: label and help go under the buttons, like the mobile design */
+	/* phones: the spread label between the buttons, the help under them */
 	@container (max-width: 599px) {
 		.jumps {
 			display: grid;
@@ -404,25 +340,24 @@
 		.nb-status {
 			display: contents;
 		}
-		.num {
+		.where {
 			order: 1;
 			flex: 1;
+			min-width: 0;
+			font-size: 11px;
+			text-align: center;
+		}
+		.hctl {
+			min-width: 0;
 		}
 		.hctl:last-child {
 			order: 2;
 		}
-		.num + .where,
 		.help {
 			order: 3;
 			width: 100%;
-			text-align: center;
-		}
-		.num + .where {
-			margin-top: 8px;
-		}
-		.help {
-			order: 4;
 			margin-top: 0;
+			text-align: center;
 		}
 	}
 </style>

@@ -400,8 +400,9 @@
 			flex-direction: column;
 			gap: 14px;
 		}
+		/* narrower flyers that keep their art, so they read as posters, not as banners */
 		.slot {
-			--w: min(300px, 100% - 32px);
+			--w: min(250px, 100% - 88px);
 			margin-top: 0;
 			width: var(--w);
 			margin-left: calc((100% - var(--w)) * var(--ml) / 90);
@@ -411,7 +412,7 @@
 			--clip-body: polygon(0% 13.2px, 6.25% 20.3px, 12.5% 14.7px, 18.75% 19.9px, 25% 14.2px, 31.25% 21.4px, 37.5% 11.9px, 43.75% 22px, 50% 11.8px, 56.25% 21.7px, 62.5% 11.9px, 68.75% 20px, 75% 13.6px, 81.25% 23.6px, 87.5% 12.2px, 93.75% 20.7px, 100% 14.6px, 100% 100%, 0% 100%);
 			--fall: 900px;
 			aspect-ratio: auto;
-			height: 180px;
+			height: 300px;
 			transform: rotate(var(--mrot));
 		}
 		.body {
@@ -442,8 +443,9 @@
 		.t-mob {
 			display: inline;
 		}
-		.art,
-		.shot,
+		.shot {
+			margin: 0;
+		}
 		.text,
 		.wip {
 			display: none;

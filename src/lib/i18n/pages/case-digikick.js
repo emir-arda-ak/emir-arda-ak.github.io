@@ -37,7 +37,6 @@ export default {
 			title: 'Flip through it.',
 			text: 'The final print file, page by page: the guide up front, blank spreads with a spot for the phone, and a glossary at the back.',
 			aria: 'DigiKick notebook, interactive',
-			ariaSingle: 'DigiKick notebook, interactive, one page at a time',
 			prev: '◀ PREV',
 			next: 'NEXT ▶',
 			prevPage: 'Previous page',
@@ -46,7 +45,6 @@ export default {
 			helpTouch: 'TAP THE CORNER · SWIPE · ← → KEYS',
 			// where you are, spread view (7 states) and single-page view (12 pages)
 			spreads: ['FRONT COVER', 'P. 2-3 · GUIDE', 'BLANK SPREAD · PHONE GOES HERE', 'BLANK SPREAD', 'BLANK SPREAD', 'GLOSSARY · INSIDE BACK', 'BACK COVER'],
-			pages: ['FRONT COVER', 'P. 2 · INSIDE COVER', 'P. 3 · GUIDE', 'BLANK LEFT PAGE · PHONE GOES HERE', 'BLANK RIGHT PAGE · PHONE GOES HERE', 'BLANK LEFT PAGE', 'BLANK RIGHT PAGE', 'BLANK LEFT PAGE', 'BLANK RIGHT PAGE', 'GLOSSARY', 'INSIDE BACK COVER', 'BACK COVER'],
 			alts: {
 				cover: 'Front cover: Mein Smartphone besser verstehen',
 				inside: 'Pink inside cover',
@@ -147,7 +145,6 @@ export default {
 			title: 'Blättere durchs Heft.',
 			text: 'Hier kannst du die Druckfassung durchblättern. Vorne steht die Anleitung, in der Mitte ist Platz fürs Handy und deine Notizen. Hinten findest du ein Glossar.',
 			aria: 'Interaktives DigiKick-Lernheft, Doppelseiten',
-			ariaSingle: 'Interaktives DigiKick-Lernheft, Einzelseiten',
 			prev: '◀ ZURÜCK',
 			next: 'WEITER ▶',
 			prevPage: 'Vorherige Seite',
@@ -155,7 +152,6 @@ export default {
 			help: 'ECKE ANKLICKEN · WISCHEN · PFEILTASTEN ← →',
 			helpTouch: 'ECKE ANTIPPEN · WISCHEN · PFEILTASTEN ← →',
 			spreads: ['TITELSEITE', 'S. 2-3 · ANLEITUNG', 'LEERE DOPPELSEITE · PLATZ FÜRS HANDY', 'LEERE DOPPELSEITE', 'LEERE DOPPELSEITE', 'GLOSSAR · RÜCKUMSCHLAG INNEN', 'RÜCKSEITE'],
-			pages: ['TITELSEITE', 'S. 2 · UMSCHLAG INNEN', 'S. 3 · ANLEITUNG', 'LEERE SEITE LINKS · PLATZ FÜRS HANDY', 'LEERE SEITE RECHTS · PLATZ FÜRS HANDY', 'LEERE SEITE LINKS', 'LEERE SEITE RECHTS', 'LEERE SEITE LINKS', 'LEERE SEITE RECHTS', 'GLOSSAR', 'RÜCKUMSCHLAG INNEN', 'RÜCKSEITE'],
 			alts: {
 				cover: 'Titelseite mit der Aufschrift «Mein Smartphone besser verstehen»',
 				inside: 'Pinke Innenseite des Umschlags',

@@ -13,7 +13,7 @@
 	 * Input like the app: top knob = left/right (tabs), side knob = up/down, pressing it = X.
 	 * Data is the app's dummy mode (as on macOS), weather is fixed sample data.
 	 * Desktop (≥ 1000px): the full hardware scene, scaled to fit.
-	 * Smaller: the stacked mobile layout with tap buttons next to the swipeable knobs.
+	 * Smaller: the stacked mobile layout with tap buttons only (no knobs: they were fiddly on a phone).
 	 * Keyboard: focus a knob, arrows turn it, Enter presses the side knob.
 	 * Reduced motion: no CRT collapse, no typing, no idle animation; the content just swaps.
 	 * @type {{ t: Record<string, any> }}
@@ -633,7 +633,7 @@
 		{@const done = step === 0 || step > i + 1}
 		<li class:now={step === i + 1} class:done aria-current={step === i + 1 ? 'step' : undefined}>
 			<span class="seg" aria-hidden="true"></span>
-			<span class="nm">{#if done}<span class="tick" aria-hidden="true">✓&nbsp;</span>{/if}{s}{#if done}<span class="sr-only"> ({t.stepDone})</span>{/if}</span>
+			<span class="nm">{#if done}<span class="tick" aria-hidden="true">✓&nbsp;</span>{/if}<span class="sd">{s}</span><span class="sm">{t.stepsMob[i]}</span>{#if done}<span class="sr-only"> ({t.stepDone})</span>{/if}</span>
 		</li>
 	{/each}
 	<li class="all" class:now={step === 0} aria-hidden={step !== 0}>{t.stepsDone}</li>
@@ -689,30 +689,26 @@
 	</div>
 </div>
 
-<!-- ── phone / tablet: stacked, with tap buttons ── -->
+<!-- ── phone / tablet: stacked, the menu controls as tap buttons (no knobs) ── -->
 <div class="mob">
-	<div class="mtop">
-		<div class="mount mm" aria-hidden="true"><i></i><i></i></div>
-		<div class="shaft mh" aria-hidden="true"></div>
-		{@render knob1('mk1')}
-		<div class="lbl ml mono" class:off={!live} aria-hidden="true">{t.swipeTabs}</div>
-	</div>
 	<div class="case-m">{@render screen()}</div>
 	<div class="ctl">
 		<div class="row1 mono"><span>UPS HAT · 5V 3A</span><button type="button" class="pwr pm mono" class:cue={step === 1} data-tip={on ? t.tipPwrOff : t.tipPwrOn} aria-label={t.pwrAria} data-sfx="off" onclick={power}>PWR {on ? 'ON' : 'OFF'}</button></div>
+		<!-- tabs first, then the cursor: the order of the steps; the cue sits on the button to try next -->
 		<div class="row2">
-			{@render knob2('mk2')}
-			<div class="lbl ms mono" class:off={!sideTurns} aria-hidden="true">{t.swipeSide[0]}<br />{t.swipeSide[1]}</div>
+			<span class="mono" class:off={!live}>{t.tabsLabel}</span>
 			<div class="tbs">
-				<button type="button" class="tb" data-tip={t.up} aria-label={t.up} aria-disabled={!sideTurns} data-sfx="off" onclick={() => turn2(-1)}>▲</button>
-				<button type="button" class="tb" data-tip={t.down} aria-label={t.down} aria-disabled={!sideTurns} data-sfx="off" onclick={() => turn2(1)}>▼</button>
-				<button type="button" class="tb x mx mono" class:pushed data-tip={t.select} aria-label={t.select} aria-disabled={!sidePress} data-sfx="off" onclick={press}>{t.clickBtn}</button>
+				<button type="button" class="tb" data-tip={t.prevTab} aria-label={t.prevTab} aria-disabled={!live} data-sfx="off" onclick={() => turn1(-1)}>◀</button>
+				<button type="button" class="tb" class:cue={step === 2 && live} data-tip={t.nextTab} aria-label={t.nextTab} aria-disabled={!live} data-sfx="off" onclick={() => turn1(1)}>▶</button>
 			</div>
 		</div>
 		<div class="row3">
-			<button type="button" class="tb" data-tip={t.prevTab} aria-label={t.prevTab} aria-disabled={!live} data-sfx="off" onclick={() => turn1(-1)}>◀</button>
-			<button type="button" class="tb" data-tip={t.nextTab} aria-label={t.nextTab} aria-disabled={!live} data-sfx="off" onclick={() => turn1(1)}>▶</button>
-			<span class="mono">{t.topKnobLabel}</span>
+			<span class="mono" class:off={!sideTurns}>{t.cursorLabel}</span>
+			<div class="tbs">
+				<button type="button" class="tb" data-tip={t.up} aria-label={t.up} aria-disabled={!sideTurns} data-sfx="off" onclick={() => turn2(-1)}>▲</button>
+				<button type="button" class="tb" class:cue={step === 3 && sideTurns} data-tip={t.down} aria-label={t.down} aria-disabled={!sideTurns} data-sfx="off" onclick={() => turn2(1)}>▼</button>
+				<button type="button" class="tb x mx mono" class:pushed data-tip={t.select} aria-label={t.select} aria-disabled={!sidePress} data-sfx="off" onclick={press}>{t.clickBtn}</button>
+			</div>
 		</div>
 	</div>
 	<div class="mcell mono" aria-hidden="true"><i></i><b>21700 · LI-ION ×2</b><small>3.7 V · 4900 mAh</small></div>
@@ -1744,34 +1740,6 @@
 		display: none;
 		max-width: 520px;
 	}
-	.mtop {
-		position: relative;
-		height: 92px;
-	}
-	.mm {
-		right: 52px;
-		bottom: 0;
-		width: 80px;
-		height: 18px;
-		border-bottom: 0;
-	}
-	.mh {
-		right: 72px;
-		bottom: 18px;
-		width: 40px;
-		height: 12px;
-		background: linear-gradient(90deg, #8d9194, #eef0f1 45%, #9ea2a5);
-	}
-	.mtop .k1 {
-		right: 64px;
-		bottom: 26px;
-		width: 56px;
-		height: 48px;
-	}
-	.ml {
-		right: 136px;
-		bottom: 46px;
-	}
 	.case-m {
 		container-type: inline-size;
 		padding: 10px;
@@ -1807,45 +1775,33 @@
 		font-size: 12px;
 		box-shadow: 3px 3px 0 #0a0a0a;
 	}
+	/* label left, buttons right; each row leaves room above for the cue arrow of its buttons */
 	.row2,
 	.row3 {
-		margin-top: 12px;
+		margin-top: 42px;
 		display: flex;
 		align-items: center;
 		gap: 8px;
 	}
-	/* room above the side knob so its cue arrow clears the UPS row */
-	.row2 {
-		margin-top: 42px;
-	}
-	.row3 {
-		margin-top: 10px;
-		gap: 6px;
-	}
+	.row2 span,
 	.row3 span {
-		margin-left: 8px;
 		font-size: 11px;
 		color: #e9e9e9;
 		letter-spacing: 0.04em;
 	}
-	.mk2 {
-		position: relative;
-		flex: none;
-		width: 48px;
-		height: 56px;
-	}
-	.ms {
-		position: static;
-		width: 76px;
-		margin-left: 6px;
-		font-size: 10px;
-		line-height: 1.4;
+	.row2 span.off,
+	.row3 span.off {
+		color: #8a8a8a;
 	}
 	.tbs {
 		flex: none;
 		margin-left: auto;
 		display: flex;
 		gap: 6px;
+	}
+	/* anchor for the cue arrow (the desktop X button keeps its own absolute position) */
+	.mob .tb {
+		position: relative;
 	}
 	.tb {
 		width: 44px;
@@ -1929,18 +1885,20 @@
 		letter-spacing: 0;
 	}
 
+	/* the step strip names the knobs on the desktop and the buttons on the phone */
+	.sm {
+		display: none;
+	}
 	@media (max-width: 999px) {
-		.desk {
+		.desk,
+		.sd {
 			display: none;
 		}
 		.mob {
 			display: block;
 		}
-	}
-	/* below 390px the label and the CLICK button don't fit side by side: the button wins */
-	@media (max-width: 389px) {
-		.ms {
-			display: none;
+		.sm {
+			display: inline;
 		}
 	}
 </style>

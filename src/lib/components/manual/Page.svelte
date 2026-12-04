@@ -583,16 +583,14 @@
 		right: auto;
 		left: 108px;
 	}
-	/* single pages scroll inside, so the page number follows the content instead of floating over it */
+	/* single pages: the page number follows the content instead of floating over it */
 	.single .pn {
 		position: static;
 		margin-top: 40px;
 	}
+	/* single pages no longer scroll inside: the booklet grows to its longest page (Manual.svelte) */
 	.scroller {
 		min-height: 0;
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		scrollbar-width: thin;
 	}
 	.h2 {
 		margin: 0;
