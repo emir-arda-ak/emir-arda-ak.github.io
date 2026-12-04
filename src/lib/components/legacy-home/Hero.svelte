@@ -774,6 +774,13 @@
 			grid-row: 1;
 			margin-right: 8px;
 		}
+		/* the lime index mark: big enough to see (and to aim at) on a phone */
+		.spin {
+			top: calc(var(--logo) * -0.0924 - 4px);
+		}
+		.spin svg {
+			width: 22px;
+		}
 		/* the instruction: one line under the dial, flush with its right edge */
 		.hint {
 			left: auto;

@@ -31,15 +31,15 @@
 </script>
 
 {#if ui.navOpen}
+	<!-- quiet on purpose: the pages, the ticket and the two switches, nothing else competes with them
+	     (no "where to" line, no sub lines, no watermark, no note) -->
 	<div id="ak-nav" class="nav" role="dialog" aria-modal="true" aria-label={t().a11y.mainNav}>
-		<div class="watermark" aria-hidden="true"><Logo size={380} /></div>
 		<div class="top">
 			<a class="brand" href="{base}{home}" onclick={() => (ui.navOpen = false)}><Logo size={36} /><span>EMIR AK</span></a>
 			<button bind:this={closeBtn} type="button" class="x" aria-label={t().a11y.menuClose} onclick={close}>
 				<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" /></svg>
 			</button>
 		</div>
-		<div class="where mono"><span class="acc">{t().navMobile.where}</span><span>{t().navMobile.here}{items.find((i) => i.id === current)?.label ?? ''}</span></div>
 		<nav aria-label={t().a11y.mainNav}>
 			{#each items as item, i (item.id)}
 				<a
@@ -49,7 +49,7 @@
 					aria-current={current === item.id ? 'page' : undefined}
 					style="animation-delay:{120 + i * 60}ms"
 					onclick={() => (ui.navOpen = false)}>
-					<span class="txt"><span class="big">{item.label}</span><span class="sub">{item.sub}</span></span>
+					<span class="big">{item.label}</span>
 				</a>
 			{/each}
 		</nav>
@@ -62,7 +62,6 @@
 			{/if}
 			<div class="row">
 				<span class="switches"><LangToggle /><span role="presentation" onclick={() => (ui.navOpen = false)}><ModeSwitch /></span></span>
-				<div class="note mono">{t().navMobile.intro}<br />{t().navMobile.intro2}</div>
 			</div>
 		</div>
 	</div>
@@ -72,7 +71,6 @@
 	.nav {
 		--ink: var(--paper-c);
 		--paper: var(--black);
-		--muted-2: #9a9994;
 		position: fixed;
 		inset: 0;
 		z-index: 400;
@@ -88,14 +86,6 @@
 	@keyframes wipe {
 		0% { clip-path: polygon(100% 0, 100% 0, 100% 0); }
 		100% { clip-path: polygon(-120% 0, 100% 0, 100% 220%); }
-	}
-	.watermark {
-		position: absolute;
-		right: -110px;
-		bottom: -70px;
-		opacity: 0.07;
-		transform: rotate(-8deg);
-		pointer-events: none;
 	}
 	.top {
 		position: relative;
@@ -127,25 +117,15 @@
 		color: var(--black);
 		border: 2px solid var(--paper-c);
 	}
-	.where {
-		position: relative;
-		padding: 26px 16px 10px;
-		display: flex;
-		justify-content: space-between;
-		font-size: 12px;
-		letter-spacing: 0.08em;
-		color: var(--muted-2);
-	}
-	.acc {
-		color: var(--accent);
-	}
 	nav {
 		position: relative;
+		margin-top: 20px;
 		border-bottom: 2px solid var(--nav-rule, #2a2a28);
 	}
 	.item {
+		position: relative;
 		display: grid;
-		padding: 16px 16px 14px;
+		padding: 18px 16px 16px;
 		border-top: 2px solid var(--nav-rule, #2a2a28);
 		text-decoration: none;
 		animation: in 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -154,17 +134,13 @@
 		0% { opacity: 0; transform: translateX(60px) rotate(4deg); }
 		100% { opacity: 1; transform: none; }
 	}
+	/* the page you are on: lime type and a lime edge on the left, no full lime bar */
 	.item.on {
-		background: var(--accent);
-		color: var(--black);
+		color: var(--accent);
+		box-shadow: inset 6px 0 0 var(--accent);
 	}
 	.item:active {
 		background: var(--nav-press, #1c1c1c);
-	}
-	.txt {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
 	}
 	.big {
 		font-size: clamp(40px, 12vw, 48px);
@@ -172,12 +148,6 @@
 		font-weight: 900;
 		font-stretch: 125%;
 		letter-spacing: -0.04em;
-	}
-	.sub {
-		font-family: var(--mono);
-		font-size: 11px;
-		letter-spacing: 0.06em;
-		opacity: 0.75;
 	}
 	.bottom {
 		position: relative;
@@ -216,13 +186,5 @@
 		display: flex;
 		align-items: center;
 		gap: 10px;
-	}
-	.note {
-		font-size: 11px;
-		line-height: 1.5;
-		text-align: right;
-		text-transform: none;
-		letter-spacing: 0;
-		color: var(--muted-2);
 	}
 </style>
