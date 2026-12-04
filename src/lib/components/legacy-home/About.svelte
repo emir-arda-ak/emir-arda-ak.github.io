@@ -387,11 +387,12 @@
 		background-position: center;
 		background-size: cover;
 	}
+	/* balanced on the thumbs-up (tip at about 21% / 44% of the photo), small enough to stay off the face */
 	.level {
 		position: absolute;
-		left: 46.7%;
-		top: 19.8%;
-		width: 46%;
+		left: 21.6%;
+		top: 45%;
+		width: 36%;
 		transform: translate(-50%, -100%) rotate(3deg);
 		transform-origin: 50% 100%;
 		filter: drop-shadow(2px 3px 0 rgba(10, 10, 10, 0.35));
