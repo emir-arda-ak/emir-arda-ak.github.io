@@ -855,17 +855,54 @@
 		}
 	}
 	@media (max-width: 640px) {
-		.card {
-			grid-template-columns: minmax(0, 1fr);
+		/* phones: a project is a compact row (small picture, name, one line, role and year), so a
+		   recruiter scrolls past all eight in about two screens instead of five */
+		.projects {
+			gap: 14px;
 		}
-		.thumb {
-			aspect-ratio: 16 / 9;
-			border-right: 0;
-			border-bottom: var(--rule) solid var(--ink);
+		.card {
+			grid-template-columns: 96px minmax(0, 1fr);
+			box-shadow: 4px 4px 0 var(--hard);
+		}
+		.body {
+			gap: 4px;
+			padding: 12px 14px;
+		}
+		.top {
+			display: none;
+		}
+		.name {
+			margin-top: 0;
+			font-size: 19px;
+		}
+		.txt {
+			font-size: 15px;
+			line-height: 1.35;
+		}
+		.foot {
+			flex-wrap: wrap;
+			gap: 4px 12px;
+			padding-top: 8px;
+			border-top: 0;
+		}
+		.m {
+			white-space: nowrap;
+		}
+		/* the career block follows right below: its index and the "now" plate (the same as "at a glance"
+		   at the top) only repeat it here */
+		.c-index,
+		.c-now {
+			display: none;
 		}
 		.jump a {
 			flex: 1 1 auto;
 			justify-content: center;
+		}
+	}
+	/* small phones: a narrower picture leaves the text its room */
+	@media (max-width: 380px) {
+		.card {
+			grid-template-columns: 76px minmax(0, 1fr);
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
