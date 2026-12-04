@@ -343,6 +343,12 @@
 		.road li + li { border-top: 1px solid var(--ink); }
 		.road li.later { border-top-style: dashed; }
 		.scan { max-width: 280px; }
+		/* phone: the arrows sit up top next to the count (as on DigiKick), so a long text can't push them around */
+		.ftext { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+		.ftext > * { grid-column: 1 / -1; }
+		.ftext > .small-label { grid-row: 1; grid-column: 1; }
+		.ftext > .fnav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
+		.ftext > .small-label + * { margin-top: 16px; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.er, .er li { animation: none; }
