@@ -85,7 +85,7 @@
 	<section class="cs-sec" id="try" aria-labelledby="try-title">
 		{@render heading(c.try.label, c.try.title, 'try-title')}
 		<p class="lead">{c.try.text}</p>
-		<p class="small-label note">{c.try.note}</p>
+		<p class="small-label note"><span class="n-keys">{c.try.note}</span><span class="n-touch">{c.try.noteTouch}</span></p>
 		<div class="try">
 			<div class="dev"><Device t={c.try} /></div>
 		</div>
@@ -184,6 +184,9 @@
 	.photo { aspect-ratio: 16 / 9; }
 	.photo img { object-position: 50% 55%; }
 	.note { margin: 16px 0 0; }
+	/* touch screens: the note drops the keyboard instructions */
+	.n-touch { display: none; }
+	@media (hover: none) { .n-keys { display: none; } .n-touch { display: inline; } }
 
 	/* try it: the device lives in a dark terminal panel in both modes */
 	.try {

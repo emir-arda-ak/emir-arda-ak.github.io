@@ -18,6 +18,7 @@
 	 *
 	 * Other pages (the home page) pass `sections` instead: [selector, name][] in page order, numbered from 00.
 	 * `phone: false` drops the chip on phones (the home page: there it only sat on the running text).
+	 * Phones: the chip tucks away while you scroll down (reading) and comes back when you scroll up.
 	 */
 	/** @type {{ sections?: [string, string][], phone?: boolean }} */
 	let { sections, phone = true } = $props();
@@ -30,6 +31,9 @@
 	let show = $state(false);
 	let flash = $state(-1);
 	let open = $state(false);
+	/* phones: tucked away while scrolling down, back on scroll up (CSS applies it only on phones) */
+	let tuck = $state(false);
+	let lastY = 0;
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	let flashT;
 	let raf = 0;
@@ -96,6 +100,10 @@
 		}
 	}
 	const onScroll = () => {
+		const y = scrollY;
+		if (y - lastY > 8 && !open) tuck = true;
+		else if (lastY - y > 8) tuck = false;
+		if (Math.abs(y - lastY) > 8) lastY = y;
 		if (!raf) raf = requestAnimationFrame(() => measure(true));
 	};
 	const onResize = () => {
@@ -175,7 +183,7 @@
 	</nav>
 
 	<!-- narrow screens: a chip that opens the list -->
-	<div class="cnav-m" class:show class:no-phone={!phone} data-sfx="off">
+	<div class="cnav-m" class:show class:tuck class:no-phone={!phone} data-sfx="off">
 		{#if open}
 			<ol class="sheet" id="cnav-sheet">
 				{#each secs as s, i (s.el)}
@@ -358,6 +366,10 @@
 	@media (max-width: 640px) {
 		.cnav-m.no-phone {
 			display: none;
+		}
+		/* reading (scrolling down): out of the way of the text; keyboard focus brings it back */
+		.cnav-m.show.tuck:not(:focus-within) {
+			translate: 0 calc(100% + 40px);
 		}
 	}
 	.cnav-chip {

@@ -71,6 +71,8 @@ export default {
 			tipNoPower: 'Off. Press PWR first',
 			tipIdle: 'Nothing to do on this screen',
 			note: 'KEYBOARD: FOCUS A KNOB, THEN USE THE ARROW KEYS AND ENTER · RECREATED IN HTML · SAMPLE DATA',
+			// touch screens: no keyboard part
+			noteTouch: 'RECREATED IN HTML · SAMPLE DATA',
 			dragTabs: '← DRAG → TABS',
 			dragSide: ['↑ DRAG ↓', 'CLICK = X'],
 			tabsLabel: 'TABS',
@@ -172,6 +174,7 @@ export default {
 			tipNoPower: 'Aus. Zuerst PWR drücken',
 			tipIdle: 'In diesem Tab hat dieser Knopf keine Funktion',
 			note: 'MIT TAB ZUM DREHKNOPF, MIT PFEILTASTEN UND ENTER BEDIENEN · BROWSERDEMO MIT BEISPIELDATEN',
+			noteTouch: 'BROWSERDEMO MIT BEISPIELDATEN',
 			dragTabs: '← ZIEHEN → TABS',
 			dragSide: ['↑ ZIEHEN ↓', 'KLICK = X'],
 			tabsLabel: 'TABS',

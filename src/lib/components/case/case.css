@@ -80,6 +80,27 @@
 	/* long German words (AUFSCHREIBEN) on phones: break them properly instead of spilling out */
 	hyphens: auto;
 }
+/* phones: the section title scales with the screen and runs a little narrower, so the longest words
+   (APPLICATIONS, NACHSCHLAGEN, MATERIALIEN) stay whole on one line instead of breaking inside the word */
+@media (max-width: 640px) {
+	.case.editorial h2.display {
+		font-size: clamp(26px, 8.2vw, 40px);
+		font-stretch: 110%;
+		line-height: 0.98;
+		hyphens: manual;
+	}
+	/* running text in narrow phone columns: German compounds (Prozessortemperatur) hyphenate properly */
+	:where(.case.editorial) :where(p, li, dd, h3, figcaption) {
+		hyphens: auto;
+		/* only long words; ordinary ones (Menschen, deine) stay whole */
+		hyphenate-limit-chars: 13 6 5;
+	}
+}
+@media (max-width: 360px) {
+	.case.editorial h2.display {
+		font-size: 24px;
+	}
+}
 :where(.case.editorial) h3 {
 	margin: 0;
 	font-size: clamp(22px, 2vw, 28px);

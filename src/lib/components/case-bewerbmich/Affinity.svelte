@@ -245,6 +245,40 @@
 			min-height: 0;
 		}
 	}
+	/* phones: the notes of the open group lie side by side in a swipe row instead of a tall stack,
+	   so the other groups stay close. The row bleeds to the screen edge. */
+	@media (max-width: 640px) {
+		.inline {
+			padding: 6px 0 24px;
+		}
+		.notes {
+			grid-auto-flow: column;
+			grid-template-columns: none;
+			grid-auto-columns: min(250px, 76%);
+			gap: 14px;
+			margin-inline: calc(-1 * var(--gutter));
+			padding: 12px var(--gutter) 16px;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: var(--gutter);
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+		}
+		.notes::-webkit-scrollbar {
+			display: none;
+		}
+		.note {
+			scroll-snap-align: start;
+		}
+		.to {
+			margin-top: 8px;
+		}
+		/* a finger-sized link to the full diagram */
+		.full {
+			display: inline-block;
+			padding-block: 12px;
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.note {
 			animation: none;

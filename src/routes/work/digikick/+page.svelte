@@ -335,6 +335,8 @@
 		.how figure { padding-top: 24px; }
 		.how .frame { aspect-ratio: 1 / 1; }
 		.person + .person { border-left: 0; border-top: 3px solid var(--ink); }
+		/* phone: the focus word follows the section titles' phone size, so RECHERCHE stays whole */
+		.word { font-size: clamp(24px, 8.2vw, 36px); font-stretch: 110%; overflow-wrap: normal; }
 		.evidence { gap: 40px; margin-top: 40px; }
 		/* phone: the track keeps only the numbers, the title is in the panel */
 		.log { margin-top: 40px; }
