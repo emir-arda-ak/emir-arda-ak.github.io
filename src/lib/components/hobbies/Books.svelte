@@ -327,13 +327,18 @@
 		scroll-snap-type: x proximity;
 		scrollbar-width: thin;
 	}
-	/* phones: the board runs through the card padding to the card's frame; the spines keep the padding
+	/* the board runs through the card padding to the card's frame; the spines keep the padding
 	   at the ends of the shelf and scroll out to the frame */
-	@media (max-width: 760px) {
-		.shelf {
-			margin-inline: calc(-1 * var(--hob-pad));
-			padding-inline: var(--hob-pad);
-			scroll-padding-inline: var(--hob-pad);
+	.shelf {
+		margin-inline: calc(-1 * var(--hob-pad));
+		padding-inline: var(--hob-pad);
+		scroll-padding-inline: var(--hob-pad);
+	}
+	/* touch tablets: straight, like on phones (--rot-m). iPadOS has the same stair-stepped spine edges
+	   when the scrolling shelf is rotated with the card */
+	@media (hover: none), (pointer: coarse) {
+		.books {
+			transform: none;
 		}
 	}
 	/* touch: the cut-off spine at the edge and the ‹ › buttons show there is more, no scrollbar under the board */
