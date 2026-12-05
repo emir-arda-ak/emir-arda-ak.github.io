@@ -86,7 +86,7 @@
 
 <article class="case editorial ma">
 	<!-- second case head (title breaks into the photo, project data on one type plate); the other cases still use CaseHead -->
-	<CasePlateHead title="Material Array" lines={['Material', 'Array']} intro={c.pitch} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} specs={[c.facts[2], c.brief.module]} team={people} teamInline partners={[c.partners[1], c.partners[0]]} partnerLabel={c.brief.client} imgDir="case-material-array">
+	<CasePlateHead title="Material Array" lines={['Material', 'Array']} intro={c.pitch} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} specs={[c.facts[2], c.brief.module]} team={people} teamInline partners={[c.partners[1], c.partners[0]]} partnerLabel={c.brief.client} imgDir="case-material-array" heroRatio={1800 / 1046}>
 		{#snippet hero()}
 			<figure>
 				<button class="photo image-open" type="button" aria-label="{c.design.zoom}: {c.design.heroCaption}" onclick={(e) => zoom('hero.jpg', c.hero.alt, c.design.heroCaption, e.currentTarget)}><img src={img('hero.jpg')} alt={c.hero.alt} width="1800" height="1046" fetchpriority="high" /></button>

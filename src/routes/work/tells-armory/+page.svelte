@@ -61,7 +61,7 @@
 </svelte:head>
 
 <article class="case editorial ta">
-	<CasePlateHead title="Tells Armory" lines={['Tells', 'Armory']} intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-tells-armory" heroWidth="78%">
+	<CasePlateHead title="Tells Armory" lines={['Tells', 'Armory']} intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-tells-armory" heroWidth="78%" heroRatio={2000 / 1040}>
 		{#snippet hero()}
 			<!-- the homepage as it opens; the rest of the site follows in the carousel under "what it does" -->
 			<figure class="shot">
@@ -210,6 +210,10 @@
 		.dots { flex: 1; min-width: 0; }
 		.dot { flex: 1 1 0; width: auto; max-width: 36px; min-width: 0; }
 		.dot span { width: min(24px, 100% - 6px); }
+	}
+	/* tablets sideways: the four blocks go back into one row, the width is there (the hero fit is CasePlateHead's) */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.does { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.stage img { animation: none; }

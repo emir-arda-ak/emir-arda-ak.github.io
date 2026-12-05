@@ -17,6 +17,8 @@
 	 * heroWidth: how wide the hero object stands (right-aligned) when it is not a wide photo: a portrait,
 	 * a screen or a video would otherwise fill the whole first screen. The title still breaks into its top edge.
 	 * Cropping a photo is the page's business (its own .photo aspect-ratio), the viewer always shows all of it.
+	 * heroRatio: width / height of the hero object (its photo, video or screen, frame included). Tablets held
+	 * sideways use it to size the hero so that title, hero and caption fit the first screen.
 	 * wrapMobile: a title too long for one line on a phone (Master Research Thesis) wraps there instead of
 	 * shrinking to an unreadable size and still spilling past the screen edge.
 	 * @type {{
@@ -33,11 +35,12 @@
 	 *   partnerLabel?: string,
 	 *   imgDir: string,
 	 *   heroWidth?: string,
+	 *   heroRatio?: number,
 	 *   wrapMobile?: boolean,
 	 *   hero: import('svelte').Snippet
 	 * }}
 	 */
-	let { title, lines, intro, label, contribution, facts, specs = [facts[2]], team, teamInline = false, partners, partnerLabel = facts[3][0], imgDir, heroWidth = '100%', wrapMobile = false, hero } = $props();
+	let { title, lines, intro, label, contribution, facts, specs = [facts[2]], team, teamInline = false, partners, partnerLabel = facts[3][0], imgDir, heroWidth = '100%', heroRatio = 16 / 9, wrapMobile = false, hero } = $props();
 	const c = $derived(pick(copy));
 	/** where the intro goes: beside a two-line title (it has the height), left of a narrow hero, else below the hero */
 	const mode = $derived(lines ? 'beside' : parseFloat(heroWidth) < 60 ? 'aside' : 'below');
@@ -48,7 +51,7 @@
 <section class="head plate-head">
 	<a class="back mono" href="{base}{workBack()}">{siteMode.v === 'tldr' ? pick(tldrCopy).backTldr : c.back}</a>
 
-	<div class="top {mode}">
+	<div class="top {mode}" style:--hero-ar={heroRatio} style:--tl={lines?.length ?? 1}>
 		<h1 aria-label={title} class:wrap={wrapMobile} use:fit={{ min: game.key ? 0.35 : 0.5 }}>
 			{#if lines}{#each lines as l (l)}<span aria-hidden="true">{l}</span>{/each}{:else}{title}{/if}
 		</h1>
@@ -377,6 +380,24 @@
 		.partners {
 			grid-column: 1 / -1;
 			border-left: 0;
+		}
+	}
+	/* tablets sideways: title, hero and caption fit the first screen. The title is capped by the height, the
+	   hero is as wide as the height left under the title allows (--tl title lines of 0.8 × --h1, minus the 0.2
+	   it slides under the last one; 270px for header, back link, caption and a margin). Beside a two-line title
+	   the intro gets more width and a smaller size, so it stays shorter than the title instead of pushing it
+	   down. The hero is centred: narrower and right-aligned, it would no longer reach under a short title. */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.top.beside {
+			--h1: min(13vw, 14svh);
+			grid-template-columns: minmax(0, 1fr) minmax(0, clamp(44ch, 40vw, 56ch));
+		}
+		.beside .intro {
+			font-size: 18px;
+		}
+		.top:is(.beside, .below) .hero {
+			justify-self: center;
+			width: min(var(--hero-w, 100%), calc((100svh - 270px - (var(--tl) * 0.8 - 0.2) * var(--h1)) * var(--hero-ar)));
 		}
 	}
 	/* phones: title, photo, intro; the plate stacks, year and module share a row */

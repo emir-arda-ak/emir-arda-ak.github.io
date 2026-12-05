@@ -58,7 +58,7 @@
 </svelte:head>
 
 <article class="case editorial ch">
-	<CasePlateHead title="Chessica" intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-chessica" heroWidth="78%">
+	<CasePlateHead title="Chessica" intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-chessica" heroRatio={16 / 9} heroWidth="78%">
 		{#snippet hero()}
 			<figure class="demo">
 				<div class="video">

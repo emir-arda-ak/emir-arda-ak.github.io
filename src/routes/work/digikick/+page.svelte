@@ -73,7 +73,7 @@
 </svelte:head>
 
 <article class="case editorial dk">
-	<CasePlateHead title="DigiKick" intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-digikick" heroWidth="64%">
+	<CasePlateHead title="DigiKick" intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-digikick" heroRatio={4 / 3} heroWidth="64%">
 		{#snippet hero()}
 			<figure class="product">
 				<button class="photo image-open" type="button" aria-label="{c.design.zoom}: {c.design.heroCaption}" onclick={(e) => zoom('r-folder-landscape.jpg', folder.alt, c.design.heroCaption, e.currentTarget)}><img src={img('r-folder-landscape.jpg')} alt={folder.alt} width="1024" height="768" fetchpriority="high" /></button>

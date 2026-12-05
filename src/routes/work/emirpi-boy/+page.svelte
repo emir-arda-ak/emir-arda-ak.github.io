@@ -64,7 +64,7 @@
 </svelte:head>
 
 <article class="case editorial ep">
-	<CasePlateHead title="EmirPi-Boy" intro={c.pitch} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-emirpi-boy" specs={c.facts.slice(2)} partnerLabel={c.brief.partners} heroWidth="78%">
+	<CasePlateHead title="EmirPi-Boy" intro={c.pitch} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-emirpi-boy" heroRatio={16 / 9} specs={c.facts.slice(2)} partnerLabel={c.brief.partners} heroWidth="78%">
 		{#snippet hero()}
 			<figure class="product">
 				<button class="photo image-open" type="button" aria-label="{c.design.zoom}: {c.design.heroCaption}" onclick={(e) => zoom(arm.img, arm.alt, c.design.heroCaption, e.currentTarget)}><img src={img(arm.img)} alt={arm.alt} width="1400" height="784" fetchpriority="high" /></button>
@@ -259,6 +259,9 @@
 	.nav .btn-ghost:disabled { opacity: 0.35; cursor: var(--cur-no, not-allowed); background: transparent; color: var(--ink); }
 	.code {
 		margin: 0;
+		/* width set: the aspect-ratio on a full-height cell would otherwise make it wider than its column,
+		   over the text next to it (tablets, where the text column is the taller one) */
+		width: 100%;
 		height: 100%;
 		min-height: 0;
 		aspect-ratio: 16 / 9;

@@ -50,7 +50,7 @@
 </svelte:head>
 
 <article class="case editorial li">
-	<CasePlateHead title="LinkedIndigestion" lines={['Linked', 'Indigestion']} intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={[c.partners[0]]} imgDir="case-linkedindigestion" specs={c.facts.slice(2)} partnerLabel={c.brief.workshop} heroWidth="78%">
+	<CasePlateHead title="LinkedIndigestion" lines={['Linked', 'Indigestion']} intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={[c.partners[0]]} imgDir="case-linkedindigestion" heroRatio={2400 / 1500} specs={c.facts.slice(2)} partnerLabel={c.brief.workshop} heroWidth="78%">
 		{#snippet hero()}
 			<!-- the app, in a browser frame -->
 			<figure>

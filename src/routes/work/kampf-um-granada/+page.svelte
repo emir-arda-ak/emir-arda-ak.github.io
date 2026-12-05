@@ -42,7 +42,7 @@
 </svelte:head>
 
 <article class="case editorial kg">
-	<CasePlateHead title="Kampf um Granada" lines={['Kampf um', 'Granada']} intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-kampf-um-granada" heroWidth="78%">
+	<CasePlateHead title="Kampf um Granada" lines={['Kampf um', 'Granada']} intro={c.intro} label={c.brief.label} contribution={c.brief.contribution} facts={c.facts} team={c.team} partners={c.partners} imgDir="case-kampf-um-granada" heroRatio={1600 / 897} heroWidth="78%">
 		{#snippet hero()}
 			<figure>
 				<button class="photo image-open" type="button" aria-label="{c.design.zoom}: {c.design.boardCaption}" onclick={(e) => zoom('board.jpg', c.board, c.design.boardCaption, e.currentTarget)}><img src={img('board.jpg')} alt={c.board} width="1600" height="897" fetchpriority="high" /></button>

@@ -1894,8 +1894,14 @@
 		.sd {
 			display: none;
 		}
+		/* the stacked device and its step strip stand centred in the panel, not left with empty room to the right */
 		.mob {
 			display: block;
+			margin-inline: auto;
+		}
+		.guide {
+			max-width: 520px;
+			margin-inline: auto;
 		}
 		.sm {
 			display: inline;
