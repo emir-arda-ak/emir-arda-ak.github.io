@@ -176,6 +176,13 @@
 		flex-direction: column;
 		gap: 22px;
 	}
+	/* goal, line, spot and buttons share one 620px column; on a wide card (tablet portrait) it sits
+	   in the middle instead of leaving the gap on the right */
+	.pitch {
+		width: 100%;
+		max-width: 620px;
+		margin-inline: auto;
+	}
 	.goal {
 		position: relative;
 		width: 100%;
@@ -247,8 +254,9 @@
 	.line {
 		height: 4px;
 		background: var(--ink);
-		max-width: 680px;
-		margin: 0 -20px;
+		/* the ground runs from frame to frame of the card (100cqw = the card's content box), whatever
+		   the width of the centred pitch column */
+		margin-inline: calc((100% - 100cqw) / 2 - var(--hob-pad));
 	}
 	/* penalty spot: the ball sits here until the first shot, then only the chalk dot stays */
 	.spot {
