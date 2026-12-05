@@ -1131,7 +1131,7 @@
 	}
 	.guide .seg {
 		height: 8px;
-		background: repeating-linear-gradient(-45deg, #3a3d36 0 1px, transparent 1px 5px);
+		background: repeating-linear-gradient(-45deg, #3a3d36 0 0.5px, transparent 1.5px 4.5px, #3a3d36 5px);
 	}
 	.guide li.done .seg {
 		background: #cfcec8;

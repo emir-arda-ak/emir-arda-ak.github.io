@@ -1221,7 +1221,7 @@
 		height: 12px;
 		box-sizing: border-box;
 		border: 2px solid var(--k);
-		background: repeating-linear-gradient(-45deg, rgb(10 10 10 / 0.22) 0 1px, transparent 1px 5px);
+		background: repeating-linear-gradient(-45deg, rgb(10 10 10 / 0.22) 0 0.5px, transparent 1.5px 4.5px, rgb(10 10 10 / 0.22) 5px);
 	}
 	.dim-bar .fill {
 		position: absolute;

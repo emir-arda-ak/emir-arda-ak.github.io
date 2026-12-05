@@ -526,7 +526,9 @@ img[data-zoom='on'] {
 	content: '';
 	position: absolute;
 	inset: calc(var(--o) - var(--b)) calc(-1 * var(--o) - var(--b)) calc(-1 * var(--o) - var(--b)) calc(var(--o) - var(--b));
-	background: repeating-linear-gradient(-45deg, var(--hard) 0 1.5px, transparent 1.5px 5px);
+	/* soft stops on purpose: Safari draws hard stops on a diagonal without antialiasing (stair-stepped
+	   lines); the 1px ramps on both sides of each line do the smoothing itself */
+	background: repeating-linear-gradient(-45deg, var(--hard) 0 0.75px, transparent 1.75px 4.25px, var(--hard) 5px);
 	/* only the L-shaped strip that sticks out right and below */
 	clip-path: polygon(calc(100% - var(--o)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - var(--o)), calc(100% - var(--o)) calc(100% - var(--o)));
 	pointer-events: none;

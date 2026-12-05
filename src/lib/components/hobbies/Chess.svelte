@@ -434,7 +434,7 @@
 	/* dark squares are hatched, like a print: black and white pieces read on both */
 	.sq.b {
 		background-color: #f5f4ef;
-		background-image: repeating-linear-gradient(-45deg, rgba(10, 10, 10, 0.55) 0 1px, transparent 1px 4px);
+		background-image: repeating-linear-gradient(-45deg, rgba(10, 10, 10, 0.55) 0 0.5px, transparent 1.5px 3.5px, rgba(10, 10, 10, 0.55) 4px);
 	}
 	.sq.b.sel {
 		background-image: none;

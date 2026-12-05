@@ -306,7 +306,7 @@
 	}
 	.seg {
 		height: 8px;
-		background: repeating-linear-gradient(-45deg, var(--muted-2) 0 1px, transparent 1px 5px);
+		background: repeating-linear-gradient(-45deg, var(--muted-2) 0 0.5px, transparent 1.5px 4.5px, var(--muted-2) 5px);
 	}
 	.past .seg {
 		background: var(--ink);
