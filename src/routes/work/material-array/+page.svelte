@@ -143,12 +143,17 @@
 			<div class="fstage">
 				<figure class="win">
 					<div class="bar mono" aria-hidden="true"><i></i><i></i><i class="on"></i><span>{feature.title}</span></div>
-					<button class="image-open" type="button" aria-label="{c.design.zoom}: {feature.title}" onclick={(e) => openViewer(gallery, fi, e.currentTarget)}><img src={img(feature.img)} alt={feature.alt} width="900" height="523" /></button>
+					<button class="image-open" type="button" aria-label="{c.design.zoom}: {feature.title}" onclick={(e) => openViewer(gallery, fi, e.currentTarget)}><img src={img(feature.img)} alt={feature.alt} width="900" height="523" style:object-position={feature.pos} /></button>
 				</figure>
 				<div class="ftext" aria-live="polite">
 					<p class="small-label">{pad2(fi + 1)} / {pad2(c.features.length)}</p>
-					<h3>{feature.title}</h3>
-					<p>{feature.text}</p>
+					<!-- every text in one cell, only the current one shown: the block is as tall as the longest,
+					     so the carousel keeps its height from shot to shot -->
+					<div class="fbody">
+						{#each c.features as f, k (f.title)}
+							<div class="fb" class:on={k === fi} aria-hidden={k !== fi}><h3>{f.title}</h3><p>{f.text}</p></div>
+						{/each}
+					</div>
 					<div class="fnav">
 						<button data-sfx="off" type="button" class="btn-ghost" aria-label={c.design.featurePrev} disabled={fi === 0} onclick={() => pickFeature(fi - 1)}>←</button>
 						<button data-sfx="off" type="button" class="btn-ghost" aria-label={c.design.featureNext} disabled={fi === c.features.length - 1} onclick={() => pickFeature(fi + 1)}>→</button>
@@ -268,11 +273,15 @@
 	.bar i { flex: none; width: 10px; height: 10px; border: 1px solid var(--ink); }
 	.bar i.on { background: var(--accent); }
 	.bar span { margin-left: 12px; color: var(--muted); }
-	.win .image-open img { display: block; width: 100%; height: auto; }
+	/* one frame for every shot: the QR photo is less wide than the screenshots and would make the stage taller */
+	.win .image-open img { display: block; width: 100%; height: auto; aspect-ratio: 1800 / 1046; object-fit: cover; }
 	.ftext { display: flex; flex-direction: column; min-width: 0; padding: clamp(22px, 2.6vw, 40px); }
 	.ftext .small-label { margin: 0; }
 	.ftext h3 { margin-top: 14px; font-size: clamp(26px, 2.6vw, 38px); }
 	.ftext p:not(.small-label) { max-width: 44ch; }
+	.fbody { display: grid; }
+	.fb { grid-area: 1 / 1; visibility: hidden; }
+	.fb.on { visibility: visible; }
 	.fnav { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
 
 	/* 04 data model: picker and table at full width */
@@ -349,6 +358,13 @@
 		.ftext > .small-label { grid-row: 1; grid-column: 1; }
 		.ftext > .fnav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
 		.ftext > .small-label + * { margin-top: 16px; }
+	}
+	/* tablets held sideways: the concept photos and the scan less tall, the scan narrower beside the roadmap */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.concepts .frame { aspect-ratio: 16 / 9; }
+		.demo { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+		.road li { padding-block: 16px 18px; }
+		.road p { font-size: 15px; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.er, .er li { animation: none; }

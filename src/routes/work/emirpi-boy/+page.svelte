@@ -303,6 +303,10 @@
 		.media { border-right: 0; border-bottom: 3px solid var(--ink); }
 		.event { gap: 40px; }
 	}
+	/* tablets held sideways: the five screenshots in one row, as on the desktop, instead of three over two */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.sheet { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.seg { transition: none; }
 		.panel { animation: none; }

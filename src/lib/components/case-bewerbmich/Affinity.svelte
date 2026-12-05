@@ -223,6 +223,28 @@
 		display: none;
 	}
 
+	/* tablets held sideways: slimmer group cards and smaller notes, so list and notes fit the screen */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.g {
+			gap: 4px;
+			padding: 10px 14px;
+		}
+		.gt {
+			font-size: 15px;
+		}
+		.notes {
+			margin-top: 18px;
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+			gap: 12px;
+		}
+		.note {
+			min-height: 0;
+			padding: 12px 14px 14px;
+		}
+		.note p {
+			font-size: 14.5px;
+		}
+	}
 	@media (max-width: 900px) {
 		.aff {
 			grid-template-columns: minmax(0, 1fr);

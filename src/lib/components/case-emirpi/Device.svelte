@@ -1885,6 +1885,17 @@
 		letter-spacing: 0;
 	}
 
+	/* tablets held sideways: the drawn build is scaled by the height left for it, not the width, so the
+	   whole device panel fits the screen; centred, with the step strip above it */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.desk {
+			max-width: calc((100svh - 180px) * 1200 / 740);
+			margin-inline: auto;
+		}
+		.guide {
+			margin-inline: auto;
+		}
+	}
 	/* the step strip names the knobs on the desktop and the buttons on the phone */
 	.sm {
 		display: none;

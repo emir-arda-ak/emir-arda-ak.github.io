@@ -210,6 +210,15 @@
 	.phases .mine { border-top-color: var(--accent); box-shadow: 0 -3px 0.6px var(--accent); }
 	.phases p { margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; }
 
+	/* tablets held sideways: the exhibit tighter (slab, translation, the gap to the details), so it fits the screen */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.slab { padding: 24px 28px; }
+		.main { grid-template-columns: minmax(0, 3.6fr) auto minmax(0, 8fr); }
+		.trans { max-width: 46ch; font-size: 21px; }
+		.diag { margin-top: 20px; }
+		.details { margin-top: 36px; }
+		.pct { font-size: 52px; }
+	}
 	@media (max-width: 1000px) {
 		.phases { column-gap: 32px; }
 	}

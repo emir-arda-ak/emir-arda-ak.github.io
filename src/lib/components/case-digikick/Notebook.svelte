@@ -324,6 +324,21 @@
 			display: inline;
 		}
 	}
+	/* tablets held sideways: the book is sized by the height as well, so tabs, book and controls fit the screen */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.stage {
+			padding-block: 18px;
+		}
+		.jumps {
+			margin-bottom: 18px;
+		}
+		.book {
+			--pw: min(260px, calc((100cqi - 32px) / 2), calc((100svh - 300px) / 2));
+		}
+		.ctl {
+			margin-top: 18px;
+		}
+	}
 	/* phones: the spread label between the buttons, the help under them */
 	@container (max-width: 599px) {
 		.jumps {

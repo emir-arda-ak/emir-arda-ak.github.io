@@ -319,6 +319,12 @@
 		.evidence img { height: auto; }
 		.flow li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 	}
+	/* tablets held sideways: the two module photos less tall, so photo, title and text fit the screen */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.evidence { margin-top: var(--gap-m); }
+		.evidence .frame { aspect-ratio: 4 / 3; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+		.evidence h3 { margin-top: 18px; }
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.toggle, .repo-arrow, .tab { transition: none; }
 		.repo:hover .repo-arrow { transform: none; }

@@ -351,6 +351,18 @@
 		.text > .nav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
 		.text > .count + * { margin-top: 16px; }
 	}
+	/* tablets held sideways: the step photos less tall, the video sized by the height and centred */
+	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {
+		.how li { padding-top: 20px; }
+		.how figure { padding-top: 20px; }
+		.how .frame { aspect-ratio: 4 / 3; }
+		.film { max-width: calc((100svh - 110px) * 16 / 9); margin-inline: auto; }
+	}
+	/* touch screens and narrow windows: the avatars are simply there, no stamp when the roles scroll in */
+	@media (hover: none), (max-width: 1100px) {
+		.roles:global(.armed) .av { opacity: 1; }
+		.roles:global(.armed.in) .av { animation: none; }
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.seg { transition: none; }
 		.panel { animation: none; }
