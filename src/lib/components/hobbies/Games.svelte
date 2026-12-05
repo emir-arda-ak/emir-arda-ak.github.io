@@ -920,6 +920,128 @@
 			background: var(--bl, var(--bd));
 		}
 	}
+	/* Touch screens held sideways (tablet and phone landscape): the window is short, so the module
+	   gets compact enough to fit on one screen. The stage is scaled (not zoomed, see the phone rule)
+	   and the negative margins give back the room of the unscaled 450 × 380 box. Desktop stays as is. */
+	@media (hover: none) and (orientation: landscape) and (max-height: 860px) {
+		.games {
+			--sz: 0.78;
+		}
+		@container (min-width: 761px) {
+			.hero,
+			.hero.has-credit {
+				padding-bottom: 14px;
+			}
+			.area,
+			.themed .area {
+				margin-top: 10px;
+				gap: 32px;
+				min-height: calc(380px * var(--sz));
+			}
+			.stage {
+				transform: scale(var(--sz));
+				transform-origin: 0 0;
+				margin-right: calc(450px * (var(--sz) - 1));
+				margin-bottom: calc(380px * (var(--sz) - 1));
+			}
+			.big {
+				font-size: 48px;
+			}
+			.themed .big {
+				font-size: 44px;
+			}
+			.themed .big.long {
+				font-size: 36px;
+			}
+			.lead {
+				margin-top: 14px;
+				font-size: 17px;
+			}
+			.browse,
+			.facts {
+				margin-top: 14px;
+			}
+			.strip {
+				margin-top: 12px;
+				padding-top: 16px;
+			}
+			.strip button {
+				width: 64px;
+				height: 91px;
+			}
+			.credit-line {
+				margin-top: 10px;
+			}
+		}
+	}
+	/* phones sideways: even shorter. Case and text side by side instead of stacked, on the wide
+	   wallpaper framing (dark on the right, where the text now sits) */
+	@media (hover: none) and (orientation: landscape) and (max-height: 500px) {
+		.games {
+			--sz: 0.56;
+		}
+		.big,
+		.themed .big {
+			font-size: 32px;
+		}
+		.themed .big.long,
+		.themed .big.longm,
+		.themed .big.long.longm {
+			font-size: 26px;
+		}
+		.lead {
+			margin-top: 10px;
+			font-size: 14px;
+		}
+		.mhint {
+			display: none;
+		}
+		@container (max-width: 760px) {
+			.layer {
+				background: var(--bl, var(--bd));
+			}
+			/* the text starts further left than on desktop: one more layer of the theme's dark behind it */
+			.layer::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(90deg, transparent 28%, color-mix(in srgb, var(--gbg) 72%, transparent) 42%, color-mix(in srgb, var(--gbg) 72%, transparent) 100%);
+			}
+			.hero,
+			.hero.has-credit {
+				padding-bottom: 34px;
+			}
+			.area,
+			.themed .area {
+				margin-top: 8px;
+				display: flex;
+				align-items: center;
+				gap: 20px;
+			}
+			.stage {
+				flex: none;
+				transform: scale(var(--sz));
+				margin-right: calc(450px * (var(--sz) - 1));
+				margin-bottom: calc(380px * (var(--sz) - 1));
+			}
+			.text {
+				margin-top: 0;
+			}
+			.factsm {
+				margin-top: 8px;
+			}
+			.strip {
+				padding: 16px 22px 8px;
+			}
+			.strip button {
+				width: 52px;
+				height: 74px;
+			}
+			.credit-line {
+				margin-top: 10px;
+			}
+		}
+	}
 	/* small phones: the theme fonts are wide, one step down keeps titles like "Cyberpunk" whole */
 	@container (max-width: 340px) {
 		.themed .big {

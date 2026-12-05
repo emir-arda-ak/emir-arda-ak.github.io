@@ -1,5 +1,5 @@
 <script>
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { pick } from '$lib/i18n/index.svelte.js';
 	import copy from '$lib/i18n/pages/claw.js';
 	import { reducedMotion } from '$lib/theme.svelte.js';
@@ -62,6 +62,36 @@
 			kaChing();
 			if (!dialog?.open) dialog?.showModal();
 		});
+	});
+
+	/* The cabinet always fits the window as a whole, CLOSE included: on a short screen it is scaled
+	   down instead of scrolling (a scrolled cabinet gave no hint that CLOSE sat below the fold).
+	   Scaled, not zoomed: Safari would raise the small print to its minimum font size under `zoom`.
+	   The negative margin gives the dialog back the height the scale took away. */
+	function fitCab() {
+		const cab = /** @type {HTMLElement | null | undefined} */ (dialog?.querySelector('.cab'));
+		if (!cab || !dialog) return;
+		const avail = parseFloat(getComputedStyle(dialog).maxHeight) || window.innerHeight - 24;
+		const h = cab.offsetHeight; // layout height, the scale does not change it
+		const s = Math.min(1, avail / h);
+		cab.style.transform = s < 1 ? `scale(${s})` : '';
+		cab.style.marginBottom = s < 1 ? `${h * (s - 1)}px` : '';
+	}
+	$effect(() => {
+		if (!claw.open) return;
+		let ro = /** @type {ResizeObserver | undefined} */ (undefined);
+		tick().then(() => {
+			const cab = dialog?.querySelector('.cab');
+			if (!cab) return;
+			fitCab();
+			ro = new ResizeObserver(fitCab); // the message can wrap onto another line
+			ro.observe(cab);
+		});
+		window.addEventListener('resize', fitCab);
+		return () => {
+			ro?.disconnect();
+			window.removeEventListener('resize', fitCab);
+		};
 	});
 
 	const sleep = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, reducedMotion() ? 0 : ms));
@@ -308,6 +338,7 @@
 	}
 	/* the cabinet: dark, like the other in-world machines */
 	.cab {
+		transform-origin: 50% 0;
 		--cab: var(--black);
 		--cab-ink: var(--paper-c);
 		padding: 14px;
@@ -680,6 +711,50 @@
 			width: 84px;
 			height: 84px;
 			font-size: 13px;
+		}
+	}
+	/* phones sideways: the glass on the left, sign, display, controls and CLOSE stacked on the right,
+	   so the cabinet is as tall as the glass instead of glass + panel + foot */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.machine {
+			width: min(100% - 24px, 860px);
+		}
+		.cab {
+			display: grid;
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+			grid-template-rows: auto 1fr auto;
+			column-gap: 14px;
+			padding: 12px;
+		}
+		.top-sign {
+			grid-column: 2;
+			grid-row: 1;
+			margin-bottom: 0;
+			padding: 6px;
+			font-size: 20px;
+		}
+		.glass {
+			grid-column: 1;
+			grid-row: 1 / 4;
+			align-self: center;
+		}
+		.panel {
+			grid-column: 2;
+			grid-row: 2;
+			grid-template-columns: minmax(0, 1fr);
+			align-content: center;
+			gap: 10px;
+			margin-top: 10px;
+		}
+		.controls {
+			grid-column: 1;
+			grid-row: 2;
+			justify-self: center;
+		}
+		.foot {
+			grid-column: 2;
+			grid-row: 3;
+			margin-top: 10px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
