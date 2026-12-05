@@ -83,6 +83,17 @@
 		}, 280);
 	}
 
+	/** phones: ← → and a swipe on the case step through the games (wrapping, from no game to the first or last) */
+	function stepGame(/** @type {number} */ d) {
+		const n = games.length;
+		choose(selected < 0 ? (d > 0 ? 0 : n - 1) : (selected + d + n) % n);
+	}
+	/** @type {number|null} */
+	let px = null;
+	const swipeEnd = (/** @type {PointerEvent} */ e) => {
+		if (px !== null && Math.abs(e.clientX - px) > 40) stepGame(e.clientX < px ? 1 : -1);
+		px = null;
+	};
 	/** @param {KeyboardEvent} e */
 	function stripKeys(e) {
 		const n = games.length;
@@ -148,13 +159,25 @@
 	const fadeMs = $derived(reducedMotion() ? 0 : 700);
 </script>
 
+{#snippet pnav()}
+	<!-- phones, as on the bookshelf: no cover strip, the case is the carousel. Eject on the left, ← count → on the right -->
+	<div class="pnav">
+		<button type="button" class="btn-ghost eject" class:off={!g} aria-hidden={!g} tabindex={g ? 0 : -1} onclick={() => g && choose(selected)} data-sfx="own">⏏ {c.eject}</button>
+		<span class="pn-r">
+			<button type="button" class="btn-ghost" aria-label={c.prevGame} onclick={() => stepGame(-1)} data-sfx="own">←</button>
+			<span class="hob-mono count" aria-hidden="true">{g ? String(selected + 1).padStart(2, '0') : '--'} / {games.length}</span>
+			<button type="button" class="btn-ghost" aria-label={c.nextGame} onclick={() => stepGame(1)} data-sfx="own">→</button>
+		</span>
+	</div>
+{/snippet}
+
 {#snippet texts()}
 	<!-- All texts share one grid cell; only the current one is visible. The box is always as tall
 	     as the longest text, so picking a game never pushes the rest of the page around. -->
 	<div class="text">
 		<div class="v" class:cur={selected < 0} aria-hidden={selected >= 0} inert={selected >= 0}>
 			<div class="big akHd">{c.insert}</div>
-			<p class="lead">{c.lead}</p>
+			<p class="lead"><span class="ld">{c.lead}</span><span class="lp">{c.leadPhone}</span></p>
 			<div class="hob-mono sub browse">{c.browse}</div>
 		</div>
 		{#each games as x, k (x.key)}
@@ -196,15 +219,16 @@
 		<div class="areas">
 		{#if !g}
 			<div class="area">
-				<div class="stage" aria-hidden="true">
+				<div class="stage" aria-hidden="true" onpointerdown={(e) => (px = e.clientX)} onpointerup={swipeEnd} onpointercancel={() => (px = null)}>
 					<div class="case-pos"><div class="akEmptyCase empty"><div class="ring"><div></div></div></div></div>
 					<div class="nodisc hob-mono akOnAcc">{c.noDisc}</div>
 				</div>
+				{@render pnav()}
 				{@render texts()}
 			</div>
 		{:else}
 			<div class="area">
-				<div class="stage">
+				<div class="stage" onpointerdown={(e) => (px = e.clientX)} onpointerup={swipeEnd} onpointercancel={() => (px = null)}>
 					<div class="disc-pos" class:out class:cart={dg.cart || dg.digital} aria-hidden="true">
 						{#if dg.digital}
 							<!-- sold as a code in a box: no disc, so a slip of paper slides out. A printed object, English in both languages. -->
@@ -252,6 +276,7 @@
 						</div>
 					</div>
 				</div>
+				{@render pnav()}
 				{@render texts()}
 			</div>
 		{/if}
@@ -751,7 +776,9 @@
 		font-size: 12px;
 	}
 	.factsm,
-	.mhint {
+	.mhint,
+	.pnav,
+	.lp {
 		display: none;
 	}
 
@@ -1043,6 +1070,71 @@
 		}
 	}
 	/* small phones: the theme fonts are wide, one step down keeps titles like "Cyberpunk" whole */
+	/* Phones, like the bookshelf: no cover strip under the hero. The case is the carousel (swipe it, or
+	   ← → in the row under it, eject on the left), the stage is smaller and centred. About 250px less. */
+	@container (max-width: 559px) {
+		.strip,
+		.mhint,
+		.ld {
+			display: none;
+		}
+		.lp {
+			display: inline;
+		}
+		.stage {
+			--s: 0.54;
+			touch-action: pan-y;
+			transform: scale(var(--s));
+			margin-left: calc((100% - 450px * var(--s)) / 2);
+			margin-right: calc(450px * (var(--s) - 1));
+			margin-bottom: calc(380px * (var(--s) - 1));
+		}
+		.pnav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			margin-top: 14px;
+		}
+		.pnav .btn-ghost {
+			color: var(--gink);
+			border-color: var(--gline);
+			background: var(--gbg);
+		}
+		.pnav .btn-ghost:hover {
+			background: var(--gacc);
+			color: var(--black);
+		}
+		.eject {
+			font-size: 12px;
+		}
+		.eject.off {
+			visibility: hidden;
+		}
+		.pn-r {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+		/* the count lives in the row under the case now, not twice */
+		.hob-head > span:last-child {
+			display: none;
+		}
+		.count {
+			min-width: 6ch;
+			white-space: nowrap;
+			text-align: center;
+			font-size: 13px;
+			font-weight: 700;
+			color: var(--gink);
+		}
+		.text {
+			margin-top: 16px;
+		}
+		.credit-line {
+			margin-top: 14px;
+		}
+	}
 	@container (max-width: 340px) {
 		.themed .big {
 			font-size: 28px;
