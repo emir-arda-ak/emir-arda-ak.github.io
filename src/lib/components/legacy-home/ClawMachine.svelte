@@ -199,6 +199,14 @@
 		steer(0);
 		claw.open = false;
 	}
+	/* a click on the dimmed backdrop closes it (the backdrop is the <dialog> itself, outside the
+	   cabinet); only when the press started there too, so a drag off the arrows does not close it */
+	let downOut = false;
+	const backdropDown = (/** @type {PointerEvent} */ e) => (downOut = e.target === dialog);
+	function backdropClick(/** @type {MouseEvent} */ e) {
+		if (downOut && e.target === dialog) close();
+		downOut = false;
+	}
 </script>
 
 <svelte:window onkeyup={keyup} />
@@ -210,6 +218,8 @@
 	onclose={() => (claw.open = false)}
 	oncancel={(e) => busy && e.preventDefault()}
 	onkeydown={keydown}
+	onpointerdown={backdropDown}
+	onclick={backdropClick}
 	data-sfx="off">
 	{#if claw.open}
 		<div class="cab">

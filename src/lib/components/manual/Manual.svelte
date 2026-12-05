@@ -73,12 +73,31 @@
 	let more = $state(false);
 	function checkMore() {
 		if (wide || !book || !bar) return (more = false);
-		more = book.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 24;
+		more = contentBottom(book) > bar.getBoundingClientRect().top + 24;
+	}
+	/* where the open page's content really ends: the booklet is as tall as its longest page, so a
+	   short page leaves only empty paper below, and the tab would point at nothing */
+	function contentBottom(/** @type {HTMLElement} */ bk) {
+		const root = bk.querySelector('.face.front:not([inert]) > *');
+		if (!root) return bk.getBoundingClientRect().bottom;
+		let end = root.getBoundingClientRect().top;
+		for (const el of root.children) {
+			if (el.classList.contains('pn')) continue; // the page number alone is no reason to scroll
+			const at = getComputedStyle(el).position;
+			if (at === 'absolute' || at === 'fixed') continue;
+			end = Math.max(end, el.getBoundingClientRect().bottom);
+		}
+		return end;
 	}
 	const scrollMore = () => window.scrollBy({ top: window.innerHeight * 0.6, behavior: reducedMotion() ? 'auto' : 'smooth' });
 
 	const N = $derived(wide ? SPREADS : PAGES.length); // number of leaves
 	const pos = $derived(wide ? Math.ceil(p / 2) : p);
+	/* a turned page has its own length: check the "more below" tab again once it is in place */
+	$effect(() => {
+		void pos;
+		tick().then(checkMore);
+	});
 	const from = $derived(wide ? Math.ceil(fromP / 2) : fromP);
 	const maxPos = $derived(wide ? SPREADS : LAST);
 	const step = $derived(wide ? 90 : 70);
