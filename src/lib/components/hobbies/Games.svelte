@@ -841,8 +841,14 @@
 			display: block;
 			min-height: 0;
 		}
+		/* scaled, not zoomed: under `zoom` Safari bumps the slip's 10px print up to its 9px minimum font
+		   size, the lines wrap and the slip grows down over the game title. The negative margins give
+		   back the room the unscaled 450 × 380 box would take */
 		.stage {
-			zoom: 0.61;
+			transform: scale(0.61);
+			transform-origin: 0 0;
+			margin-right: calc(450px * -0.39);
+			margin-bottom: calc(380px * -0.39);
 		}
 		.text {
 			margin-top: 14px;
