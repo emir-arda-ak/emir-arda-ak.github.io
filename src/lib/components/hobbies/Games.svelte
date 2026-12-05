@@ -120,16 +120,19 @@
 		const u = `url(${img(t.img)})`;
 		const um = `url(${img(t.mimg || t.img)})`;
 		const a = (/** @type {number} */ o) => `rgba(${rgb},${o})`;
-		let d;
-		if (t.split) {
-			d = `linear-gradient(90deg, transparent 0 ${t.split}%, #0A0A0A ${t.split}% calc(${t.split}% + 4px), ${bse} calc(${t.split}% + 4px) 100%), ${u} left center / auto 100% no-repeat ${bse}`;
-		} else {
-			d = `linear-gradient(90deg, ${a(0.35)} 0%, ${a(0.05)} 30%, ${a(0.05)} 55%, ${a(0.85)} 72%, ${a(0.92)} 100%), linear-gradient(180deg, ${a(0.4)} 0%, ${a(0)} 18%, ${a(0)} 72%, ${bse} 94%, ${bse} 100%), ${t.grid ? t.grid + ', ' : ''}${u} ${t.pos} / ${t.size || 'cover'} no-repeat ${bse}`;
-		}
-		const m = t.light
-			? `linear-gradient(180deg, ${a(0.75)} 0%, ${a(0)} 22%, ${a(0)} 62%, ${bse} 94%, ${bse} 100%), ${um} ${t.mpos} / ${t.msize || 'auto 100%'} no-repeat ${bse}`
-			: `linear-gradient(180deg, ${a(0.25)} 0%, ${a(0)} 22%, ${a(0)} 46%, ${a(0.6)} 60%, ${a(0.75)} 82%, ${bse} 96%, ${bse} 100%), ${t.mgrid ? t.mgrid + ', ' : ''}${um} ${t.mpos} / ${t.msize || 'auto 100%'} no-repeat ${bse}`;
-		return `--bd:${d};--bm:${m}`;
+		const desk = (/** @type {string} */ pos, /** @type {string} */ size, /** @type {string|undefined} */ grid) =>
+			t.split
+				? `linear-gradient(90deg, transparent 0 ${t.split}%, #0A0A0A ${t.split}% calc(${t.split}% + 4px), ${bse} calc(${t.split}% + 4px) 100%), ${u} left center / auto 100% no-repeat ${bse}`
+				: `linear-gradient(90deg, ${a(0.35)} 0%, ${a(0.05)} 30%, ${a(0.05)} 55%, ${a(0.85)} 72%, ${a(0.92)} 100%), linear-gradient(180deg, ${a(0.4)} 0%, ${a(0)} 18%, ${a(0)} 72%, ${bse} 94%, ${bse} 100%), ${grid ? grid + ', ' : ''}${u} ${pos} / ${size} no-repeat ${bse}`;
+		const mob = (/** @type {string} */ pos, /** @type {string} */ size, /** @type {string|undefined} */ grid) =>
+			t.light
+				? `linear-gradient(180deg, ${a(0.75)} 0%, ${a(0)} 22%, ${a(0)} 62%, ${bse} 94%, ${bse} 100%), ${um} ${pos} / ${size} no-repeat ${bse}`
+				: `linear-gradient(180deg, ${a(0.25)} 0%, ${a(0)} 22%, ${a(0)} 46%, ${a(0.6)} 60%, ${a(0.75)} 82%, ${bse} 96%, ${bse} 100%), ${grid ? grid + ', ' : ''}${um} ${pos} / ${size} no-repeat ${bse}`;
+		const v = [`--bd:${desk(t.pos, t.size || 'cover', t.grid)}`, `--bm:${mob(t.mpos, t.msize || 'auto 100%', t.mgrid)}`];
+		// tablets: own framing only where the phone or desktop one puts the subject behind the case
+		if (t.tpos) v.push(`--bt:${mob(t.tpos, t.tsize || t.msize || 'auto 100%', t.tgrid || t.mgrid)}`);
+		if (t.lpos) v.push(`--bl:${desk(t.lpos, t.lsize || t.size || 'cover', t.lgrid || t.grid)}`);
+		return v.join(';');
 	}
 
 	const vars = $derived(
@@ -903,6 +906,18 @@
 		}
 		.credit-line {
 			margin-top: 18px;
+		}
+	}
+	/* tablets: the phone layout on a wide card (portrait) and the desktop layout on a short row
+	   (landscape) get their own wallpaper framing where a theme sets one (tpos / lpos in data.js) */
+	@container (min-width: 560px) and (max-width: 760px) {
+		.layer {
+			background: var(--bt, var(--bm));
+		}
+	}
+	@container (min-width: 761px) and (max-width: 1180px) {
+		.layer {
+			background: var(--bl, var(--bd));
 		}
 	}
 	/* small phones: the theme fonts are wide, one step down keeps titles like "Cyberpunk" whole */

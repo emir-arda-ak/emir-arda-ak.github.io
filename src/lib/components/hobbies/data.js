@@ -74,6 +74,8 @@ export const games = [
 /**
  * Wallpaper + colours per theme. Phones (`mpos`, `msize`, `mimg`): the hero is upright, so each
  * wallpaper is framed to put its subject to the right of the game case, above the text.
+ * Tablets, only where the phone or desktop framing hides the subject behind the case:
+ * `tpos`/`tsize`/`tgrid` (portrait: phone layout on a wide card), `lpos`/`lsize`/`lgrid` (landscape: desktop layout, short row).
  * `accent` = page accent while the theme is on,
  * `gAccent` = accent inside the games module. Images live in static/img/hobbies/.
  */
@@ -88,6 +90,8 @@ export const themes = {
 	},
 	detroit: {
 		accent: '#1F9BDE', gAccent: '#5BB8FF', img: 'bg-detroit.jpg', pos: '44% center', size: 'auto 100%', mpos: '0% center',
+		// tablets: Kara between the disc and the text instead of behind the case
+		tpos: '200px 10%', tsize: 'auto 120%', lpos: '75% center',
 		base: '#11110f', rgb: '17,17,15', credit: 'Alpha Coders',
 		creditUrl: 'https://wall.alphacoders.com/big.php?i=921118'
 	},
@@ -118,6 +122,10 @@ export const themes = {
 		accent: '#2FBF71', gAccent: '#3DDC97', img: 'bg-pokemon.png', pixel: true, pos: '-48px -432px', size: '1440px 960px',
 		grid: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.3) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(0,0,0,0.3) 0 1px, transparent 1px 6px)',
 		mpos: '-284px -320px', msize: '960px 640px',
+		// tablets: Rayquaza's ring right of the cartridge, the logo above and the copyright line below
+		// stay out of the card (landscape: 10× and anchored to the bottom edge, whatever the card height)
+		lpos: '-780px calc(100% + 170px)', lsize: '2400px 1600px', lgrid: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.3) 0 1px, transparent 1px 10px), repeating-linear-gradient(90deg, rgba(0,0,0,0.3) 0 1px, transparent 1px 10px)',
+		tpos: '-464px -640px', tsize: '1920px 1280px', tgrid: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.3) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, rgba(0,0,0,0.3) 0 1px, transparent 1px 8px)',
 		mgrid: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(0,0,0,0.28) 0 1px, transparent 1px 4px)',
 		base: '#071a17', rgb: '7,26,23'
 	},
