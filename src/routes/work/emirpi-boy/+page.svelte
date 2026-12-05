@@ -257,6 +257,16 @@
 	.text p:not(.count) { max-width: 52ch; margin-top: 12px; }
 	.nav { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
 	.nav .btn-ghost:disabled { opacity: 0.35; cursor: var(--cur-no, not-allowed); background: transparent; color: var(--ink); }
+	/* the arrows sit up top next to the step count on every screen (as on Chessica), so a long text or a
+	   taller picture can't push them around */
+	.text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: start; column-gap: 12px; }
+	.text > * { grid-column: 1 / -1; }
+	.text > .count { grid-row: 1; grid-column: 1; margin: 0; }
+	.text > .nav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
+	.text > .count + * { margin-top: 16px; }
+	/* beside the text, the picture fills its whole cell instead of leaving a gap under it when the text is taller */
+	.media { display: grid; }
+	.media .frame { align-self: stretch; }
 	.code {
 		margin: 0;
 		/* width set: the aspect-ratio on a full-height cell would otherwise make it wider than its column,
@@ -302,6 +312,12 @@
 		.panel { grid-template-columns: minmax(0, 1fr); }
 		.media { border-right: 0; border-bottom: 3px solid var(--ink); }
 		.event { gap: 40px; }
+	}
+	/* tablets held upright: the picture across the whole width, the text under it (as on a phone), instead of
+	   a narrow picture beside a tall text */
+	@media (orientation: portrait) and (min-width: 768px) and (max-width: 1100px) {
+		.panel { grid-template-columns: minmax(0, 1fr); }
+		.media { border-right: 0; border-bottom: 3px solid var(--ink); }
 	}
 	/* tablets held sideways: the five screenshots in one row, as on the desktop, instead of three over two */
 	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {

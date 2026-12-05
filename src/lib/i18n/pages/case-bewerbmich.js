@@ -60,6 +60,9 @@ export default {
 			leads: 'GROUP · ITS NOTES',
 			notes: 'Field notes',
 			count: '{n} notes',
+			group: 'GROUP',
+			prev: 'Previous group',
+			next: 'Next group',
 			full: 'The whole diagram as an image'
 		},
 		findingSlide: '02 — FINDING',
@@ -188,6 +191,9 @@ export default {
 			leads: 'NOTIZEN ZUR GRUPPE',
 			notes: 'Feldnotizen',
 			count: '{n} Notizen',
+			group: 'GRUPPE',
+			prev: 'Vorherige Gruppe',
+			next: 'Nächste Gruppe',
 			full: 'Das vollständige Diagramm als Bild öffnen'
 		},
 		findingSlide: '02 — ERKENNTNISSE',

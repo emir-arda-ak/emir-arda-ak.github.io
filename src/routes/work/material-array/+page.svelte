@@ -260,7 +260,8 @@
 	.viewer { margin-top: var(--gap-m); }
 	.ftabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 3px solid var(--ink); border-bottom: 0; }
 	.ftabs li + li { border-left: 1px solid var(--ink); }
-	.ftab { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; min-height: 72px; padding: 14px 18px; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: var(--cur-pointer, pointer); transition: background-color 0.15s, color 0.15s; }
+	/* height 100%: the picked tab is lime all the way down, also when a neighbour's title runs to two lines */
+	.ftab { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; height: 100%; min-height: 72px; padding: 14px 18px; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: var(--cur-pointer, pointer); transition: background-color 0.15s, color 0.15s; }
 	.ftab .k { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
 	.ftab .tt { font-size: 17px; font-weight: 750; line-height: 1.2; }
 	.ftab:hover { background: var(--paper); }

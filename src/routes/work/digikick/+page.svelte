@@ -315,12 +315,19 @@
 	.decision { padding: 14px 16px; background: var(--paper); border-left: 5px solid var(--accent); }
 	.nav { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
 	.nav .btn-ghost:disabled { opacity: 0.35; cursor: var(--cur-no, not-allowed); background: transparent; color: var(--ink); }
+	/* the arrows sit up top next to the step count on every screen (as on Chessica), so a long text or a
+	   taller picture can't push them around */
+	.text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: start; column-gap: 12px; }
+	.text > * { grid-column: 1 / -1; }
+	.text > .count { grid-row: 1; grid-column: 1; margin: 0; }
+	.text > .nav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
+	.text > .count + * { margin-top: 16px; }
 	/* result: the presentation photo leads, wider and lifted with a hard shadow; the room shot beside it */
 	.event { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; margin-top: var(--gap-m); }
 	.event figure:first-child .frame { box-shadow: 6px 6px 0.6px var(--hard); border-width: 3px; }
 	@media (max-width: 1100px) {
 		/* nine titles no longer fit side by side: numbers only, the title is in the panel */
-		.seg { align-items: center; padding-inline: 4px; }
+		.seg { align-items: center; justify-content: center; padding-inline: 4px; }
 		.st { display: none; }
 	}
 	@media (max-width: 1000px) {
@@ -344,12 +351,6 @@
 		.st { display: none; }
 		.panel { grid-template-columns: minmax(0, 1fr); }
 		.media { border-right: 0; border-bottom: 3px solid var(--ink); }
-		/* phone: the arrows sit up top next to the step count, so a long text can't push them around */
-		.text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
-		.text > * { grid-column: 1 / -1; }
-		.text > .count { grid-row: 1; grid-column: 1; margin: 0; }
-		.text > .nav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
-		.text > .count + * { margin-top: 16px; }
 	}
 	/* tablets held sideways: the step photos less tall, the video sized by the height and centred */
 	@media (hover: none) and (orientation: landscape) and (min-width: 900px) and (max-height: 1050px) {

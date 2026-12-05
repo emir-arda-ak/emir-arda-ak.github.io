@@ -310,6 +310,12 @@
 	.stext h3 { margin-top: 14px; font-size: clamp(24px, 2.4vw, 34px); }
 	.stext p:not(.small-label, .tag) { max-width: 44ch; }
 	.snav { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
+	/* the arrows sit up top next to the count on every screen (as on Chessica), so a long text can't push them around */
+	.stext { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: start; column-gap: 12px; }
+	.stext > * { grid-column: 1 / -1; }
+	.stext > .small-label { grid-row: 1; grid-column: 1; }
+	.stext > .snav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
+	.stext > .tag { justify-self: start; margin-top: 16px; }
 
 	/* result */
 	/* 05 result */
@@ -383,11 +389,5 @@
 		.aff { margin-top: 64px; }
 		/* phones: the grade is simply there, no stamp-in */
 		.grade:global(.armed), .grade:global(.armed.in) { opacity: 1; animation: none; }
-		/* phone: the arrows sit up top next to the count (as on DigiKick), so a long text can't push them around */
-		.stext { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
-		.stext > * { grid-column: 1 / -1; }
-		.stext > .small-label { grid-row: 1; grid-column: 1; }
-		.stext > .snav { grid-row: 1; grid-column: 2; margin: 0; padding: 0; }
-		.stext > .tag { justify-self: start; margin-top: 16px; }
 	}
 </style>

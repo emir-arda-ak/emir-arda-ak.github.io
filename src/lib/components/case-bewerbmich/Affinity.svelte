@@ -1,13 +1,15 @@
 <script>
 	import { i18n } from '$lib/i18n/index.svelte.js';
 	import { slideClick } from '$lib/sfx.js';
+	import { reducedMotion } from '$lib/theme.svelte.js';
 	import { clusters, sessions } from '$lib/i18n/pages/case-bewerbmich-affinity.js';
 
 	/**
 	 * The affinity diagram as something you can read: the group headers ("main notes") on the left,
 	 * the field notes of the picked group dealt out next to it. The full diagram stays one link away.
-	 * Phone: the notes open right under their group, like an accordion.
-	 * @type {{ t: { label: string, pick: string, leads: string, notes: string, count: string, full: string, fullHref: string }, crit: string[][] }}
+	 * Tablet portrait and phone: the group headers become a swipe row of cards on top, the notes of the picked
+	 * group follow in their own panel below (count and arrows on top), so groups and notes no longer look alike.
+	 * @type {{ t: { label: string, pick: string, leads: string, notes: string, count: string, group: string, prev: string, next: string, full: string, fullHref: string }, crit: string[][] }}
 	 */
 	let { t, crit } = $props();
 
@@ -25,6 +27,14 @@
 		slideClick();
 		cur = to;
 	}
+	/** the swipe row of groups (narrow screens): keeps the picked card in view when the arrows change it */
+	let strip = /** @type {HTMLElement | undefined} */ (undefined);
+	$effect(() => {
+		const i = cur;
+		if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+		const b = /** @type {HTMLElement | null} */ (strip.children[i]);
+		if (b) strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: reducedMotion() ? 'auto' : 'smooth' });
+	});
 	/** @param {KeyboardEvent} e */
 	function keys(e) {
 		const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
@@ -50,8 +60,11 @@
 {/snippet}
 
 <div class="aff">
-	<div class="groups" role="tablist" aria-label={t.label} aria-orientation="vertical">
+	<div class="groups">
 		<div class="mono hint">{t.pick}</div>
+		<!-- the tablist itself, not .groups: .groups turns into display: contents on narrow screens, which
+		     some Safari versions drop from the accessibility tree together with its role -->
+		<div class="strip" role="tablist" aria-label={t.label} bind:this={strip}>
 		{#each list as g, i (g.title)}
 			<button
 				type="button"
@@ -68,14 +81,21 @@
 				<span class="gt">{g.title}</span>
 				<span class="mono gm"><span>{t.count.replace('{n}', String(g.notes.length))}</span><span>{typeof g.to === 'number' ? crit[g.to][0] : '—'}</span></span>
 			</button>
-			<!-- phone: the notes open under their group -->
-			{#if i === cur}<div class="inline">{@render notes(i)}</div>{/if}
 		{/each}
+		</div>
 		<a class="mono full" href={t.fullHref} target="_blank" rel="noopener">{t.full} ↗</a>
 	</div>
 
 	<div class="panel" id="aff-panel" role="tabpanel" aria-labelledby="aff-tab-{cur}">
 		<div class="mono leads">{t.leads}</div>
+		<!-- narrow screens: which group of how many, and the arrows, on top of the notes -->
+		<div class="pnav">
+			<span class="mono">{t.group} {String(cur + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</span>
+			<span class="arrows">
+				<button data-sfx="off" type="button" class="btn-ghost" aria-label={t.prev} onclick={() => pick(cur - 1)}>←</button>
+				<button data-sfx="off" type="button" class="btn-ghost" aria-label={t.next} onclick={() => pick(cur + 1)}>→</button>
+			</span>
+		</div>
 		<h3>{list[cur].title}</h3>
 		{#key cur}{@render notes(cur)}{/key}
 	</div>
@@ -88,7 +108,8 @@
 		gap: clamp(32px, 4vw, 72px);
 		align-items: start;
 	}
-	.groups {
+	.groups,
+	.strip {
 		display: flex;
 		flex-direction: column;
 	}
@@ -219,7 +240,7 @@
 		font-size: 12px;
 		letter-spacing: 0.04em;
 	}
-	.inline {
+	.pnav {
 		display: none;
 	}
 
@@ -245,35 +266,78 @@
 			font-size: 14.5px;
 		}
 	}
+	/* tablet portrait and phones: hint, the groups as a swipe row of cards, the notes panel, the link last */
 	@media (max-width: 900px) {
 		.aff {
-			grid-template-columns: minmax(0, 1fr);
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
 		}
-		.panel {
+		.groups {
+			display: contents;
+		}
+		.hint {
+			order: 1;
+		}
+		.strip {
+			order: 2;
+			flex-direction: row;
+			gap: 10px;
+			margin-inline: calc(-1 * var(--gutter));
+			padding: 4px var(--gutter) 14px;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: var(--gutter);
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+		}
+		.strip::-webkit-scrollbar {
 			display: none;
 		}
-		.inline {
-			display: block;
-			padding: 18px 4px 28px;
+		/* one card each, the next one peeking in at the edge: there is more to swipe */
+		.g {
+			flex: none;
+			width: min(240px, 64%);
+			margin-top: 0;
+			align-content: space-between;
+			scroll-snap-align: start;
 		}
 		.g.on {
 			translate: 0 0;
+			box-shadow: 4px 4px 0.6px var(--hard);
 		}
-		.notes {
-			margin-top: 0;
-			grid-template-columns: minmax(0, 1fr);
+		.panel {
+			order: 3;
+			position: static;
+			margin-top: 18px;
+			padding-top: 18px;
+			border-top: 3px solid var(--ink);
 		}
-		.note {
-			min-height: 0;
+		.leads {
+			display: none;
+		}
+		.pnav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			font-size: 12px;
+			letter-spacing: 0.08em;
+		}
+		.arrows {
+			display: flex;
+			gap: 8px;
+		}
+		.full {
+			order: 4;
+			align-self: flex-start;
 		}
 	}
-	/* phones: the notes of the open group lie side by side in a swipe row instead of a tall stack,
-	   so the other groups stay close. The row bleeds to the screen edge. */
+	/* phones: the notes lie side by side in a swipe row instead of a tall stack. The row bleeds to the screen edge. */
 	@media (max-width: 640px) {
-		.inline {
-			padding: 6px 0 24px;
-		}
 		.notes {
+			margin-top: 16px;
 			grid-auto-flow: column;
 			grid-template-columns: none;
 			grid-auto-columns: min(250px, 76%);
@@ -290,6 +354,7 @@
 			display: none;
 		}
 		.note {
+			min-height: 0;
 			scroll-snap-align: start;
 		}
 		.to {
