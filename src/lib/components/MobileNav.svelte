@@ -187,4 +187,46 @@
 		align-items: center;
 		gap: 10px;
 	}
+	/* tablet and up: no full-width strip. One line: the switches on the left, the ticket at its own
+	   size bottom right, diagonal to the close button, tilted so it breaks out of the line */
+	@media (min-width: 700px) {
+		.bottom {
+			flex-direction: row-reverse;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			padding: 40px 16px 36px;
+		}
+		.ticket {
+			gap: 28px;
+			height: 72px;
+			padding: 0 26px 0 30px;
+			font-size: 22px;
+			font-stretch: 125%;
+			letter-spacing: 0.01em;
+			box-shadow: 6px 6px 0 var(--paper-c);
+			transform: rotate(-2deg);
+		}
+		.ticket svg {
+			width: 34px;
+			height: 24px;
+		}
+		.ticket:active {
+			transform: rotate(-2deg) translate(4px, 4px);
+		}
+		/* the switches grow a step so they hold their own next to the ticket */
+		.switches {
+			gap: 12px;
+		}
+		.switches :global(.group button) {
+			width: 52px;
+			height: 52px;
+			font-size: 15px;
+		}
+		.switches :global(.mode) {
+			min-height: 52px;
+			padding: 0 18px;
+			font-size: 14px;
+		}
+	}
 </style>
