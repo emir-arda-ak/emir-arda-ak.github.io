@@ -199,6 +199,14 @@ button {
 	touch-action: manipulation;
 }
 
+/* Holding a control (claw arrows, knob, carousel arrows) must not select its label or open the
+   copy callout on phones. Buttons only: links and running text stay selectable. */
+:where(button, [role='button'], [role='tab'], [role='switch'], summary) {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
 mark {
 	background: var(--accent);
 	color: var(--on-accent);
