@@ -437,9 +437,12 @@
 		inset: -11px -4px;
 	}
 	.plate {
-		--k: min(37px, calc((100cqw - 16px - 9 * var(--g)) / 10));
+		--k: min(50px, calc((100cqw - 16px - 9 * var(--g)) / 10));
 		box-sizing: border-box;
 		padding: 8px;
+		/* a wide board (tablet portrait): once the keys hit their cap, the rows sit in the middle of
+		   the plate instead of bunching up on the left. The top row is the widest: 10 keys, 9 gaps */
+		padding-inline: max(8px, calc((100cqw - 10 * var(--k) - 9 * var(--g)) / 2));
 		background: var(--plate);
 		border-radius: 6px;
 		display: flex;
