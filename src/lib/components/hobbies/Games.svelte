@@ -49,6 +49,7 @@
 	 * @param {() => void} change
 	 */
 	async function keepStrip(change) {
+		if (pinNav()) return change();
 		if (!compact() || !strip) return change();
 		const before = strip.getBoundingClientRect().top;
 		change();
@@ -57,6 +58,57 @@
 		if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
 	}
 
+	/**
+	 * Phones: the ← → row stays put on the screen while a game is switched, so it can be tapped again and
+	 * again. A theme changes fonts and sizes all over the page (also above this module) and its fonts load
+	 * late, so one measurement is not enough: for a moment after each tap the row is held in place frame by
+	 * frame. Taps in a row keep the first position. A scroll by the user ends the hold.
+	 */
+	/** @type {number|null} */
+	let pinTop = null;
+	let pinUntil = 0;
+	let pinRaf = 0;
+	/** where the last hold ended: the next tap starts from there if the page was not scrolled since, so
+	    sub-pixel rounding does not add up over many games */
+	/** @type {number|null} */
+	let restTop = null;
+	let restY = 0;
+	const navEl = () => /** @type {HTMLElement | null | undefined} */ (sec?.querySelector('.pnav'));
+	function pinNav() {
+		const n = navEl();
+		if (!n || !n.offsetParent) return false;
+		if (pinTop === null) pinTop = restTop !== null && Math.abs(window.scrollY - restY) < 2 ? restTop : n.getBoundingClientRect().top;
+		pinUntil = performance.now() + 1500;
+		cancelAnimationFrame(pinRaf);
+		const hold = () => {
+			const el = navEl();
+			if (el && pinTop !== null) {
+				const d = el.getBoundingClientRect().top - pinTop;
+				if (Math.abs(d) > 0.25) window.scrollBy({ top: d, behavior: 'instant' });
+			}
+			if (performance.now() < pinUntil) pinRaf = requestAnimationFrame(hold);
+			else {
+				restTop = pinUntil ? pinTop : null;
+				restY = window.scrollY;
+				pinTop = null;
+			}
+		};
+		pinRaf = requestAnimationFrame(hold);
+		return true;
+	}
+	$effect(() => {
+		const stop = () => {
+			pinUntil = 0;
+			restTop = null;
+		};
+		window.addEventListener('touchmove', stop, { passive: true });
+		window.addEventListener('wheel', stop, { passive: true });
+		return () => {
+			cancelAnimationFrame(pinRaf);
+			window.removeEventListener('touchmove', stop);
+			window.removeEventListener('wheel', stop);
+		};
+	});
 	/** @param {number} k */
 	function choose(k) {
 		keepStrip(() => swap(k));
