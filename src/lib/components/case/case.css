@@ -146,7 +146,7 @@
 :where(.case.editorial) .photo {
 	border: 3px solid var(--ink);
 	background: var(--paper-c);
-	box-shadow: 6px 6px 0 var(--hard);
+	box-shadow: 6px 6px 0.6px var(--hard);
 	overflow: hidden;
 }
 :where(.case.editorial) .photo img {
@@ -216,7 +216,7 @@
 }
 .case.editorial .next:hover,
 .case.editorial .next:focus-visible {
-	box-shadow: inset 0 -5px 0 var(--accent);
+	box-shadow: inset 0 -5px 0.6px var(--accent);
 	transform: none;
 }
 @media (max-width: 767px) {

@@ -41,7 +41,7 @@
 	.next:hover,
 	.next:focus-visible {
 		transform: translate(-3px, -3px);
-		box-shadow: 13px 13px 0 var(--accent);
+		box-shadow: 13px 13px 0.6px var(--accent);
 	}
 	.txt {
 		min-width: 0;

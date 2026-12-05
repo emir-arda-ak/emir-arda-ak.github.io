@@ -143,7 +143,7 @@
 		border: 2px solid var(--ink);
 		background: var(--card);
 		color: var(--ink);
-		box-shadow: 3px 3px 0 var(--hard);
+		box-shadow: 3px 3px 0.6px var(--hard);
 		font: 600 12px / 1.4 var(--mono);
 		cursor: var(--cur-pointer, pointer);
 		transition: transform 0.15s, box-shadow 0.15s;
@@ -201,11 +201,11 @@
 	}
 	.blank.l {
 		left: 0;
-		box-shadow: -2px 2px 0 #e6e3d8, -4px 4px 0 #cfccc1, -6px 6px 0 #b8b5aa, -20px 30px 40px rgba(0, 0, 0, 0.55);
+		box-shadow: -2px 2px 0.6px #e6e3d8, -4px 4px 0.6px #cfccc1, -6px 6px 0.6px #b8b5aa, -20px 30px 40px rgba(0, 0, 0, 0.55);
 	}
 	.blank.r {
 		left: var(--pw);
-		box-shadow: 2px 2px 0 #e6e3d8, 4px 4px 0 #cfccc1, 6px 6px 0 #b8b5aa, 20px 30px 40px rgba(0, 0, 0, 0.55);
+		box-shadow: 2px 2px 0.6px #e6e3d8, 4px 4px 0.6px #cfccc1, 6px 6px 0.6px #b8b5aa, 20px 30px 40px rgba(0, 0, 0, 0.55);
 	}
 
 	.leaf {

@@ -1011,7 +1011,7 @@
 	.drow.s,
 	.rrow.s {
 		background: rgba(57, 255, 20, 0.1);
-		box-shadow: inset 2px 0 0 var(--g);
+		box-shadow: inset 2px 0 0.6px var(--g);
 		color: var(--g);
 	}
 	.dt {
@@ -1216,11 +1216,11 @@
 	}
 	@keyframes cue-ring-pwr {
 		0% {
-			box-shadow: 2px 2px 0 #0a0a0a, 0 0 0 3px var(--accent), 0 0 0 0 rgba(212, 255, 0, 0.5);
+			box-shadow: 2px 2px 0.6px #0a0a0a, 0 0 0 3px var(--accent), 0 0 0 0 rgba(212, 255, 0, 0.5);
 		}
 		70%,
 		100% {
-			box-shadow: 2px 2px 0 #0a0a0a, 0 0 0 3px var(--accent), 0 0 0 16px rgba(212, 255, 0, 0);
+			box-shadow: 2px 2px 0.6px #0a0a0a, 0 0 0 3px var(--accent), 0 0 0 16px rgba(212, 255, 0, 0);
 		}
 	}
 	@keyframes cue-bob {
@@ -1251,7 +1251,7 @@
 		color: #0a0a0a;
 		background: var(--accent);
 		border: 2px solid #0a0a0a;
-		box-shadow: 3px 3px 0 #0a0a0a;
+		box-shadow: 3px 3px 0.6px #0a0a0a;
 		white-space: nowrap;
 		opacity: 0;
 		pointer-events: none;
@@ -1286,7 +1286,7 @@
 			box-shadow: 0 0 0 3px var(--accent);
 		}
 		.pwr.cue {
-			box-shadow: 2px 2px 0 #0a0a0a, 0 0 0 3px var(--accent);
+			box-shadow: 2px 2px 0.6px #0a0a0a, 0 0 0 3px var(--accent);
 		}
 		.cue::before {
 			animation: none;
@@ -1403,7 +1403,7 @@
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		cursor: var(--cur-pointer, pointer);
-		box-shadow: 2px 2px 0 #0a0a0a;
+		box-shadow: 2px 2px 0.6px #0a0a0a;
 	}
 	.pwr:active {
 		transform: translate(2px, 2px);
@@ -1466,7 +1466,7 @@
 		background-color: #171717;
 		background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px);
 		border-top: 2px solid #343434;
-		box-shadow: 0 14px 0 var(--accent);
+		box-shadow: 0 14px 0.6px var(--accent);
 	}
 	.cables {
 		position: absolute;
@@ -1521,7 +1521,7 @@
 		height: 44px;
 		background: #1c5a34;
 		border: 2px solid #0f3a20;
-		box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12);
+		box-shadow: inset 0 2px 0.6px rgba(255, 255, 255, 0.12);
 	}
 	.pcb i {
 		position: absolute;
@@ -1631,7 +1631,7 @@
 		border-radius: 6px;
 		background: #111;
 		border: 3px solid #2b2b2b;
-		box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+		box-shadow: inset 0 2px 0.6px rgba(255, 255, 255, 0.08);
 	}
 	.notch {
 		position: absolute;
@@ -1717,7 +1717,7 @@
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		/* a black hard shadow vanishes on the dark rig: paper, so it still reads as clickable */
-		box-shadow: 3px 3px 0 #f5f4ef;
+		box-shadow: 3px 3px 0.6px #f5f4ef;
 	}
 	.rig > .dx:active,
 	.rig > .dx.pushed,
@@ -1746,7 +1746,7 @@
 		border-radius: 6px;
 		background: #111;
 		border: 3px solid #2b2b2b;
-		box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+		box-shadow: inset 0 2px 0.6px rgba(255, 255, 255, 0.08);
 	}
 	.case-m .scr {
 		width: 100%;
@@ -1773,7 +1773,7 @@
 		width: 76px;
 		height: 44px;
 		font-size: 12px;
-		box-shadow: 3px 3px 0 #0a0a0a;
+		box-shadow: 3px 3px 0.6px #0a0a0a;
 	}
 	/* label left, buttons right; each row leaves room above for the cue arrow of its buttons */
 	.row2,
@@ -1812,7 +1812,7 @@
 		color: #f5f4ef;
 		font-size: 14px;
 		cursor: var(--cur-pointer, pointer);
-		box-shadow: 3px 3px 0 #0a0a0a;
+		box-shadow: 3px 3px 0.6px #0a0a0a;
 	}
 	.tb.x {
 		border-color: #0a0a0a;

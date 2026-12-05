@@ -137,7 +137,7 @@
 	/* the page you are on: lime type and a lime edge on the left, no full lime bar */
 	.item.on {
 		color: var(--accent);
-		box-shadow: inset 6px 0 0 var(--accent);
+		box-shadow: inset 6px 0 0.6px var(--accent);
 	}
 	.item:active {
 		background: var(--nav-press, #1c1c1c);
@@ -166,7 +166,7 @@
 		background: var(--accent);
 		color: var(--black);
 		border: 3px solid var(--paper-c);
-		box-shadow: 5px 5px 0 var(--paper-c);
+		box-shadow: 5px 5px 0.6px var(--paper-c);
 		font-weight: 900;
 		font-size: 18px;
 		text-transform: uppercase;
@@ -204,7 +204,7 @@
 			font-size: 22px;
 			font-stretch: 125%;
 			letter-spacing: 0.01em;
-			box-shadow: 6px 6px 0 var(--paper-c);
+			box-shadow: 6px 6px 0.6px var(--paper-c);
 			transform: rotate(-2deg);
 		}
 		.ticket svg {

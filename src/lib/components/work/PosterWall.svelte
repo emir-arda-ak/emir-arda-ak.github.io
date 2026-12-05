@@ -167,7 +167,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 4.67cqi;
-		box-shadow: 8px 10px 0 var(--soft);
+		box-shadow: 8px 10px 0.6px var(--soft);
 	}
 	.tape {
 		position: absolute;
@@ -419,7 +419,7 @@
 			padding: 18px;
 			gap: 8px;
 			justify-content: space-between;
-			box-shadow: 6px 8px 0 var(--soft);
+			box-shadow: 6px 8px 0.6px var(--soft);
 		}
 		.tape {
 			top: -12px;

@@ -291,7 +291,7 @@
 		z-index: 1;
 		color: var(--on-accent);
 		translate: -10px 0;
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 	}
 	/* the number sits on a paper tag so it stays legible over the rising fill */
 	.key.cur .n {
@@ -339,7 +339,7 @@
 		translate: 0 -50%;
 	}
 	.key.cur .flag {
-		box-shadow: inset 0 -3px 0 var(--accent);
+		box-shadow: inset 0 -3px 0.6px var(--accent);
 	}
 
 	/* ── narrow screens: chip + sheet ── */
@@ -382,7 +382,7 @@
 		border: 3px solid var(--ink);
 		background: var(--card);
 		color: var(--ink);
-		box-shadow: 4px 4px 0 var(--hard);
+		box-shadow: 4px 4px 0.6px var(--hard);
 		font-family: var(--mono);
 		font-size: 14px;
 		font-weight: 700;
@@ -392,7 +392,7 @@
 	}
 	.cnav-chip:active {
 		translate: 3px 3px;
-		box-shadow: 1px 1px 0 var(--hard);
+		box-shadow: 1px 1px 0.6px var(--hard);
 	}
 	.cnav-chip:focus-visible {
 		outline: 3px solid var(--accent);
@@ -429,7 +429,7 @@
 		width: min(300px, calc(100vw - 32px));
 		border: 3px solid var(--ink);
 		background: var(--card);
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 		animation: up 0.32s cubic-bezier(0.34, 1.4, 0.64, 1);
 	}
 	@keyframes up {

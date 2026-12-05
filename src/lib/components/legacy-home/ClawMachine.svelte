@@ -622,7 +622,7 @@
 		background: var(--red);
 		color: var(--paper-c);
 		border: 3px solid var(--cab-ink);
-		box-shadow: 0 6px 0 var(--cab-ink);
+		box-shadow: 0 6px 0.6px var(--cab-ink);
 		font-size: 15px;
 		font-weight: 900;
 		font-stretch: 100%;
@@ -640,7 +640,7 @@
 	.grab:focus-visible {
 		outline: 3px solid var(--accent);
 		outline-offset: 3px;
-		box-shadow: 0 6px 0 var(--cab-ink);
+		box-shadow: 0 6px 0.6px var(--cab-ink);
 	}
 	.foot {
 		display: flex;

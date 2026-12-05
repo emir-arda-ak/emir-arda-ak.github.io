@@ -513,7 +513,7 @@
 	.cover-art {
 		background: var(--paper);
 		border: 3px solid var(--ink);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 	}
 	.cover img {
 		display: block;
@@ -552,7 +552,7 @@
 		background: var(--accent);
 		color: var(--on-accent);
 		border: 3px solid var(--black);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		transform: rotate(1deg);
 	}
 	/* No book out yet: the note waits on paper; it turns lime with the pulled book. */

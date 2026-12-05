@@ -184,7 +184,7 @@
 		padding: 16px 18px 0;
 		background: var(--black);
 		border: 3px solid var(--paper-c);
-		box-shadow: 8px 8px 0 var(--accent);
+		box-shadow: 8px 8px 0.6px var(--accent);
 	}
 	.head {
 		display: flex;

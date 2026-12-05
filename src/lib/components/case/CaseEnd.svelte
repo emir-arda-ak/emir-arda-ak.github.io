@@ -199,7 +199,7 @@
 		background: var(--card);
 		color: var(--ink);
 		border: var(--rule) solid var(--ink);
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 		font-size: clamp(22px, 2vw, 28px);
 		font-weight: 900;
 		line-height: 1;
@@ -209,15 +209,15 @@
 		background: var(--paper-c);
 		color: var(--black);
 		border-color: var(--black);
-		box-shadow: 6px 6px 0 var(--black);
+		box-shadow: 6px 6px 0.6px var(--black);
 	}
 	[data-side='prev'] .prev .key {
 		transform: translate(-2px, -2px);
-		box-shadow: 8px 8px 0 var(--hard);
+		box-shadow: 8px 8px 0.6px var(--hard);
 	}
 	[data-side='next'] .fwd .key {
 		transform: translate(-2px, -2px);
-		box-shadow: 8px 8px 0 var(--black);
+		box-shadow: 8px 8px 0.6px var(--black);
 	}
 	.half:active .key,
 	[data-going='prev'] .prev .key,

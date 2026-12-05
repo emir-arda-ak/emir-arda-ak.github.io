@@ -361,7 +361,7 @@
 		color: var(--ink);
 		background: var(--card);
 		border: 2px solid var(--ink);
-		box-shadow: 3px 3px 0 var(--hard);
+		box-shadow: 3px 3px 0.6px var(--hard);
 		font-family: var(--mono);
 		font-size: 13px;
 		font-weight: 700;
@@ -380,7 +380,7 @@
 		color: var(--on-accent);
 		border-color: var(--black);
 		transform: translate(-2px, -2px);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 	}
 	.jump a:active {
 		transform: translate(3px, 3px);
@@ -421,14 +421,14 @@
 		color: var(--ink);
 		background: var(--card);
 		border: var(--rule) solid var(--ink);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		text-decoration: none;
 		transition: transform 0.15s, box-shadow 0.15s;
 	}
 	.card:hover,
 	.card:focus-visible {
 		transform: translate(-3px, -3px);
-		box-shadow: 8px 8px 0 var(--hard);
+		box-shadow: 8px 8px 0.6px var(--hard);
 	}
 	.card:active {
 		transform: translate(4px, 4px);
@@ -621,7 +621,7 @@
 		border-right: 1px solid var(--ink);
 		background: var(--ink);
 		/* a card-coloured gap, so the strip stays a strip next to the frame (the ink one would merge) */
-		box-shadow: inset 3px 0 0 var(--card);
+		box-shadow: inset 3px 0 0.6px var(--card);
 	}
 	.c-now .edu::before {
 		background: var(--accent);
@@ -862,7 +862,7 @@
 		}
 		.card {
 			grid-template-columns: 96px minmax(0, 1fr);
-			box-shadow: 4px 4px 0 var(--hard);
+			box-shadow: 4px 4px 0.6px var(--hard);
 		}
 		.body {
 			gap: 4px;

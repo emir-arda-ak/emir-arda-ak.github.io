@@ -195,10 +195,10 @@
 		background: #0a0a0a;
 		border: 3px solid #0a0a0a;
 		border-radius: 6px;
-		box-shadow: 8px 8px 0 var(--accent);
+		box-shadow: 8px 8px 0.6px var(--accent);
 	}
 	.case.on {
-		box-shadow: 0 0 0 3px var(--accent), 8px 8px 0 var(--hard);
+		box-shadow: 0 0 0 3px var(--accent), 8px 8px 0.6px var(--hard);
 	}
 	.case svg {
 		display: block;
@@ -266,13 +266,13 @@
 		background: var(--card);
 		color: var(--ink);
 		border: 3px solid var(--ink);
-		box-shadow: 4px 4px 0 var(--hard);
+		box-shadow: 4px 4px 0.6px var(--hard);
 		cursor: var(--cur-pointer, pointer);
 		transition: transform 0.12s, box-shadow 0.12s;
 	}
 	.part:not(.done):active {
 		transform: translate(3px, 3px);
-		box-shadow: 1px 1px 0 var(--hard);
+		box-shadow: 1px 1px 0.6px var(--hard);
 	}
 	.part.done {
 		background: var(--paper);
@@ -305,7 +305,7 @@
 		background: var(--accent);
 		color: #0a0a0a;
 		border: 3px solid var(--black);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		cursor: var(--cur-pointer, pointer);
 	}
 	.msgs {
@@ -355,7 +355,7 @@
 		background: var(--red);
 		color: #ffffff;
 		border: 3px solid #0a0a0a;
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		font-size: 17px;
 		font-weight: 700;
 		animation: pc-shake 320ms;
@@ -371,7 +371,7 @@
 			flex: none;
 			width: 100%;
 			max-width: 400px;
-			box-shadow: 6px 6px 0 var(--accent);
+			box-shadow: 6px 6px 0.6px var(--accent);
 		}
 		.parts {
 			display: grid;

@@ -371,22 +371,22 @@
 	}
 	.case-none {
 		background: repeating-linear-gradient(45deg, #ffffff 0 8px, #e7e5dc 8px 16px);
-		box-shadow: 6px 6px 0 transparent;
+		box-shadow: 6px 6px 0.6px transparent;
 		--plate: rgba(10, 10, 10, 0.12);
 	}
 	.case-black {
 		background: #0a0a0a;
-		box-shadow: 6px 6px 0 var(--accent);
+		box-shadow: 6px 6px 0.6px var(--accent);
 		--plate: #2b2b29;
 	}
 	.case-white {
 		background: #f5f4ef;
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 		--plate: #d9d6cc;
 	}
 	.case-lime {
 		background: var(--accent);
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 		--plate: rgba(10, 10, 10, 0.22);
 	}
 	.screen {
@@ -474,7 +474,7 @@
 		cursor: var(--cur-pointer, pointer);
 		border: 2px solid #0a0a0a;
 		border-radius: 4px;
-		box-shadow: 0 3px 0 #0a0a0a;
+		box-shadow: 0 3px 0.6px #0a0a0a;
 		font-family: var(--mono);
 		font-size: max(11px, calc(var(--k) * 0.38));
 		font-weight: 700;
@@ -502,7 +502,7 @@
 	.cap.down {
 		background: var(--accent);
 		color: #0a0a0a;
-		box-shadow: 0 1px 0 #0a0a0a;
+		box-shadow: 0 1px 0.6px #0a0a0a;
 		transform: translateY(2px);
 	}
 	.cap-lime .cap.down {
@@ -622,11 +622,11 @@
 		background: var(--card);
 		color: var(--ink);
 		border: 3px solid var(--ink);
-		box-shadow: 4px 4px 0 var(--hard);
+		box-shadow: 4px 4px 0.6px var(--hard);
 	}
 	.opt:active {
 		transform: translate(3px, 3px);
-		box-shadow: 1px 1px 0 var(--hard);
+		box-shadow: 1px 1px 0.6px var(--hard);
 	}
 	.on1 {
 		display: flex;
@@ -672,7 +672,7 @@
 		border: 3px solid var(--black);
 		background-color: var(--accent);
 		background-image: linear-gradient(90deg, rgba(10, 10, 10, 0.3) 0 var(--fill), transparent var(--fill));
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		font-weight: 900;
 		font-size: 18px;
 		text-transform: uppercase;
@@ -696,7 +696,7 @@
 		cursor: var(--cur-pointer, pointer);
 		border: 3px solid var(--black);
 		background: var(--accent);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		font-weight: 900;
 		font-size: 17px;
 		text-transform: uppercase;

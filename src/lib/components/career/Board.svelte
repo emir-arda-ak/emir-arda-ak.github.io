@@ -717,7 +717,7 @@
 		grid-template-columns: var(--tpl);
 		column-gap: var(--cg);
 		padding: 18px 0 16px 16px;
-		box-shadow: inset 6px 0 0 var(--edge);
+		box-shadow: inset 6px 0 0.6px var(--edge);
 		transition: background-color 0.15s;
 	}
 	.dk.main {
@@ -869,7 +869,7 @@
 	/* mobile / tablet card */
 	.mb.main {
 		padding: 16px 0 16px 12px;
-		box-shadow: inset 5px 0 0 var(--edge);
+		box-shadow: inset 5px 0 0.6px var(--edge);
 	}
 	.top {
 		display: flex;
@@ -942,7 +942,7 @@
 		display: flex;
 		gap: 12px;
 		padding: 10px 0 10px 12px;
-		box-shadow: inset 5px 0 0 var(--edge);
+		box-shadow: inset 5px 0 0.6px var(--edge);
 	}
 	.mb.stop:last-child {
 		padding-bottom: 18px;

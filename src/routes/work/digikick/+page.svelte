@@ -224,12 +224,12 @@
 	.how .frame img { height: 100%; object-fit: cover; }
 	/* the explainer video below the three steps, framed like the Chessica demo */
 	.film { width: min(100%, 1040px); margin: var(--gap-l) 0 0; }
-	.video { aspect-ratio: 16 / 9; border: 3px solid var(--ink); background: var(--black); box-shadow: 6px 6px 0 var(--hard); overflow: hidden; }
+	.video { aspect-ratio: 16 / 9; border: 3px solid var(--ink); background: var(--black); box-shadow: 6px 6px 0.6px var(--hard); overflow: hidden; }
 	video { display: block; width: 100%; height: 100%; object-fit: contain; }
 	.film figcaption { margin-top: 12px; }
 	.format { margin: 24px 0 0; }
 	/* roles: one frame, the shared work as an ink bar across the top, then two columns split by a 3px rule */
-	.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; border: 3px solid var(--ink); background: var(--card); box-shadow: 6px 6px 0 var(--hard); }
+	.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; border: 3px solid var(--ink); background: var(--card); box-shadow: 6px 6px 0.6px var(--hard); }
 	.together { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin: 0; padding: 14px clamp(20px, 2.5vw, 36px); background: var(--ink); color: var(--paper); font: 600 14px / 1.4 var(--mono); }
 	.together .small-label { padding: 2px 6px; background: var(--accent); color: var(--on-accent); }
 	.person { display: flex; flex-direction: column; min-width: 0; padding: clamp(24px, 3vw, 40px); }
@@ -263,7 +263,7 @@
 	.evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); margin-top: 56px; }
 	/* process: a build log like EmirPi-Boy. Nine segments as a track (lime = now, ink rule = done), one panel below.
 	   The two decision steps carry a small lime corner in the track. */
-	.log { margin-top: 48px; border: 3px solid var(--ink); background: var(--card); box-shadow: 6px 6px 0 var(--hard); }
+	.log { margin-top: 48px; border: 3px solid var(--ink); background: var(--card); box-shadow: 6px 6px 0.6px var(--hard); }
 	.track { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border-bottom: 3px solid var(--ink); }
 	.seg {
 		position: relative;
@@ -281,7 +281,7 @@
 		text-align: left;
 		font: inherit;
 		cursor: var(--cur-pointer, pointer);
-		box-shadow: inset 0 -5px 0 transparent;
+		box-shadow: inset 0 -5px 0.6px transparent;
 		transition: background-color 0.15s, box-shadow 0.15s;
 	}
 	.seg:last-child { border-right: 0; }
@@ -289,8 +289,8 @@
 	.seg.is-decision::after { content: ''; position: absolute; top: 0; right: 0; width: 12px; height: 12px; background: var(--accent); border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 	.seg.is-decision.on::after { background: var(--ink); }
 	.st { font-size: 13px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-	.seg:hover { color: var(--ink); box-shadow: inset 0 -5px 0 var(--muted-2); }
-	.seg.done { color: var(--ink); box-shadow: inset 0 -5px 0 var(--ink); }
+	.seg:hover { color: var(--ink); box-shadow: inset 0 -5px 0.6px var(--muted-2); }
+	.seg.done { color: var(--ink); box-shadow: inset 0 -5px 0.6px var(--ink); }
 	.seg.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 	.seg:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
 	.panel {
@@ -317,7 +317,7 @@
 	.nav .btn-ghost:disabled { opacity: 0.35; cursor: var(--cur-no, not-allowed); background: transparent; color: var(--ink); }
 	/* result: the presentation photo leads, wider and lifted with a hard shadow; the room shot beside it */
 	.event { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; margin-top: var(--gap-m); }
-	.event figure:first-child .frame { box-shadow: 6px 6px 0 var(--hard); border-width: 3px; }
+	.event figure:first-child .frame { box-shadow: 6px 6px 0.6px var(--hard); border-width: 3px; }
 	@media (max-width: 1100px) {
 		/* nine titles no longer fit side by side: numbers only, the title is in the panel */
 		.seg { align-items: center; padding-inline: 4px; }

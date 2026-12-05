@@ -119,7 +119,7 @@
 		min-height: 380px;
 		padding: 22px;
 		text-decoration: none;
-		box-shadow: 8px 8px 0 var(--soft);
+		box-shadow: 8px 8px 0.6px var(--soft);
 		transition: transform 0.2s;
 	}
 	.career {
@@ -240,7 +240,7 @@
 		background: var(--black);
 		color: var(--paper-c);
 		border-radius: 14px; /* objects are rounded (the laptop, the keycaps), the page is not */
-		box-shadow: 6px 6px 0 rgba(10, 10, 10, 0.25);
+		box-shadow: 6px 6px 0.6px rgba(10, 10, 10, 0.25);
 		transform: rotate(1.2deg);
 		transition: transform 0.3s;
 	}
@@ -302,7 +302,7 @@
 		border: 2px solid #000;
 		border-radius: 7px;
 		/* the skirt: a darker band at the bottom reads as the keycap's side */
-		box-shadow: inset 0 -6px 0 var(--skirt);
+		box-shadow: inset 0 -6px 0.6px var(--skirt);
 		font-family: var(--mono);
 		font-weight: 700;
 		font-size: 12px;
@@ -330,17 +330,17 @@
 		--cap: var(--accent);
 		--skirt: #a3c400;
 		transform: translateY(3px);
-		box-shadow: inset 0 -3px 0 var(--skirt);
+		box-shadow: inset 0 -3px 0.6px var(--skirt);
 	}
 	.key:active {
 		transform: translateY(5px);
-		box-shadow: inset 0 -1px 0 var(--skirt);
+		box-shadow: inset 0 -1px 0.6px var(--skirt);
 		transition-duration: 0.05s;
 	}
 	.key:focus-visible {
 		outline: 3px solid var(--paper-c);
 		outline-offset: 2px;
-		box-shadow: inset 0 -3px 0 var(--skirt);
+		box-shadow: inset 0 -3px 0.6px var(--skirt);
 	}
 	.enter {
 		grid-column: 5;

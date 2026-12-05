@@ -430,7 +430,7 @@
 		font-weight: 900;
 		font-stretch: 125%;
 		font-size: 26px;
-		box-shadow: 6px 6px 0 var(--on-block);
+		box-shadow: 6px 6px 0.6px var(--on-block);
 	}
 	.tabs {
 		display: grid;
@@ -521,7 +521,7 @@
 		.hold {
 			height: 56px;
 			font-size: 20px;
-			box-shadow: 5px 5px 0 var(--on-block);
+			box-shadow: 5px 5px 0.6px var(--on-block);
 		}
 		.tabs button {
 			padding: 10px 6px;

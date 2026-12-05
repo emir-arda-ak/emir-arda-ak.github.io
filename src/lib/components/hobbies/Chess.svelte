@@ -640,7 +640,7 @@
 		font-size: 12px;
 		font-weight: 700;
 		text-transform: uppercase;
-		box-shadow: 3px 3px 0 var(--hard);
+		box-shadow: 3px 3px 0.6px var(--hard);
 	}
 	.ctrl .hob-btn:disabled {
 		opacity: 0.45;
@@ -671,7 +671,7 @@
 		font-weight: 700;
 	}
 	.mate.won {
-		box-shadow: 4px 4px 0 var(--hard);
+		box-shadow: 4px 4px 0.6px var(--hard);
 	}
 	@container (max-width: 340px) {
 		.mate {

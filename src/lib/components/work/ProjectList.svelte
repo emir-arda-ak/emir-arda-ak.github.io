@@ -61,7 +61,7 @@
 		letter-spacing: 0.04em;
 	}
 	.filters button:hover {
-		box-shadow: 3px 3px 0 var(--hard);
+		box-shadow: 3px 3px 0.6px var(--hard);
 	}
 	.filters button.on {
 		background: var(--accent);

@@ -68,7 +68,7 @@
 			justify-content: center;
 			font-size: 17px;
 			font-weight: 900;
-			box-shadow: 5px 5px 0 var(--hard);
+			box-shadow: 5px 5px 0.6px var(--hard);
 		}
 	}
 </style>

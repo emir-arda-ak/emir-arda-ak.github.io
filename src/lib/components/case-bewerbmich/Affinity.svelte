@@ -121,7 +121,7 @@
 		background: var(--accent);
 		color: var(--on-accent);
 		translate: 10px 0;
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 	}
 	.g:focus-visible {
 		outline: 3px solid var(--ink);
@@ -183,7 +183,7 @@
 		padding: 14px 16px 18px;
 		border: 2px solid var(--ink);
 		background: var(--card);
-		box-shadow: 4px 4px 0 var(--soft);
+		box-shadow: 4px 4px 0.6px var(--soft);
 		rotate: var(--r);
 		animation: deal 0.42s calc(var(--k) * 55ms) cubic-bezier(0.34, 1.4, 0.64, 1) both;
 	}

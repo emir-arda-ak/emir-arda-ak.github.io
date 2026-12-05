@@ -345,28 +345,28 @@
 		grid-area: 1 / 1;
 		background: #f4f2ea;
 		box-shadow:
-			2px 2px 0 #e6e3d8,
-			4px 4px 0 #cfccc1,
-			6px 6px 0 #e2dfd4,
-			8px 8px 0 #b8b5aa,
+			2px 2px 0.6px #e6e3d8,
+			4px 4px 0.6px #cfccc1,
+			6px 6px 0.6px #e2dfd4,
+			8px 8px 0.6px #b8b5aa,
 			18px 26px 40px rgba(0, 0, 0, 0.55);
 		transition: opacity 300ms;
 	}
 	.blk-r {
 		grid-area: 1 / 2;
 		box-shadow:
-			2px 2px 0 #e6e3d8,
-			4px 4px 0 #cfccc1,
-			6px 6px 0 #e2dfd4,
-			8px 8px 0 #b8b5aa,
+			2px 2px 0.6px #e6e3d8,
+			4px 4px 0.6px #cfccc1,
+			6px 6px 0.6px #e2dfd4,
+			8px 8px 0.6px #b8b5aa,
 			24px 34px 50px rgba(0, 0, 0, 0.55);
 	}
 	.blk-l {
 		box-shadow:
-			-2px 2px 0 #e6e3d8,
-			-4px 4px 0 #cfccc1,
-			-6px 6px 0 #e2dfd4,
-			-8px 8px 0 #b8b5aa,
+			-2px 2px 0.6px #e6e3d8,
+			-4px 4px 0.6px #cfccc1,
+			-6px 6px 0.6px #e2dfd4,
+			-8px 8px 0.6px #b8b5aa,
 			-24px 34px 50px rgba(0, 0, 0, 0.55);
 	}
 
@@ -528,7 +528,7 @@
 		border: 2px solid var(--black);
 		background: var(--desk-acc);
 		color: var(--on-accent);
-		box-shadow: 3px 3px 0 var(--black);
+		box-shadow: 3px 3px 0.6px var(--black);
 		font: 700 11px / 1 var(--mono);
 		letter-spacing: 0.08em;
 		white-space: nowrap;

@@ -165,7 +165,7 @@
 		background: #2a2a28;
 		color: var(--paper-c);
 		border: 3px solid var(--paper-c);
-		box-shadow: 6px 6px 0 var(--paper-c);
+		box-shadow: 6px 6px 0.6px var(--paper-c);
 		text-align: left;
 		transform: rotate(-1.5deg);
 		transition: transform 0.2s, box-shadow 0.2s;
@@ -174,7 +174,7 @@
 	.tvm:hover,
 	.tvm:focus-visible {
 		transform: rotate(0deg) translate(-2px, -2px);
-		box-shadow: 8px 8px 0 var(--paper-c);
+		box-shadow: 8px 8px 0.6px var(--paper-c);
 	}
 	.tvm:active {
 		transform: translate(4px, 4px);
@@ -345,7 +345,7 @@
 	.car a:focus-visible {
 		background-color: var(--accent);
 		transform: translateY(-4px);
-		box-shadow: 0 4px 0 var(--paper-c);
+		box-shadow: 0 4px 0.6px var(--paper-c);
 	}
 	.car a:active {
 		transform: translateY(0);

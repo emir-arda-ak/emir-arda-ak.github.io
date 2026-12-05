@@ -510,7 +510,7 @@
 		background: var(--accent);
 		color: var(--on-accent);
 		border: 3px solid var(--black);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		font-size: 17px;
 		font-weight: 900;
 		font-stretch: 110%;
@@ -522,7 +522,7 @@
 	.offer:hover,
 	.offer:focus-visible {
 		transform: translate(-3px, -3px);
-		box-shadow: 8px 8px 0 var(--hard);
+		box-shadow: 8px 8px 0.6px var(--hard);
 	}
 	.offer:active {
 		transform: translate(4px, 4px);

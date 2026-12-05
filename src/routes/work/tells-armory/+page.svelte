@@ -143,7 +143,7 @@
 <style>
 
 	/* hero: one screenshot */
-	.shot .frame { display: block; width: 100%; padding: 0; border: 3px solid var(--ink); background: var(--black); box-shadow: 6px 6px 0 var(--hard); }
+	.shot .frame { display: block; width: 100%; padding: 0; border: 3px solid var(--ink); background: var(--black); box-shadow: 6px 6px 0.6px var(--hard); }
 	.shot .frame img { display: block; width: 100%; height: auto; }
 
 	/* screenshot carousel under "what it does" */
@@ -153,7 +153,7 @@
 		aspect-ratio: 2000 / 1040;
 		border: 3px solid var(--ink);
 		background: var(--black);
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 		overflow: hidden;
 		touch-action: pan-y;
 		user-select: none;
@@ -187,7 +187,7 @@
 	.evidence .frame img { display: block; width: 100%; height: auto; }
 
 	/* live: one big framed block as the last slide; lime on hover, pressed in on click */
-	.live { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: var(--gap-m); padding: clamp(24px, 3vw, 44px); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--hard); color: var(--ink); text-decoration: none; transition: background-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s; }
+	.live { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: var(--gap-m); padding: clamp(24px, 3vw, 44px); border: 3px solid var(--ink); box-shadow: 8px 8px 0.6px var(--hard); color: var(--ink); text-decoration: none; transition: background-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s; }
 	.live .small-label { display: block; margin-bottom: 12px; }
 	.live strong { display: block; font-size: clamp(32px, 4.4vw, 64px); font-weight: 900; font-stretch: 75%; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
 	.live-arrow { font-size: clamp(40px, 4.4vw, 64px); line-height: 1; transition: transform 0.2s; }
@@ -195,7 +195,7 @@
 	.live:hover .small-label { color: inherit; }
 	.live:hover .live-arrow { transform: translate(4px, -4px); }
 	.live:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
-	.live:active { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--hard); }
+	.live:active { transform: translate(4px, 4px); box-shadow: 4px 4px 0.6px var(--hard); }
 
 	@media (max-width: 1100px) {
 		.does { grid-template-columns: repeat(2, minmax(0, 1fr)); }

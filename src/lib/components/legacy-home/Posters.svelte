@@ -117,7 +117,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 18px;
-		box-shadow: 10px 12px 0 var(--soft);
+		box-shadow: 10px 12px 0.6px var(--soft);
 	}
 	.dark .body,
 	.dark .scrap {

@@ -235,7 +235,7 @@
 	/* 01 role & process: two phases as large numbered blocks, the second (mine) on a lime rule */
 	.phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); margin-top: var(--gap-m); }
 	.phases > div { padding-top: 24px; border-top: 3px solid var(--ink); }
-	.phases .mine { border-top-color: var(--accent); box-shadow: 0 -3px 0 var(--accent); }
+	.phases .mine { border-top-color: var(--accent); box-shadow: 0 -3px 0.6px var(--accent); }
 	.ph { display: block; font-size: clamp(44px, 5vw, 76px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 	.phases p { margin: 18px 0 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; }
 
@@ -292,7 +292,7 @@
 		transition: box-shadow 0.15s;
 	}
 	.mat:hover span { text-decoration: underline; text-underline-offset: 4px; }
-	.mat.on { box-shadow: inset 0 -5px 0 var(--accent); border-color: var(--ink); }
+	.mat.on { box-shadow: inset 0 -5px 0.6px var(--accent); border-color: var(--ink); }
 	.mat:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 	.mat svg { flex: none; max-width: none; padding: 2px 2px 0; background: #f5f4ef; }
 	.er { margin-top: 24px; border-top: 3px solid var(--ink); animation: drop 0.4s cubic-bezier(0.34, 1.4, 0.64, 1); }
@@ -304,16 +304,16 @@
 	.er li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--ink); font-size: 16px; font-weight: 600; line-height: 1.3; animation: row 0.3s calc(var(--k) * 40ms) both; }
 	.er li:nth-child(odd) { border-right: 1px solid var(--ink); padding-left: 0; }
 	@keyframes row { from { opacity: 0; translate: -8px 0; } }
-	.er li.sh { box-shadow: inset 0 -4px 0 var(--accent); }
+	.er li.sh { box-shadow: inset 0 -4px 0.6px var(--accent); }
 	.s { flex: none; font: 500 12px / 1 var(--mono); color: var(--muted); }
 	.legend { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; font-size: 12px; color: var(--muted); }
 	.legend span { display: flex; align-items: center; gap: 8px; }
 	.sw { flex: none; width: 18px; height: 18px; border: 1px solid var(--ink); background: var(--card); }
-	.sw.sh { box-shadow: inset 0 -4px 0 var(--accent); }
+	.sw.sh { box-shadow: inset 0 -4px 0.6px var(--accent); }
 
 	/* 05 result: the scan photo beside the demo story and the roadmap, then the learning as a statement */
 	.demo { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: var(--gap-m); }
-	.scan .frame { aspect-ratio: 3 / 4; overflow: hidden; box-shadow: 6px 6px 0 var(--hard); border-width: 3px; }
+	.scan .frame { aspect-ratio: 3 / 4; overflow: hidden; box-shadow: 6px 6px 0.6px var(--hard); border-width: 3px; }
 	.scan .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 	.demo .lead { margin-top: 0; }
 	.road { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--gap-m); border-top: 3px solid var(--ink); }

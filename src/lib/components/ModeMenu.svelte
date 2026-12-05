@@ -247,7 +247,7 @@
 		background: var(--card);
 		color: var(--ink);
 		border: var(--rule) solid var(--ink);
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 		font-size: clamp(22px, 2.2vw, 30px);
 		font-weight: 900;
 		line-height: 1;
@@ -257,7 +257,7 @@
 		background: var(--paper-c);
 		color: var(--black);
 		border-color: var(--black);
-		box-shadow: 6px 6px 0 var(--black);
+		box-shadow: 6px 6px 0.6px var(--black);
 	}
 	.tldr .key {
 		margin-right: 6px; /* its shadow ends on the text edge */
@@ -265,10 +265,10 @@
 	[data-side='fun'] .fun .key,
 	[data-side='tldr'] .tldr .key {
 		transform: translate(-2px, -2px);
-		box-shadow: 8px 8px 0 var(--black);
+		box-shadow: 8px 8px 0.6px var(--black);
 	}
 	[data-side='tldr'] .tldr .key {
-		box-shadow: 8px 8px 0 var(--hard);
+		box-shadow: 8px 8px 0.6px var(--hard);
 	}
 	.half:active .key {
 		transform: translate(6px, 6px) !important;

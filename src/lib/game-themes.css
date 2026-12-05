@@ -349,7 +349,7 @@ html[data-game] .header .eject {
 	box-sizing: border-box;
 	padding: clamp(6px, 0.9vw, 12px);
 	background: #f5f4ef;
-	box-shadow: 6px 6px 0 var(--accent);
+	box-shadow: 6px 6px 0.6px var(--accent);
 	rotate: 2deg;
 }
 

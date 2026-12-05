@@ -274,7 +274,7 @@ img[data-zoom='on'] {
 	background: var(--black);
 	color: var(--accent);
 	border: 2px solid var(--black);
-	box-shadow: 3px 3px 0 var(--accent);
+	box-shadow: 3px 3px 0.6px var(--accent);
 	cursor: var(--cur-pointer, pointer);
 	transition: translate 0.1s, box-shadow 0.1s;
 }
@@ -290,11 +290,11 @@ img[data-zoom='on'] {
 .zoom-btn:focus-visible {
 	background: var(--accent);
 	color: var(--black);
-	box-shadow: 3px 3px 0 var(--black);
+	box-shadow: 3px 3px 0.6px var(--black);
 }
 .zoom-btn:active {
 	translate: 2px 2px;
-	box-shadow: 1px 1px 0 var(--black);
+	box-shadow: 1px 1px 0.6px var(--black);
 }
 .zoom-btn[hidden] {
 	display: none;
@@ -439,7 +439,7 @@ img[data-zoom='on'] {
 	background: var(--accent);
 	color: var(--on-accent);
 	border: 3px solid var(--black);
-	box-shadow: 6px 6px 0 var(--hard);
+	box-shadow: 6px 6px 0.6px var(--hard);
 	font-family: var(--font);
 	font-size: 18px;
 	font-weight: 900;
@@ -449,7 +449,7 @@ img[data-zoom='on'] {
 .btn-primary:hover,
 .btn-primary:focus-visible {
 	transform: translate(-3px, -3px);
-	box-shadow: 9px 9px 0 var(--hard);
+	box-shadow: 9px 9px 0.6px var(--hard);
 }
 .btn-primary:active {
 	transform: translate(4px, 4px);
@@ -460,7 +460,7 @@ img[data-zoom='on'] {
 	background: var(--card);
 	color: var(--ink);
 	border: 3px solid var(--ink);
-	box-shadow: 4px 4px 0 var(--hard);
+	box-shadow: 4px 4px 0.6px var(--hard);
 	font-family: var(--mono);
 	font-size: 13px;
 	font-weight: 700;
@@ -472,7 +472,7 @@ img[data-zoom='on'] {
 	color: var(--on-accent);
 	border-color: var(--black);
 	transform: translate(-2px, -2px);
-	box-shadow: 6px 6px 0 var(--hard);
+	box-shadow: 6px 6px 0.6px var(--hard);
 }
 .btn-secondary:active {
 	transform: translate(3px, 3px);
@@ -484,7 +484,7 @@ img[data-zoom='on'] {
 	background: transparent;
 	color: var(--ink);
 	border: 1px solid var(--ink);
-	box-shadow: 2px 2px 0 var(--hard);
+	box-shadow: 2px 2px 0.6px var(--hard);
 	font-family: var(--mono);
 	font-size: 16px;
 	font-weight: 700;
@@ -516,7 +516,9 @@ img[data-zoom='on'] {
 /* ── Affordance rule: a solid hard offset shadow means "press me" and is kept for things you can click.
    A static object that should still stand out (a grade, "my part", a key figure) gets .hatch instead:
    the same offset, drawn as diagonal hatching, so it reads as printed, not pressable.
-   Tune per element with --hatch-o (offset, default 8px) and --hatch-b (its border width, default 3px). ── */
+   Tune per element with --hatch-o (offset, default 8px) and --hatch-b (its border width, default 3px).
+   Hard shadows carry a 0.6px blur (`6px 6px 0.6px var(--hard)`), never 0: Safari draws a 0-blur shadow
+   on a tilted element without antialiasing, so its edge came out stair-stepped. 0.6px still reads hard. ── */
 .hatch {
 	position: relative;
 }
@@ -544,7 +546,7 @@ img[data-zoom='on'] {
 	background: var(--accent);
 	color: var(--on-accent);
 	border: 3px solid var(--black);
-	box-shadow: 5px 5px 0 var(--hard);
+	box-shadow: 5px 5px 0.6px var(--hard);
 	font-weight: 800;
 	font-size: 15px;
 	text-transform: uppercase;
@@ -554,7 +556,7 @@ img[data-zoom='on'] {
 }
 .btn-accent:hover {
 	transform: translate(-2px, -2px);
-	box-shadow: 7px 7px 0 var(--hard);
+	box-shadow: 7px 7px 0.6px var(--hard);
 }
 .btn-accent:active {
 	transform: translate(4px, 4px);

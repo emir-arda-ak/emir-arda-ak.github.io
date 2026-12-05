@@ -217,7 +217,7 @@
 		box-sizing: border-box;
 		padding: 22px;
 		background: #0a0a0a;
-		box-shadow: 6px 6px 0 var(--accent);
+		box-shadow: 6px 6px 0.6px var(--accent);
 		display: flex;
 		gap: 20px;
 	}

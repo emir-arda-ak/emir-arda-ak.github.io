@@ -322,7 +322,7 @@
 		flex: 1 1 0;
 		min-width: 0;
 		height: 48px;
-		box-shadow: 3px 3px 0 var(--hard) !important;
+		box-shadow: 3px 3px 0.6px var(--hard) !important;
 		background: var(--paper) !important;
 		font-weight: 900;
 		font-size: 16px;
@@ -340,7 +340,7 @@
 		background: var(--paper);
 		color: var(--ink);
 		border: 3px solid var(--ink);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		transform: rotate(-2deg);
 		font-size: 40px;
 		line-height: 0.95;

@@ -207,7 +207,7 @@
 </article>
 
 <style>
-	.video { aspect-ratio: 16 / 9; border: 3px solid var(--ink); background: var(--black); box-shadow: 6px 6px 0 var(--hard); overflow: hidden; }
+	.video { aspect-ratio: 16 / 9; border: 3px solid var(--ink); background: var(--black); box-shadow: 6px 6px 0.6px var(--hard); overflow: hidden; }
 	video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 	.slide .lead { max-width: 58ch; }

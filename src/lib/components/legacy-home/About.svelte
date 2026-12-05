@@ -292,7 +292,7 @@
 		padding: 14px 14px 52px;
 		background: #fff;
 		border: 3px solid var(--black);
-		box-shadow: 10px 10px 0 var(--hard);
+		box-shadow: 10px 10px 0.6px var(--hard);
 		transform: rotate(calc(var(--tilt, -3) * 1deg));
 		/* let go: it swings back past level once and settles */
 		transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.25s;

@@ -183,7 +183,7 @@
 		width: 260px;
 		border: 3px solid var(--ink);
 		background: var(--card);
-		box-shadow: 4px 4px 0 var(--hard);
+		box-shadow: 4px 4px 0.6px var(--hard);
 		font-size: 13px;
 		font-weight: 700;
 	}
@@ -222,7 +222,7 @@
 	}
 	.switch:hover .track {
 		translate: -2px -2px;
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 	}
 	.switch:active .track {
 		translate: 3px 3px;
@@ -249,7 +249,7 @@
 		/* raised letters */
 		text-shadow: 0 1px 0 rgba(0, 0, 0, 0.9), 0 -1px 0 rgba(255, 255, 255, 0.25);
 		rotate: -1.5deg;
-		box-shadow: 3px 4px 0 var(--soft);
+		box-shadow: 3px 4px 0.6px var(--soft);
 		clip-path: polygon(0 0, 100% 0, 99.2% 50%, 100% 100%, 0 100%, 0.8% 50%);
 	}
 	:global([data-theme='dark']) .dymo {
@@ -295,7 +295,7 @@
 		height: 500px;
 		background: var(--black);
 		border-radius: 24px 24px 6px 6px;
-		box-shadow: inset 0 0 0 6px #1e1e1e, 12px 14px 0 var(--soft);
+		box-shadow: inset 0 0 0 6px #1e1e1e, 12px 14px 0.6px var(--soft);
 	}
 	:global([data-theme='dark']) .lid {
 		box-shadow: inset 0 0 0 6px #2a2a28, 0 0 0 2px #2a2a28;
@@ -316,7 +316,7 @@
 		border: 0;
 		background: #fff;
 		border-radius: 7px;
-		box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
+		box-shadow: 2px 3px 0.6px rgba(0, 0, 0, 0.35);
 		transform-origin: 0 0;
 		rotate: var(--r);
 		transition:
@@ -375,7 +375,7 @@
 		transition-delay: 0s; /* hover reacts at once, the stagger is only for the tidy-up */
 		rotate: 0deg;
 		transform: scale(1.12) translateY(-6px);
-		box-shadow: 6px 10px 0 rgba(0, 0, 0, 0.45);
+		box-shadow: 6px 10px 0.6px rgba(0, 0, 0, 0.45);
 	}
 	.void {
 		position: absolute;
@@ -385,7 +385,7 @@
 		background: #fff;
 		border-radius: 4px;
 		rotate: -8deg;
-		box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
+		box-shadow: 2px 3px 0.6px rgba(0, 0, 0, 0.35);
 		transition: rotate 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) 0.4s;
 	}
 	.void span {

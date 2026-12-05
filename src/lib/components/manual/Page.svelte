@@ -929,7 +929,7 @@
 		background: linear-gradient(135deg, #cfd2d4 0%, #f1f2f3 35%, #b4b8bb 55%, #e4e6e7 75%, #c3c6c8 100%);
 		box-shadow:
 			inset 0 0 0 2px #8d9194,
-			inset 0 2px 0 rgba(255, 255, 255, 0.7),
+			inset 0 2px 0.6px rgba(255, 255, 255, 0.7),
 			4px 8px 14px rgba(0, 0, 0, 0.3);
 		font-family: var(--mono);
 		font-size: clamp(11px, 1.03cqi + 8.4px, 14px);
@@ -1662,7 +1662,7 @@
 		max-width: 52ch;
 		border: 3px solid var(--k);
 		background: #fff;
-		box-shadow: 6px 6px 0 #0a0a0a;
+		box-shadow: 6px 6px 0.6px #0a0a0a;
 	}
 	.lw-head {
 		display: flex;
@@ -1835,7 +1835,7 @@
 		padding: clamp(18px, 3.45cqi + 6px, 30px) clamp(18px, 3.45cqi + 6px, 28px);
 		border: 3px solid var(--k);
 		background: #fff;
-		box-shadow: 8px 8px 0 #0a0a0a;
+		box-shadow: 8px 8px 0.6px #0a0a0a;
 	}
 	.symptom {
 		margin-top: 8px;
@@ -1903,7 +1903,7 @@
 		padding: clamp(14px, 2.07cqi + 7px, 20px);
 		background: #0a0a0a;
 		color: var(--book-acc, #d4ff00);
-		box-shadow: 6px 6px 0 var(--book-acc, #d4ff00);
+		box-shadow: 6px 6px 0.6px var(--book-acc, #d4ff00);
 		font-family: var(--mono);
 	}
 	.fw-rows {
@@ -2008,7 +2008,7 @@
 		padding: clamp(18px, 2.76cqi + 8.3px, 26px);
 		background: #0a0a0a;
 		color: #f5f4ef;
-		box-shadow: 8px 8px 0 var(--book-acc, #d4ff00);
+		box-shadow: 8px 8px 0.6px var(--book-acc, #d4ff00);
 	}
 	.rlab {
 		font-family: var(--mono);
@@ -2141,7 +2141,7 @@
 		background: var(--book-acc, #d4ff00);
 		color: #0a0a0a;
 		border: 3px solid #0a0a0a;
-		box-shadow: 5px 5px 0 #0a0a0a;
+		box-shadow: 5px 5px 0.6px #0a0a0a;
 		font-weight: 800;
 		font-size: clamp(15px, 0.35cqi + 13.8px, 16px);
 		text-transform: uppercase;
@@ -2152,7 +2152,7 @@
 	}
 	.ticket:hover {
 		transform: translate(-2px, -2px);
-		box-shadow: 7px 7px 0 #0a0a0a;
+		box-shadow: 7px 7px 0.6px #0a0a0a;
 	}
 	.ticket:active {
 		transform: translate(4px, 4px);

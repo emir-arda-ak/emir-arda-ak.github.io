@@ -44,7 +44,7 @@
 		background: var(--black);
 		padding: clamp(16px, 2.5vw, 28px);
 		border: 3px solid #fff;
-		box-shadow: 12px 12px 0 var(--black);
+		box-shadow: 12px 12px 0.6px var(--black);
 	}
 	.head {
 		display: flex;

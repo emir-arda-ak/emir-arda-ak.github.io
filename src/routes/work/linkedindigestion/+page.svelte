@@ -143,7 +143,7 @@
 <style>
 
 	/* app screenshot in a window frame */
-	.win { border: 3px solid var(--ink); background: #fff; box-shadow: 6px 6px 0 var(--hard); }
+	.win { border: 3px solid var(--ink); background: #fff; box-shadow: 6px 6px 0.6px var(--hard); }
 	.bar { height: 32px; padding: 0 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--ink); background: var(--card); font-size: 11px; white-space: nowrap; overflow: hidden; }
 	.bar i { flex: none; width: 10px; height: 10px; border: 1px solid var(--ink); }
 	.bar i.on { background: var(--accent); }
@@ -190,9 +190,9 @@
 	.seg { height: 28px; border: 2px solid var(--ink); background: var(--card); }
 	.f { display: block; height: 100%; background: var(--accent); transition: width 0.18s linear; }
 	.terms { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-	.term { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); box-shadow: 3px 3px 0 var(--hard); font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; cursor: var(--cur-pointer, pointer); touch-action: manipulation; transition: transform 0.12s, box-shadow 0.12s; }
-	.term:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--hard); }
-	.term:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--hard); }
+	.term { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); box-shadow: 3px 3px 0.6px var(--hard); font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; cursor: var(--cur-pointer, pointer); touch-action: manipulation; transition: transform 0.12s, box-shadow 0.12s; }
+	.term:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0.6px var(--hard); }
+	.term:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0.6px var(--hard); }
 	.term:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 	.term.on { background: var(--accent); color: var(--on-accent); border-color: var(--black); }
 	.def { min-height: 3em; margin: 18px 0 0; max-width: 52ch; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.5; }
@@ -207,7 +207,7 @@
 	/* role & process: where it was built, then my part on a lime rule, both at lead size */
 	.phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); margin-top: var(--gap-m); }
 	.phases > div { padding-top: 24px; border-top: 3px solid var(--ink); }
-	.phases .mine { border-top-color: var(--accent); box-shadow: 0 -3px 0 var(--accent); }
+	.phases .mine { border-top-color: var(--accent); box-shadow: 0 -3px 0.6px var(--accent); }
 	.phases p { margin: 0; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; }
 
 	@media (max-width: 1000px) {

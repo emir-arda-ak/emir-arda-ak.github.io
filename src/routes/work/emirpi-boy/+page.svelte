@@ -193,7 +193,7 @@
 		margin-top: 40px;
 		padding: clamp(22px, 3vw, 44px) clamp(16px, 3.9vw, 56px) clamp(28px, 3vw, 44px);
 		border: 3px solid var(--ink);
-		box-shadow: 6px 6px 0 var(--hard);
+		box-shadow: 6px 6px 0.6px var(--hard);
 		--soft-ink: #cfcec8;
 		--sig: var(--accent);
 		color: #f5f4ef;
@@ -205,7 +205,7 @@
 	/* screens: a contact sheet of the five real screenshots, each in a small dark bezel */
 	.sheet { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: var(--gap-m); }
 	.sheet li { min-width: 0; }
-	.bezel { padding: clamp(6px, 0.7vw, 10px); background: #1b1b1b; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--hard); }
+	.bezel { padding: clamp(6px, 0.7vw, 10px); background: #1b1b1b; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0.6px var(--hard); }
 	.bezel img { display: block; width: 100%; height: auto; border-radius: 3px; }
 	/* the zoom mark scaled to the thumbnail, so it does not cover the screen */
 	.bezel::after { top: 8px; right: 8px; width: 24px; height: 24px; font-size: 18px; }
@@ -215,7 +215,7 @@
 	.hint { margin-top: var(--gap-m); font-size: 14px; color: var(--muted); }
 
 	/* process: a build log. Six segments as a track (lime = now, ink rule = done), one panel below */
-	.log { margin-top: 48px; border: 3px solid var(--ink); background: var(--card); box-shadow: 6px 6px 0 var(--hard); }
+	.log { margin-top: 48px; border: 3px solid var(--ink); background: var(--card); box-shadow: 6px 6px 0.6px var(--hard); }
 	.track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 3px solid var(--ink); }
 	.seg {
 		display: flex;
@@ -232,14 +232,14 @@
 		text-align: left;
 		font: inherit;
 		cursor: var(--cur-pointer, pointer);
-		box-shadow: inset 0 -5px 0 transparent;
+		box-shadow: inset 0 -5px 0.6px transparent;
 		transition: background-color 0.15s, box-shadow 0.15s;
 	}
 	.seg:last-child { border-right: 0; }
 	.seg .mono { font-size: 12px; font-weight: 700; }
 	.st { font-size: 14px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-	.seg:hover { color: var(--ink); box-shadow: inset 0 -5px 0 var(--muted-2); }
-	.seg.done { color: var(--ink); box-shadow: inset 0 -5px 0 var(--ink); }
+	.seg:hover { color: var(--ink); box-shadow: inset 0 -5px 0.6px var(--muted-2); }
+	.seg.done { color: var(--ink); box-shadow: inset 0 -5px 0.6px var(--ink); }
 	.seg.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 	.seg:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
 	.panel {

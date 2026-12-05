@@ -20,6 +20,7 @@ CTA is "Let's connect" (the ticket), there is no CV download.
 - Elements break out of their containers.
 - The circle is the only round element.
 - Hard offset shadows, 3px rules, no soft blur shadows, no gradients for decoration.
+  - Hard shadows are written with a 0.6px blur (`6px 6px 0.6px var(--hard)`), never 0: Safari renders 0-blur shadows on tilted elements stair-stepped.
 - **Affordance:** a solid hard offset shadow means "clickable" and presses in on `:active`. Static emphasis (grade, "my part", key figures) uses `.hatch` (hatched offset, `src/app.css`) instead. Avatars are stamps, not buttons.
 
 **Colours:** tokens are in `src/app.css`. Always use the tokens, never new hex values.

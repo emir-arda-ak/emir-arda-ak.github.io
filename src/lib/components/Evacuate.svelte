@@ -162,14 +162,14 @@
 		background: #fff;
 		color: var(--black);
 		border: 3px solid var(--black);
-		box-shadow: 6px 6px 0 var(--black);
+		box-shadow: 6px 6px 0.6px var(--black);
 		font: inherit;
 		text-align: left;
 	}
 	.hold:active,
 	.hold.full {
 		transform: translate(3px, 3px);
-		box-shadow: 3px 3px 0 var(--black);
+		box-shadow: 3px 3px 0.6px var(--black);
 	}
 	.lbl {
 		font-weight: 900;

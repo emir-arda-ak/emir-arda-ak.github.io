@@ -42,14 +42,14 @@
 		color: var(--ink);
 		background: var(--card);
 		border: var(--rule) solid var(--ink);
-		box-shadow: 5px 5px 0 var(--hard);
+		box-shadow: 5px 5px 0.6px var(--hard);
 		text-decoration: none;
 		transition: transform 0.15s, box-shadow 0.15s;
 	}
 	.tile:hover,
 	.tile:focus-visible {
 		transform: translate(-3px, -3px);
-		box-shadow: 8px 8px 0 var(--hard);
+		box-shadow: 8px 8px 0.6px var(--hard);
 	}
 	.tile:active {
 		transform: translate(4px, 4px);

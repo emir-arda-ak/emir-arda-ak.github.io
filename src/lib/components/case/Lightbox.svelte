@@ -254,7 +254,7 @@
 		height: auto;
 		object-fit: contain;
 		border: 3px solid var(--paper-c);
-		box-shadow: 8px 8px 0 var(--accent);
+		box-shadow: 8px 8px 0.6px var(--accent);
 		pointer-events: auto;
 		animation: lb-img 0.2s ease-out;
 	}
@@ -314,7 +314,7 @@
 			grid-column: 2;
 		}
 		figure img {
-			box-shadow: 5px 5px 0 var(--accent);
+			box-shadow: 5px 5px 0.6px var(--accent);
 		}
 		.stage.one {
 			grid-template-columns: minmax(0, 1fr);
